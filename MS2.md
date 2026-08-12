@@ -1,4 +1,8 @@
-[[_TOC_]]
+# Table of contents
+[1. Selected problems](Selected problems)
+[2. Interview structures](Interview Structures)
+[3. Interview Summaries](Interview Summaries)
+[4. Journey Map](Journey Map)  
 
 ## Selected problems
 After reviewing all the problems posted on Padlet and commenting on the ones that caught our attention, we decided to investigate the following four:
