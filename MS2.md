@@ -1,8 +1,4 @@
 # Table of contents
-[Selected problems](1. Selected problems)
-[Interview structures](2. Interview Structures)
-[Interview Summaries](3. Interview Summaries)
-[Journey Map](4. Journey Map)  
 
 ## Selected problems
 After reviewing all the problems posted on Padlet and commenting on the ones that caught our attention, we decided to investigate the following four:
