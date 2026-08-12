@@ -14,4 +14,10 @@ For the interviews in this Micro Sprint, we are using the Stanford d.school’s 
 ### University gastronomic offer
 ### Campus interactive app
 ## Interview Summaries 
+### Second hand clothing - Sofia Alcalá
+### Parking lots - Jeronimo Vasquez
+### University gastronomic offer - Kevin Hernandez and Alejandro Franco
+### Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
 ## Journey Map
+## Brainstorming Process
+## Prototype
