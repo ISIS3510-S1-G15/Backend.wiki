@@ -140,7 +140,116 @@ Follow unexpected behaviors or workarounds because they may reveal more useful o
 
 ## Parking lots
 ## University gastronomic offer
-## Campus interactive app  
+## Campus interactive app
+# 1. Introduction
+
+Hi, my name is Juan Felipe Ochoa. We are students at Universidad de los Andes and we are working on a project for our Mobile Applications Development course.
+
+We want to better understand your experience moving around campus and finding different places within the university. There are no right or wrong answers; we are interested in learning about experiences that have actually happened to you.
+
+Would you be comfortable with us taking notes or recording this conversation so we can accurately remember your answers?
+
+---
+
+## 2. Context
+
+### Question 1
+
+**Briefly tell me about yourself and your experience at Universidad de los Andes.**
+
+**If necessary:**
+
+- What are you studying?
+- What semester are you in?
+- What were your first days on campus like?
+
+---
+
+## 3. Main Experience
+
+### Question 2
+
+**Tell me about the last time you needed to find a place on campus and did not know exactly how to get there.**
+
+**Follow-up questions:**
+
+- Where were you trying to go?
+- What did you do first?
+- How did you try to find the place?
+- Why did you decide to do it that way?
+- What happened next?
+- How did the situation end?
+
+---
+
+## 4. Emotions and Difficulties
+
+### Question 3
+
+**How did you feel during that experience, and what was the most difficult or frustrating part?**
+
+**Follow-up questions:**
+
+- Why did you feel that way?
+- Was there any particularly confusing moment?
+- What information did you need but did not have?
+
+---
+
+## 5. Current Behavior
+
+### Question 4
+
+**The last time you needed help finding a place, what tool, person, or source did you use? Tell me what you did.**
+
+**Follow-up questions:**
+
+- Why did you choose that option?
+- What information did you find useful?
+- What information was missing?
+- What did you do if it did not work?
+
+---
+
+## 6. Other Campus Spaces
+
+### Question 5
+
+**Tell me about the last time you needed to find a place to eat, have coffee, study, or spend some free time at the university. How did you decide where to go?**
+
+**Follow-up questions:**
+
+- How did you find out about that place?
+- What was important when making the decision?
+- Did you have any difficulty finding it?
+
+---
+
+## 7. Closing
+
+### Question 6
+
+**If you could change one thing about the experience of finding places or moving around campus, what would you change and why?**
+
+### Question 7
+
+**Is there anything about this experience that I have not asked you about but that you think is important?**
+
+Thank you very much for your time and for sharing your experience with us.
+
+---
+
+## Interviewer Reminders
+
+- You do not need to ask every follow-up question; use them only when you need to explore something further.
+- Ask **"Why?"** whenever something interesting comes up.
+- Look for specific stories and recent experiences.
+- Do not mention the idea of an interactive map.
+- Do not suggest answers.
+- Avoid questions that can be answered only with yes or no.
+- Let the interviewee speak and allow brief moments of silence.
+- Pay attention to emotions and contradictions between what the person says and what they actually did.
+  
 
 # Interviews  
 ## Second hand clothing - Sofia Alcalá
