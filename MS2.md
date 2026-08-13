@@ -255,8 +255,16 @@ Thank you very much for your time and for sharing your experience with us.
 
 ## Parking lots - Jeronimo Vasquez
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
-## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez  
+## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
 
+
+### Audio of the interview:  
+
+### Summary of the interview - podcast-style
+
+### Interview Situations (What–How–Why–Who)
+
+---
 # Journey Map  
 
 # Brainstorming Process  
