@@ -142,6 +142,11 @@ Follow unexpected behaviors or workarounds because they may reveal more useful o
 ### Campus interactive app
 ## Interview Summaries 
 ### Second hand clothing - Sofia Alcalá
+#### Transcription of the interview:
+[Interview Second Hand Clothing.docx](https://github.com/user-attachments/files/31013299/Interview.Second.Hand.Clothing.docx)
+#### Summary of the interview - podcast-style
+[Interview Second Hand Clothing.mp3](https://github.com/user-attachments/files/31013300/Interview.Second.Hand.Clothing.mp3)
+
 ### Parking lots - Jeronimo Vasquez
 ### University gastronomic offer - Kevin Hernandez and Alejandro Franco
 ### Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
