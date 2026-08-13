@@ -10,6 +10,133 @@ After reviewing all the problems posted on Padlet and commenting on the ones tha
 For the interviews in this Micro Sprint, we are using the Stanford d.school’s “Interview for Empathy” method, since its goal is to understand people’s actual thoughts, emotions, and motivations in order to identify their genuine needs. Unlike a traditional survey or interview, this approach avoids closed-ended or binary questions, does not suggest answers or solutions, and focuses on asking for specific stories rather than general opinions, which reduces interviewer bias and reveals real behaviors, contradictions, and inconsistencies that often hide the most valuable insights. Furthermore, its progressive structure (breaking the ice, building trust, eliciting stories, exploring emotions, delving deeper with follow-up questions, and wrapping up) allows the conversation to flow naturally, just as a genuine chat with a friend would, making it easier for the interviewee to share honest and detailed information rather than superficial or socially desirable answers.  
 [Description of the selected interview structure](https://practices-assets.learningaccelerator.org/artifacts/pdf_files/d.school-Interview-for-Empathy.pdf)  
 ### Second hand clothing 
+#### 1. Introduction
+
+Hi, my name is [name]. We are students from Universidad de los Andes working on a project for our Mobile Applications Development course.
+We are trying to understand what people do with clothes they no longer use, including how they decide whether to keep, sell, donate, give away, or dispose of them.
+We are interested in your personal experiences and decisions. There are no right or wrong answers.
+Would it be okay if we take notes / record the conversation so we can remember your answers accurately?
+
+#### 2. Build Rapport
+
+Tell me a little about your relationship with clothing. For example, how important are clothes in your daily life?
+Tell me about the kinds of situations in which you stop using a piece of clothing.
+**Possible neutral probes:**
+What normally causes that?
+How do you notice that you are no longer using something?
+Tell me about an example.
+
+#### 3. Evoke Stories
+
+Tell me about the last piece of clothing you decided you no longer wanted or needed.
+**Let the participant tell the story first.**
+**Follow-up probes:**
+What was the item?
+Why did you stop using it?
+What condition was it in?
+What did you do with it?
+Why did you choose that option?
+What happened afterward?
+Tell me about the last time you got rid of several pieces of clothing at once.
+**Follow-up probes:**
+What caused you to do it?
+How did you decide what to keep and what to remove?
+What different things did you do with the clothes?
+Why did you choose those options?
+Was there anything you wanted to do but could not?
+Tell me about a time when you wanted to donate or give away clothes.
+**Follow-up probes:**
+What motivated you?
+How did you decide who should receive them?
+What did you do to find where to take them?
+What information did you need?
+What difficulties did you encounter?
+What happened in the end?
+
+#### 4. Explore Emotions
+
+Going back to the experience you described, how did you feel about getting rid of those clothes?
+**Follow-up probes:**
+Why did you feel that way?
+Was it easy or difficult to let them go?
+Did the condition or value of the clothes affect how you felt?
+Was there any part of the process that frustrated you?
+Tell me about a time when you kept clothes even though you were not using them.
+**Follow-up probes:**
+Why did you keep them?
+What stopped you from getting rid of them?
+How did you feel about having them there?
+What eventually happened to them?
+Tell me about a time when you threw away clothing.
+**Follow-up probes:**
+Why did you decide to throw it away?
+What other options did you consider?
+Why did those options not work for you?
+How did you feel afterward?
+
+#### 5. Explore Behaviors and Workarounds
+
+Show me or explain what you did the last time you tried to find somewhere to donate or give away clothes.
+If possible, ask the participant to show any website, social media account, chat, search, or organization they used.
+**Follow-up probes:**
+Where did you look first?
+Why did you look there?
+What information were you trying to find?
+Was the information clear?
+What information was missing?
+What did you do when you could not find what you needed?
+Tell me about the last time you gave clothes directly to another person.
+**Follow-up probes:**
+Who was the person?
+How did that happen?
+Why did you choose to give the clothes directly to them?
+Was that easier or harder than donating them somewhere else?
+Tell me about a time when you considered selling second-hand clothing.
+**Follow-up probes:**
+What made you consider selling it?
+What did you do?
+What difficulties did you encounter?
+Why did you continue or stop?
+Tell me about a time when you received or bought second-hand clothing.
+**Follow-up probes:**
+How did you find it?
+What made you comfortable or uncomfortable with using second-hand clothing?
+What influenced your decision?
+What was the experience like?
+
+#### 6. Question Statements and Look for Inconsistencies
+
+Use these depending on the participant's responses.
+Earlier you said [statement]. Why is that important to you when deciding what to do with unused clothes?
+You mentioned that you prefer donating clothes, but you also described keeping unused clothes for a long time. Can you tell me more about what prevents you from donating them?
+You said that you care about avoiding waste, but in the situation you described you threw the item away. What made that option the most practical at that moment?
+Why do you think you chose [specific action] instead of another option?
+If you could change one part of the process of giving a second life to unused clothing, what would you change? Why?
+
+#### 7. Wrap-Up
+
+Thinking about the experiences we discussed, what is the hardest part of deciding what to do with clothes you no longer use?
+What is something you wish you knew when trying to donate, sell, or give away clothing?
+What would make it easier for you to give usable clothes to another person or organization instead of keeping or throwing them away?
+Is there anything about unused or second-hand clothing that we did not discuss but you think is important for us to understand?
+Thank you very much for your time and for sharing your experiences with us.
+
+#### Interviewer Reminders
+
+**During the interview:**
+Ask about real past situations, not hypothetical behavior.
+Use “Tell me about the last time…” whenever possible.
+Ask why even when the explanation seems obvious.
+Encourage stories rather than short opinions.
+Do not tell the participant that the proposed solution is to connect donors with charities.
+Do not ask whether they “care about sustainability”; ask about actual behaviors instead.
+Avoid moral or judgmental wording about throwing clothes away.
+Do not suggest answers.
+Allow pauses and silence.
+Pay attention to guilt, attachment, inconvenience, uncertainty, distrust, and other emotions that emerge naturally.
+Look for inconsistencies between environmental intentions and actual disposal behavior.
+Follow unexpected behaviors or workarounds because they may reveal more useful opportunities than the original hypothesis.
+
 ### Parking lots
 ### University gastronomic offer
 ### Campus interactive app
