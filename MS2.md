@@ -258,11 +258,11 @@ Thank you very much for your time and for sharing your experience with us.
 ## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
 ### Audio of the interview:  
 
-[Interactive Campus Interview.mp3](https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f)
+https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 
 ### Summary of the interview - podcast-style
 
-[Interactive Campus Interview Summary.mp3](https://github.com/user-attachments/assets/c4ae25f9-a861-4c44-a5ce-da9dc5b25c60)
+https://github.com/user-attachments/assets/c4ae25f9-a861-4c44-a5ce-da9dc5b25c60
 
 ### Interview Situations (What–How–Why–Who)
 
