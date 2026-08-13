@@ -146,7 +146,7 @@ Follow unexpected behaviors or workarounds because they may reveal more useful o
 [Interview Second Hand Clothing.docx](https://github.com/user-attachments/files/31013299/Interview.Second.Hand.Clothing.docx)
 #### Summary of the interview - podcast-style
 [Interview Second Hand Clothing.mp3](https://github.com/user-attachments/files/31013300/Interview.Second.Hand.Clothing.mp3)  
-## Second Hand Clothing — Interview Situations (What–How–Why–Who)
+#### Interview Situations (What–How–Why–Who)
 
 | # | Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|---|
