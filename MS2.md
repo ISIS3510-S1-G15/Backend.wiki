@@ -1,11 +1,12 @@
-# Table of contents
+# Table of contents  
 
 # Selected problems
 After reviewing all the problems posted on Padlet and commenting on the ones that caught our attention, we decided to investigate the following four:
 - Second hand clothing
 - Parking lots
 - University gastronomic offer
-- Campus interactive app
+- Campus interactive app  
+
 # Interview Structures
 For the interviews in this Micro Sprint, we are using the Stanford d.school’s “Interview for Empathy” method, since its goal is to understand people’s actual thoughts, emotions, and motivations in order to identify their genuine needs. Unlike a traditional survey or interview, this approach avoids closed-ended or binary questions, does not suggest answers or solutions, and focuses on asking for specific stories rather than general opinions, which reduces interviewer bias and reveals real behaviors, contradictions, and inconsistencies that often hide the most valuable insights. Furthermore, its progressive structure (breaking the ice, building trust, eliciting stories, exploring emotions, delving deeper with follow-up questions, and wrapping up) allows the conversation to flow naturally, just as a genuine chat with a friend would, making it easier for the interviewee to share honest and detailed information rather than superficial or socially desirable answers.  
 [Description of the selected interview structure](https://practices-assets.learningaccelerator.org/artifacts/pdf_files/d.school-Interview-for-Empathy.pdf)  
@@ -119,7 +120,7 @@ Thinking about the experiences we discussed, what is the hardest part of decidin
 What is something you wish you knew when trying to donate, sell, or give away clothing?
 What would make it easier for you to give usable clothes to another person or organization instead of keeping or throwing them away?
 Is there anything about unused or second-hand clothing that we did not discuss but you think is important for us to understand?
-Thank you very much for your time and for sharing your experiences with us.
+Thank you very much for your time and for sharing your experiences with us.  
 
 ### Interviewer Reminders
 
@@ -139,8 +140,9 @@ Follow unexpected behaviors or workarounds because they may reveal more useful o
 
 ## Parking lots
 ## University gastronomic offer
-## Campus interactive app
-# Interview Summaries 
+## Campus interactive app  
+
+# Interviews  
 ## Second hand clothing - Sofia Alcalá
 ### Transcription of the interview:
 [Interview Second Hand Clothing.docx](https://github.com/user-attachments/files/31013299/Interview.Second.Hand.Clothing.docx)
@@ -158,7 +160,10 @@ Follow unexpected behaviors or workarounds because they may reveal more useful o
 
 ## Parking lots - Jeronimo Vasquez
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
-## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
-# Journey Map
-# Brainstorming Process
+## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez  
+
+# Journey Map  
+
+# Brainstorming Process  
+
 # Prototype
