@@ -149,8 +149,6 @@ We want to better understand your experience moving around campus and finding di
 
 Would you be comfortable with us taking notes or recording this conversation so we can accurately remember your answers?
 
----
-
 ### 2. Context
 
 ### Question 1
@@ -162,8 +160,6 @@ Would you be comfortable with us taking notes or recording this conversation so 
 - What are you studying?
 - What semester are you in?
 - What were your first days on campus like?
-
----
 
 ### 3. Main Experience
 
@@ -180,8 +176,6 @@ Would you be comfortable with us taking notes or recording this conversation so 
 - What happened next?
 - How did the situation end?
 
----
-
 ### 4. Emotions and Difficulties
 
 ### Question 3
@@ -193,8 +187,6 @@ Would you be comfortable with us taking notes or recording this conversation so 
 - Why did you feel that way?
 - Was there any particularly confusing moment?
 - What information did you need but did not have?
-
----
 
 ### 5. Current Behavior
 
@@ -209,8 +201,6 @@ Would you be comfortable with us taking notes or recording this conversation so 
 - What information was missing?
 - What did you do if it did not work?
 
----
-
 ### 6. Other Campus Spaces
 
 ### Question 5
@@ -222,8 +212,6 @@ Would you be comfortable with us taking notes or recording this conversation so 
 - How did you find out about that place?
 - What was important when making the decision?
 - Did you have any difficulty finding it?
-
----
 
 ### 7. Closing
 
@@ -237,8 +225,6 @@ Would you be comfortable with us taking notes or recording this conversation so 
 
 Thank you very much for your time and for sharing your experience with us.
 
----
-
 ### Interviewer Reminders
 
 - You do not need to ask every follow-up question; use them only when you need to explore something further.
@@ -249,7 +235,7 @@ Thank you very much for your time and for sharing your experience with us.
 - Avoid questions that can be answered only with yes or no.
 - Let the interviewee speak and allow brief moments of silence.
 - Pay attention to emotions and contradictions between what the person says and what they actually did.
-  
+---  
 
 # Interviews  
 ## Second hand clothing - Sofia Alcalá
