@@ -141,7 +141,7 @@ Follow unexpected behaviors or workarounds because they may reveal more useful o
 ## Parking lots
 ## University gastronomic offer
 ## Campus interactive app
-# 1. Introduction
+### 1. Introduction
 
 Hi, my name is Juan Felipe Ochoa. We are students at Universidad de los Andes and we are working on a project for our Mobile Applications Development course.
 
@@ -151,7 +151,7 @@ Would you be comfortable with us taking notes or recording this conversation so 
 
 ---
 
-## 2. Context
+### 2. Context
 
 ### Question 1
 
@@ -165,7 +165,7 @@ Would you be comfortable with us taking notes or recording this conversation so 
 
 ---
 
-## 3. Main Experience
+### 3. Main Experience
 
 ### Question 2
 
@@ -182,7 +182,7 @@ Would you be comfortable with us taking notes or recording this conversation so 
 
 ---
 
-## 4. Emotions and Difficulties
+### 4. Emotions and Difficulties
 
 ### Question 3
 
@@ -196,7 +196,7 @@ Would you be comfortable with us taking notes or recording this conversation so 
 
 ---
 
-## 5. Current Behavior
+### 5. Current Behavior
 
 ### Question 4
 
@@ -211,7 +211,7 @@ Would you be comfortable with us taking notes or recording this conversation so 
 
 ---
 
-## 6. Other Campus Spaces
+### 6. Other Campus Spaces
 
 ### Question 5
 
@@ -225,7 +225,7 @@ Would you be comfortable with us taking notes or recording this conversation so 
 
 ---
 
-## 7. Closing
+### 7. Closing
 
 ### Question 6
 
@@ -239,7 +239,7 @@ Thank you very much for your time and for sharing your experience with us.
 
 ---
 
-## Interviewer Reminders
+### Interviewer Reminders
 
 - You do not need to ask every follow-up question; use them only when you need to explore something further.
 - Ask **"Why?"** whenever something interesting comes up.
