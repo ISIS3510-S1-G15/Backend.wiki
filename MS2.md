@@ -487,6 +487,16 @@ Thank you very much for your time and for sharing your experience with us.
 Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 
+## Ana's Journey Map: Finding Food Around Campus
+**User Persona:** Ana — Uniandes student with a restricted diet.  
+**Goal:** Find a healthy, affordable and suitable meal near the campus that adapts to her diet.
+
+| Row / Section | 1. Identifies Food Need | 2. Looks for Options | 3. Evaluates Alternatives | 4. Encounters Friction | 5. Attempts Workaround | 6. Consumes Meal | 7. Post-Purchase Reflection |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Stage of Journey** | ⭐ Identifies Need | 🔍 Looks for Information | ⚖️ Evaluates Options | ⏳ Experiences Delay | 🔄 Tries Workaround | 🍽️ Eats Food | ❓ Evaluates Value |
+
+### Audio of the interview - Kevin Hernandez
+[Interview Ana.mp3]
 
 ## Karin's Journey Map: Finding Food Around Campus
 
