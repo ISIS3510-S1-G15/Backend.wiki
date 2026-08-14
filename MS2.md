@@ -550,7 +550,9 @@ https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 
 ### Audio of the interview - Camilo Tellez
 
-https://github.com/user-attachments/files/31070030/AudioCampus.mp3
+https://github.com/user-attachments/assets/c01630f7-8d9d-4a22-bc5d-5f44187cf646
+
+
 
 ### Interview Situations (What–How–Why–Who) - Camilo Tellez
 
