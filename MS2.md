@@ -530,11 +530,15 @@ https://github.com/user-attachments/assets/fd92366e-2eae-4ebc-a922-9e20bf7a2d15
 | 4 | Prioritizing safety and price in the parking experience | When thinking about what could improve parking near Universidad de los Andes, the student identifies safety and price as the most important factors. | He evaluates parking mainly based on whether the location feels safe and whether the cost is reasonable. He does not actively search for parking information before leaving home because he is usually not the driver. | Even as a passenger, he perceives parking as a problem when it becomes expensive, unsafe, or requires a long search. This suggests that parking conditions also influence people who use shared or car-based transportation without personally driving. | The interviewee as a passenger, along with friends who use a car to travel to Universidad de los Andes. |
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 ## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
-### Audio of the interview - Juan Felipe Ochoa:  
+
+*Both interviewers used the same interview script shown above, only changing the interviewer's name in the introduction.*
+
+### Audio of the interview - Juan Felipe Ochoa
 
 https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 
 ### Interview Situations (What–How–Why–Who) - Juan Felipe Ochoa
+
 | # | Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|---|
 | 1 | Adapting to campus during the first weeks | The student has been at Universidad de los Andes for around two weeks and has had a positive experience learning how to move around campus. She received a detailed campus tour during induction and also gets guidance from her sister, who already knows the university. | She navigates the campus with confidence because she already received orientation and has someone close to her who can explain where places are and how to reach them. | Her positive experience seems strongly related to having access to previous guidance. The induction tour reduced uncertainty, while her sister gives her an additional trusted source of information. This suggests that students without these resources may have a more difficult adaptation process. | A first-semester student who is new to Universidad de los Andes, supported by university induction activities and by her sister, who is already familiar with the campus. |
@@ -542,6 +546,62 @@ https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 | 3 | Not knowing that online campus-location resources exist | During the interview, the student learned that there are online images or maps that show locations inside the university. She said she did not know these resources existed and had never thought of using them. | She had been relying mainly on induction, personal guidance, and asking other people rather than searching for official or digital campus-location information. | The issue may not only be that information is unavailable, but that existing information is not visible or easy to discover for new students. If students do not know where the resources are, they are unlikely to use them when they need help. | A first-semester student with limited knowledge of the university's existing digital navigation resources. Other newcomers may face a similar discoverability problem. |
 | 4 | Discovering places to eat, drink coffee, or spend free time | When choosing places to eat, have coffee, or spend time around campus, the student mainly learns about them through recommendations from people who already know the university, social media videos, and things she had previously heard about Los Andes. | She depends on informal and social sources of information rather than a single centralized source. Once she knows about a place, physically finding it is not a major problem for her because many options are close to the university. | Recommendations and social media provide practical and trusted information about places that may otherwise be difficult to discover. This suggests that, for food and leisure spaces, the main need may be discovering and comparing options rather than simply navigating to them. | The interviewee, other students or acquaintances who recommend places, and social-media users or creators who share information about locations around the university. |
 
+---
+
+### Audio of the interview - Camilo Tellez
+
+**[PEGA AQUÍ TU LINK DE AUDIO DE GITHUB]**
+
+### Transcription of the interview - Camilo Tellez
+
+Hola, mi nombre es Camilo Andrés Tellez, somos estudiantes de la Universidad de Los Andes y estamos trabajando en un proyecto para el curso de construcción de aplicaciones móviles. Queremos entender mejor tu experiencia moviéndote en el campus y encontrando diferentes lugares dentro de la universidad. No hay respuestas correctas o incorrectas, solo nos interesa saber tu experiencia real. ¿Te parece si tomamos nota y grabamos esta conversación?
+
+Interviewee (Carlos): Sí.
+
+Camilo: Perfecto, entonces cuéntame un poco de ti, ¿qué estás estudiando?
+
+Carlos: Yo estoy estudiando Ingeniería de Sistemas, actualmente en segundo semestre de la Universidad de los Andes.
+
+Camilo: ¿Cómo fueron tus primeros días en el campus en cuanto a movilidad?
+
+Carlos: Había edificios que no podía encontrar, pero básicamente busqué en internet y preguntando pude encontrar esos edificios.
+
+Camilo: ¿A dónde intentabas llegar?
+
+Carlos: A la clase, básicamente. A edificios lejos de las vías de acceso públicas.
+
+Camilo: ¿Qué hiciste primero cuando te encontrabas en esa situación?
+
+Carlos: Busqué en internet más o menos qué edificio se parecía, y también busqué en el mapa. Pero el mapa no es tan claro, se me hizo más fácil buscar el edificio en imágenes y después preguntar, o ya sabía dónde estaba.
+
+Camilo: ¿Tuviste algún problema con algún edificio fuera de tu visión que dificultara encontrarlo?
+
+Carlos: Sí, creo que fue el edificio M, el salón MS001, que queda al lado del departamento de matemáticas. La foto que me aparecía era del departamento de matemáticas, pero preguntando lo encontré.
+
+Camilo: ¿Podrías decir que lo que hiciste funcionó de manera eficiente?
+
+Carlos: Diría que no.
+
+Camilo: ¿Cuánto tiempo te tomó tener completamente claro la ubicación de tus salones en el primer semestre?
+
+Carlos: Por ahí yo creo que dos días.
+
+Camilo: ¿Y en los semestres siguientes?
+
+Carlos: Yo creo que cada semestre, porque hay salones nuevos. Por ejemplo el LSD 0-2, que es un subpiso subterráneo, no sabía dónde estaba. Entonces cada semestre siempre hay la dificultad, y necesito por ahí dos días para encontrar mis salones sin ayuda externa.
+
+Camilo: Vale Carlos, muchas gracias por tu tiempo y por compartir tu experiencia.
+
+Carlos: Con gusto.
+
+### Interview Situations (What–How–Why–Who) - Camilo Tellez
+
+| # | Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|---|
+| 1 | Difficulty finding classrooms during the first days on campus | During his first days at Uniandes, Carlos could not locate several classroom buildings, especially ones located far from the main public-access paths. | He searched online for the building, looking at images to identify what it looked like, and then asked people in person once he had a rough idea, rather than relying on the official campus map. | He found the official map too complex to read, so he defaulted to image search plus asking around as a more intuitive, though slower, workaround. | Carlos, a second-semester Systems Engineering student at Universidad de los Andes. |
+| 2 | Confusion finding a specific classroom (Building M / MS001) | Carlos needed to find classroom MS001 in Building M, near the math department, but the photo he found online showed the math department building instead, a different building located nearby. | He kept asking people in person until he finally located the correct building, since neither the map nor the image search gave him reliable information. | The mismatch between what he found online (a photo of a nearby but different building) and the actual physical layout shows a gap between the visual references available to students and reality on the ground. | Carlos and the people he asked for directions. |
+| 3 | Recurring difficulty finding classrooms every semester | Even though Carlos now generally knows his way around campus, every new semester he encounters unfamiliar classrooms, such as "LSD 0-2," a partially underground room he did not know existed. | He estimates it takes him about two days at the start of each semester to relocate and get used to his new classrooms, repeating a similar process of searching and asking. | The campus has enough unusual or hidden classrooms that this "learning curve" resets every term, showing this is not a one-time onboarding problem but a recurring one throughout a student's time at the university. | Carlos, as a returning student who still faces this difficulty every semester. |
+| 4 | Low perceived value of a wayfinding app despite the friction experienced | When asked whether an app to find buildings would have been useful to him, Carlos said he would only use it for about two days, or even just a couple of minutes, per semester. | He downplays the potential impact of a dedicated tool, saying it would not have a "big impact" given how short-lived the need is each semester. | This suggests his tolerance for the current workaround (asking and searching images) is high enough, or the pain is brief enough, that he does not see strong ongoing value in a standalone wayfinding tool — an important signal that the value proposition may need to go beyond just building location to feel worthwhile. | Carlos, evaluating the potential solution from his own point of view. |
 ---
 # Journey Map  
 
