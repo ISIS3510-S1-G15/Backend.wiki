@@ -487,6 +487,30 @@ Thank you very much for your time and for sharing your experience with us.
 Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 
+
+## Karin's Journey Map: Finding Food Around Campus
+
+**User Persona:** Karin — Uniandes student with limited time between classes.  
+**Goal:** Find a quick, healthy, and affordable meal during a short break ("hueco").
+
+| Row / Section | 1. Identifies Food Need | 2. Looks for Options | 3. Evaluates Alternatives | 4. Encounters Friction | 5. Attempts Workaround | 6. Consumes Meal | 7. Post-Purchase Reflection |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Stage of Journey** | ⭐ Identifies Need | 🔍 Looks for Information | ⚖️ Evaluates Options | ⏳ Experiences Delay | 🔄 Tries Workaround | 🍽️ Eats Food | ❓ Evaluates Value |
+| **Activities** | Realizes she has a short 30-minute break between classes and feels hungry. | Checks nearby streets/alleys, asks classmates, or browses Instagram / Google Maps. | Weighs distance, price, and healthiness against her remaining break time. | Arrives at a vendor/microwave station and faces a long, slow-moving line during rush hour. | Settles for whatever immediate food is available nearby to avoid being late. | Eats rapidly in a crowded campus area or sports center while watching the clock. | Finishes eating, returns to class on time, but reflects on the experience quality. |
+| **Feelings & Needs** | **Feeling:** Anxious about limited time.<br>**Need:** Fast and clear decision-making. | **Feeling:** Hopeful to find a good spot.<br>**Need:** Centralized, accurate information. | **Feeling:** Annoyed by fragmented info.<br>**Need:** Transparent prices and menu details. | **Feeling:** Frustrated and stressed.<br>**Need:** Real-time wait time estimates. | **Feeling:** Defeated and forced to compromise.<br>**Need:** Quick, reliable alternatives. | **Feeling:** Rushed and unsatisfied.<br>**Need:** Healthy, high-protein food options. | **Feeling:** Disappointed with cost/quality.<br>**Need:** Better value for money. |
+| **Emotional Status** | 🙂 Slightly Positive | 🙂 Hopeful | 🙁 Annoyed | 😫 Very Frustrated | 😐 Resigned | 🙁 Unsatisfied | 😫 Frustrated |
+
+---
+
+### Potential Opportunities for Improvement
+
+* **Centralized Food Directory:** Build a single, student-tailored platform showing all nearby restaurants, street vendors, and campus dining options.
+* **Real-Time Wait Times:** Show estimated queue duration, crowd levels, and microwave availability during peak hours.
+* **Time-Based Filtering:** Allow students to filter food options by available time (e.g., *"I have 20 minutes"*).
+* **Nutritional & Price Transparency:** Include accurate menu pricing, portion sizes, and nutritional filters (e.g., high-protein, healthy meals).
+
+
+
 ### Audio of the interview - Alejandro Franco
 [Interview.mp3](https://github.com/user-attachments/files/31074617/Interview.mp3)
 
