@@ -139,6 +139,141 @@ Look for inconsistencies between environmental intentions and actual disposal be
 Follow unexpected behaviors or workarounds because they may reveal more useful opportunities than the original hypothesis.
 
 ## Parking lots
+### 1. Introduction
+
+Hi, my name is **Jerónimo Vásquez**. We are students at Universidad de los Andes and we are working on a project for our **Mobile Applications Development** course.
+
+We want to better understand your experience traveling to the university by car or car-based transportation and finding parking near Universidad de los Andes.
+
+There are no right or wrong answers; we are interested in learning about experiences that have actually happened to you.
+
+Would you be comfortable with us taking notes or recording this conversation so we can accurately remember your answers?
+
+---
+
+### 2. Context
+
+#### Question 1
+
+Briefly tell me about yourself and how you usually travel to Universidad de los Andes.
+
+**If necessary:**
+
+- What are you studying?
+- What semester are you in?
+- Where do you usually travel from?
+- How often do you come to the university by car?
+- Do you usually drive your own car or travel with someone else?
+
+---
+
+### 3. Main Experience
+
+#### Question 2
+
+Tell me about the last time you came to Universidad de los Andes by car and needed to find parking.
+
+**Follow-up questions:**
+
+- Where were you coming from?
+- What time did you arrive?
+- Where did you try to park first?
+- How did you decide where to park?
+- What did you do if the first parking lot was full?
+- How long did it take you to find a parking space?
+- What happened next?
+- Did finding parking affect your arrival time to class or another activity?
+
+---
+
+### 4. Emotions and Difficulties
+
+#### Question 3
+
+How did you feel while looking for parking, and what was the most difficult or frustrating part of the experience?
+
+**Follow-up questions:**
+
+- Why did you feel that way?
+- Was there any particularly stressful moment?
+- Did you feel uncertain about whether you would find a parking spot?
+- Was price, traffic, safety, or distance a problem?
+- What information did you need but did not have?
+
+---
+
+### 5. Current Behavior
+
+#### Question 4
+
+Before coming to the university by car, what do you normally do to decide where you are going to park?
+
+**Follow-up questions:**
+
+- Do you check any app or website?
+- Do you ask friends or other students?
+- Do you check traffic before leaving?
+- Why do you use that source?
+- What information is useful to you?
+- What information is missing?
+- What do you do if the parking lot you normally use is full?
+
+---
+
+### 6. Choosing a Parking Lot
+
+#### Question 5
+
+Tell me how you decide which parking lot to use when there are different options near the university.
+
+**Follow-up questions:**
+
+- What is most important to you when choosing a parking lot?
+- How important is safety?
+- How important is distance from the university?
+- How important is price?
+- How important is knowing that there is an available space?
+- Would you choose a more expensive parking lot if it were safer or closer?
+- Are there parking lots you avoid? Why?
+
+---
+
+### 7. Specific Difficult Experience
+
+#### Question 6
+
+Tell me about a specific time when finding parking near the university was especially difficult or frustrating.
+
+**Follow-up questions:**
+
+- What happened?
+- Where did you try to park?
+- Was the parking lot full, closed, or unavailable?
+- What did you do next?
+- How long did you spend searching?
+- Did you have to park farther away?
+- Did you arrive late to class, an exam, or another activity?
+- How did the situation finally end?
+
+---
+
+### 8. Closing
+
+#### Question 7
+
+If you could change one thing about the experience of finding parking near Universidad de los Andes, what would you change and why?
+
+#### Question 8
+
+What information would help you make a better decision before arriving at the university?
+
+#### Question 9
+
+Is there anything about your experience with parking near the university that I have not asked you about but that you think is important?
+
+Thank you very much for your time and for sharing your experience with us.
+
+---
 ## University gastronomic offer
 ## Campus interactive app
 ### 1. Introduction
