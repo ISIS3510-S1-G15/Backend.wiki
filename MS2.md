@@ -551,47 +551,7 @@ https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 ### Audio of the interview - Camilo Tellez
 
 ME FALTA AUDIO
-### Transcription of the interview - Camilo Tellez
 
-Hola, mi nombre es Camilo Andrés Tellez, somos estudiantes de la Universidad de Los Andes y estamos trabajando en un proyecto para el curso de construcción de aplicaciones móviles. Queremos entender mejor tu experiencia moviéndote en el campus y encontrando diferentes lugares dentro de la universidad. No hay respuestas correctas o incorrectas, solo nos interesa saber tu experiencia real. ¿Te parece si tomamos nota y grabamos esta conversación?
-
-Interviewee (Carlos): Sí.
-
-Camilo: Perfecto, entonces cuéntame un poco de ti, ¿qué estás estudiando?
-
-Carlos: Yo estoy estudiando Ingeniería de Sistemas, actualmente en segundo semestre de la Universidad de los Andes.
-
-Camilo: ¿Cómo fueron tus primeros días en el campus en cuanto a movilidad?
-
-Carlos: Había edificios que no podía encontrar, pero básicamente busqué en internet y preguntando pude encontrar esos edificios.
-
-Camilo: ¿A dónde intentabas llegar?
-
-Carlos: A la clase, básicamente. A edificios lejos de las vías de acceso públicas.
-
-Camilo: ¿Qué hiciste primero cuando te encontrabas en esa situación?
-
-Carlos: Busqué en internet más o menos qué edificio se parecía, y también busqué en el mapa. Pero el mapa no es tan claro, se me hizo más fácil buscar el edificio en imágenes y después preguntar, o ya sabía dónde estaba.
-
-Camilo: ¿Tuviste algún problema con algún edificio fuera de tu visión que dificultara encontrarlo?
-
-Carlos: Sí, creo que fue el edificio M, el salón MS001, que queda al lado del departamento de matemáticas. La foto que me aparecía era del departamento de matemáticas, pero preguntando lo encontré.
-
-Camilo: ¿Podrías decir que lo que hiciste funcionó de manera eficiente?
-
-Carlos: Diría que no.
-
-Camilo: ¿Cuánto tiempo te tomó tener completamente claro la ubicación de tus salones en el primer semestre?
-
-Carlos: Por ahí yo creo que dos días.
-
-Camilo: ¿Y en los semestres siguientes?
-
-Carlos: Yo creo que cada semestre, porque hay salones nuevos. Por ejemplo el LSD 0-2, que es un subpiso subterráneo, no sabía dónde estaba. Entonces cada semestre siempre hay la dificultad, y necesito por ahí dos días para encontrar mis salones sin ayuda externa.
-
-Camilo: Vale Carlos, muchas gracias por tu tiempo y por compartir tu experiencia.
-
-Carlos: Con gusto.
 
 ### Interview Situations (What–How–Why–Who) - Camilo Tellez
 
