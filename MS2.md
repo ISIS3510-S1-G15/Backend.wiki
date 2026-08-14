@@ -613,6 +613,9 @@ https://github.com/user-attachments/assets/c01630f7-8d9d-4a22-bc5d-5f44187cf646
 ---
 # Journey Map  
 
-# Brainstorming Process  
+# Brainstorming Process
+<img width="500" height="483" alt="votación" src="https://github.com/user-attachments/assets/3095e2bb-208b-4c02-9afd-3a238477d787" />
+<img width="1920" height="1080" alt="Brainstorming" src="https://github.com/user-attachments/assets/f7ba87d0-01a4-410c-9dd0-d84f1ef6dc34" />
+
 
 # Prototype
