@@ -419,10 +419,6 @@ https://github.com/user-attachments/assets/fd92366e-2eae-4ebc-a922-9e20bf7a2d15
 
 https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 
-### Summary of the interview - podcast-style
-
-https://github.com/user-attachments/assets/c4ae25f9-a861-4c44-a5ce-da9dc5b25c60
-
 ### Interview Situations (What–How–Why–Who)
 | # | Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|---|
