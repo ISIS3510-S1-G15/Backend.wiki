@@ -275,6 +275,117 @@ Thank you very much for your time and for sharing your experience with us.
 
 ---
 ## University gastronomic offer
+1. Introduction
+Hi, my name is [name]. We are students from Universidad de los Andes working on a project for our Mobile Applications Development course.
+We are trying to understand how students and other members of the university community discover, choose, and experience places to eat or drink around the university.
+We are interested in your real experiences rather than right or wrong answers.
+Would it be okay if we take notes / record the conversation so we can remember your answers accurately?
+
+2. Build Rapport
+Tell me a little about yourself and your experience eating or buying food around Universidad de los Andes.
+Tell me about how you first started discovering places to eat around the university.
+Possible neutral probes:
+What do you remember about that?
+How did you find those places?
+Why did you choose them?
+Tell me more about that.
+
+3. Evoke Stories
+Tell me about the last time you had to decide where to eat or buy something around the university.
+Let the participant explain the complete story.
+Follow-up probes:
+What were you looking for?
+What did you do first?
+What places did you consider?
+How did you learn about those places?
+Why did you choose one over the others?
+What happened after you arrived?
+Were you satisfied with your choice? Why?
+Tell me about the last time you tried a new place to eat or drink near the university.
+Follow-up probes:
+How did you discover it?
+Who or what influenced you to try it?
+Why did you decide to go there?
+What expectations did you have?
+What happened when you tried it?
+Did you go back afterward? Why or why not?
+Tell me about a time when you wanted something specific to eat or drink but did not know where to find it.
+Follow-up probes:
+What were you looking for?
+What did you do?
+Who did you ask?
+What information did you search for?
+What happened in the end?
+Did you change what you originally wanted?
+
+4. Explore Emotions
+Going back to that experience, how did you feel while trying to decide where to go?
+Follow-up probes:
+What made you feel that way?
+Was there anything frustrating about the process?
+At what moment did you feel unsure?
+What made the decision easier or harder?
+Tell me about a time when you were disappointed with a food or drink choice around the university.
+Follow-up probes:
+What were you expecting?
+What actually happened?
+What information would have helped you make a different decision?
+How did that experience influence what you did afterward?
+
+5. Explore Behaviors and Workarounds
+Show me or explain exactly what you did the last time you searched for somewhere to eat around the university.
+If possible, ask the participant to show what they used on their phone.
+Follow-up probes:
+What did you search for?
+Where did you search?
+Why did you use that source?
+What information were you looking for?
+What information was useful?
+What information was missing?
+Tell me about the last time someone recommended a place to you.
+Follow-up probes:
+Who recommended it?
+Why did you trust that recommendation?
+What did they tell you about the place?
+Did you actually go? Why or why not?
+Tell me about a place you know today that you think many people around the university do not know about.
+Follow-up probes:
+How did you discover it?
+Why do you think other people do not know about it?
+What makes that place worth knowing?
+How do you think people currently discover places like that?
+Tell me about a time when you chose a place mainly because it was easy to find or conveniently located.
+Follow-up probes:
+What other options did you consider?
+Why did convenience matter in that situation?
+Would you have chosen something different if you had known about more alternatives? Why?
+
+6. Question Statements and Look for Inconsistencies
+Use these depending on what the participant has already said.
+Earlier you said [statement]. Why is that important to you when choosing a place to eat?
+You mentioned that you like trying new places, but you also said that you often return to the same ones. Can you tell me more about that?
+You said that [source] is how you find places, but in the experience you described you relied on [different source/person]. Why?
+If you could change one part of the process of discovering food options around the university, what would you change? Why?
+
+7. Wrap-Up
+Thinking about everything we discussed, what is the hardest part of choosing where to eat or drink around the university?
+What is something you wish you knew before deciding where to eat?
+Is there anything about discovering or choosing food places around Universidad de los Andes that we did not ask about but you think is important?
+Thank you very much for your time and for sharing your experiences with us.
+
+Interviewer Reminders
+During the interview:
+Ask about specific past experiences, especially “the last time…”
+Ask “Why?” frequently.
+Encourage complete stories.
+Do not mention a proposed restaurant-discovery app during the main interview.
+Do not suggest possible answers such as price, location, reviews, or opening hours unless clarification is absolutely necessary.
+Avoid yes/no questions.
+Allow silence.
+Pay attention to expressions, hesitation, frustration, excitement, and other nonverbal cues.
+Follow unexpected topics if they reveal relevant behaviors or needs.
+Look for contradictions between what the participant says they value and what they actually describe doing.
+
 ## Campus interactive app
 ### 1. Introduction
 
