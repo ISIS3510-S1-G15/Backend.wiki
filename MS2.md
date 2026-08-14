@@ -1,4 +1,5 @@
-# Table of contents  
+# Table of contents 
+__TOC__ 
 1. [Selected Problems](#1-selected-problems)
 2. [Interview Structures](#2-interview-structures)
 3. [Interviews](#-interviews)
@@ -491,7 +492,9 @@ Thank you very much for your time and for sharing your experience with us.
 
 # Interviews  
 Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
+
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
+*Both interviewers used the same interview script shown above, only changing the interviewer's name in the introduction.*  
 
 ## Ana's Journey Map: Finding Food Around Campus
 **User Persona:** Ana — Uniandes student with a restricted diet.  
