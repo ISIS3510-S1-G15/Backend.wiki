@@ -1,4 +1,11 @@
 # Table of contents  
+1. [Selected Problems](#1-selected-problems)
+2. [Interview Structures](#2-Interview-structures)
+3. [Interviews](#-Interviews)
+4. [Journey Maps](#-Journey-Map)
+5. [Brainstroming Process](#-Brainstorming-Process)
+6. [Prototype](#-Prototype)
+
 # Selected problems
 After reviewing all the problems posted on Padlet and commenting on the ones that caught our attention, we decided to investigate the following four:
 - Second hand clothing
