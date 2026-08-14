@@ -373,11 +373,15 @@ Thank you very much for your time and for sharing your experience with us.
 ---  
 
 # Interviews  
+Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
+
 ## Second hand clothing - Sofia Alcalá
 ### Transcription of the interview:
 [Interview Second Hand Clothing.docx](https://github.com/user-attachments/files/31013299/Interview.Second.Hand.Clothing.docx)
-### Summary of the interview - podcast-style
-[Interview Second Hand Clothing.mp3](https://github.com/user-attachments/files/31013300/Interview.Second.Hand.Clothing.mp3)  
+### Audio of the interview
+https://github.com/user-attachments/assets/e940782b-a3b5-4f13-be97-5149584f1fd3
+
+
 ### Interview Situations (What–How–Why–Who)
 
 | # | Situation | What? | How? | Why? | Who? |
