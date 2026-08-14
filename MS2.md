@@ -550,8 +550,7 @@ https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 
 ### Audio of the interview - Camilo Tellez
 
-**[PEGA AQUÍ TU LINK DE AUDIO DE GITHUB]**
-
+ME FALTA AUDIO
 ### Transcription of the interview - Camilo Tellez
 
 Hola, mi nombre es Camilo Andrés Tellez, somos estudiantes de la Universidad de Los Andes y estamos trabajando en un proyecto para el curso de construcción de aplicaciones móviles. Queremos entender mejor tu experiencia moviéndote en el campus y encontrando diferentes lugares dentro de la universidad. No hay respuestas correctas o incorrectas, solo nos interesa saber tu experiencia real. ¿Te parece si tomamos nota y grabamos esta conversación?
