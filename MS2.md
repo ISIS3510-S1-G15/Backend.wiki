@@ -487,7 +487,6 @@ Thank you very much for your time and for sharing your experience with us.
 Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 
-## Gastronomic Offer - Alejandro Franco
 ### Audio of the interview - Alejandro Franco
 [Interview.mp3](https://github.com/user-attachments/files/31074617/Interview.mp3)
 
