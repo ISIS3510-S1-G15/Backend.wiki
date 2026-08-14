@@ -1,5 +1,5 @@
 # Table of contents  
-1. [Selected Problems](#1-selected-problems)
+1. [#1-selected-problems](Selected Problems)
 2. [Interview Structures](#2-interview-structures)
 3. [Interviews](#-interviews)
 4. [Journey Maps](#-journey-map)
