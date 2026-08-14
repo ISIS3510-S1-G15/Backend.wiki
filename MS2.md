@@ -486,6 +486,11 @@ Thank you very much for your time and for sharing your experience with us.
 # Interviews  
 Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
 
+## Second hand clothing - Alejandro Franco
+### Audio of the interview - Alejandro Franco
+[Interview.mp3](https://github.com/user-attachments/files/31074617/Interview.mp3)
+
+
 ## Second hand clothing - Sofia Alcalá
 ### Transcription of the interview:
 [Interview Second Hand Clothing.docx](https://github.com/user-attachments/files/31013299/Interview.Second.Hand.Clothing.docx)
