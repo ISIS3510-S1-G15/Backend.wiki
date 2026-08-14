@@ -485,6 +485,7 @@ Thank you very much for your time and for sharing your experience with us.
 
 # Interviews  
 Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
+## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 
 ## Gastronomic Offer - Alejandro Franco
 ### Audio of the interview - Alejandro Franco
@@ -543,7 +544,6 @@ https://github.com/user-attachments/assets/fd92366e-2eae-4ebc-a922-9e20bf7a2d15
 | 2 | Experiencing parking without having a parking agreement or monthly plan | When traveling by car with friends, the student notices that finding parking can be difficult when the driver does not have an established agreement, membership, or monthly parking plan. | Without a guaranteed parking option, they may need to search among different parking lots near the university until they find one with available space. | Having no established parking arrangement increases uncertainty and makes the process more time-consuming. The student therefore associates a better parking experience with already knowing where the vehicle can be left. | The interviewee, the friends he travels with, and the driver responsible for finding the parking space. |
 | 3 | Looking for an alternative when a parking lot is full | When the parking lot they normally use is unavailable or full, the group needs to quickly find another place to park. | They search for another parking lot that they already know rather than looking for completely new alternatives. | Familiar parking lots reduce uncertainty because the group already knows their location and considers them reasonable alternatives. However, relying only on known parking lots limits their options when several places are full at the same time. | The interviewee, his friends, and the person driving the vehicle. |
 | 4 | Prioritizing safety and price in the parking experience | When thinking about what could improve parking near Universidad de los Andes, the student identifies safety and price as the most important factors. | He evaluates parking mainly based on whether the location feels safe and whether the cost is reasonable. He does not actively search for parking information before leaving home because he is usually not the driver. | Even as a passenger, he perceives parking as a problem when it becomes expensive, unsafe, or requires a long search. This suggests that parking conditions also influence people who use shared or car-based transportation without personally driving. | The interviewee as a passenger, along with friends who use a car to travel to Universidad de los Andes. |
-## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 ## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
 
 *Both interviewers used the same interview script shown above, only changing the interviewer's name in the introduction.*
