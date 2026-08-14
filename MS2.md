@@ -419,11 +419,11 @@ https://github.com/user-attachments/assets/fd92366e-2eae-4ebc-a922-9e20bf7a2d15
 | 4 | Prioritizing safety and price in the parking experience | When thinking about what could improve parking near Universidad de los Andes, the student identifies safety and price as the most important factors. | He evaluates parking mainly based on whether the location feels safe and whether the cost is reasonable. He does not actively search for parking information before leaving home because he is usually not the driver. | Even as a passenger, he perceives parking as a problem when it becomes expensive, unsafe, or requires a long search. This suggests that parking conditions also influence people who use shared or car-based transportation without personally driving. | The interviewee as a passenger, along with friends who use a car to travel to Universidad de los Andes. |
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 ## Campus interactive app - Juan Felipe Ochoa and Camilo Tellez
-### Audio of the interview:  
+### Audio of the interview - Juan Felipe Ochoa:  
 
 https://github.com/user-attachments/assets/6a6db90d-ec34-4168-aeaa-31eaf875d16f
 
-### Interview Situations (What–How–Why–Who)
+### Interview Situations (What–How–Why–Who) - Juan Felipe Ochoa
 | # | Situation | What? | How? | Why? | Who? |
 |---|---|---|---|---|---|
 | 1 | Adapting to campus during the first weeks | The student has been at Universidad de los Andes for around two weeks and has had a positive experience learning how to move around campus. She received a detailed campus tour during induction and also gets guidance from her sister, who already knows the university. | She navigates the campus with confidence because she already received orientation and has someone close to her who can explain where places are and how to reach them. | Her positive experience seems strongly related to having access to previous guidance. The induction tour reduced uncertainty, while her sister gives her an additional trusted source of information. This suggests that students without these resources may have a more difficult adaptation process. | A first-semester student who is new to Universidad de los Andes, supported by university induction activities and by her sister, who is already familiar with the campus. |
