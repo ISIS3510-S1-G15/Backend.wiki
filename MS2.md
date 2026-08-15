@@ -10,9 +10,9 @@
     - [Second hand clothing - Sofia Alcalá](#second-hand-clothing---sofia-alcalá)
     - [Parking lots - Jeronimo Vasquez](#parking-lots---jeronimo-vasquez)
     - [Campus interactive app - Juan Felipe Ochoa and Camilo Tellez](#campus-interactive-app---juan-felipe-ochoa-and-camilo-tellez)
-4. [Journey Maps](#journey-map)
-5. [Brainstroming Process](#brainstorming-process)
-6. [Prototype](#prototype)
+- [Journey Maps](#journey-map)
+- [Brainstroming Process](#brainstorming-process)
+- [Prototype](#prototype)
 
 # Selected problems
 After reviewing all the problems posted on Padlet and commenting on the ones that caught our attention, we decided to investigate the following four:
