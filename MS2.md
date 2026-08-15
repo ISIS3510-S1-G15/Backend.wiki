@@ -626,6 +626,7 @@ https://github.com/user-attachments/assets/c01630f7-8d9d-4a22-bc5d-5f44187cf646
 | 4 | Low perceived value of a wayfinding app despite the friction experienced | When asked whether an app to find buildings would have been useful to him, Carlos said he would only use it for about two days, or even just a couple of minutes, per semester. | He downplays the potential impact of a dedicated tool, saying it would not have a "big impact" given how short-lived the need is each semester. | This suggests his tolerance for the current workaround (asking and searching images) is high enough, or the pain is brief enough, that he does not see strong ongoing value in a standalone wayfinding tool — an important signal that the value proposition may need to go beyond just building location to feel worthwhile. | Carlos, evaluating the potential solution from his own point of view. |
 ---
 # Journey Map  
+Canva: https://canva.link/f9ky1aeesxruy6a
 <img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/397ac832-d9ea-4e36-9f88-ea7420198eaf" />
 
 # Brainstorming Process
