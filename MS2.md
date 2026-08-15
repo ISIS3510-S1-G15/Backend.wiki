@@ -636,8 +636,13 @@ Canva: https://canva.link/f9ky1aeesxruy6a
 <img alt="image" src="https://github.com/user-attachments/assets/397ac832-d9ea-4e36-9f88-ea7420198eaf" />
 
 # Brainstorming Process
-<img width="500" height="483" alt="votación" src="https://github.com/user-attachments/assets/3095e2bb-208b-4c02-9afd-3a238477d787" />
+
+To begin the brainstorming process, our team first selected the problem area we wanted to explore. We conducted a group poll among the four previously identified alternatives: Interactive Campus, Parking Lots, Second-Hand Clothing, and University Gastronomic Offer. The **University Gastronomic Offer** was selected with the majority of the votes. After choosing the topic, we carried out a brainstorming session divided into two stages: **divergence** and **convergence**. During the divergence stage, each team member proposed as many ideas as possible without initially evaluating their feasibility, with the objective of exploring different ways to address the identified problem. Then, during the convergence stage, we discussed and organized the proposed ideas according to four categories: **The Rational Choice, The Most Likely to Delight, The Darling, and The Long Shot**, allowing us to evaluate the ideas from different perspectives.
+
+<img alt="votación" src="https://github.com/user-attachments/assets/3095e2bb-208b-4c02-9afd-3a238477d787" />
+
 <img alt="Brainstorming" src="https://github.com/user-attachments/assets/f7ba87d0-01a4-410c-9dd0-d84f1ef6dc34" />
 
+After completing the convergence process, we were able to identify which ideas were the most relevant, feasible, engaging, and innovative for the problem we wanted to address. This process helped us move from a broad set of possible solutions to a clearer direction for our project. By combining the strongest ideas from the different convergence categories, we defined the basis for our final solution: a **mobile restaurant directory** that centralizes information about the gastronomic offer around Universidad de los Andes and helps students discover, compare, and choose food options more easily.
 
 # Prototype
