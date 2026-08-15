@@ -627,7 +627,7 @@ https://github.com/user-attachments/assets/c01630f7-8d9d-4a22-bc5d-5f44187cf646
 ---
 # Journey Map  
 Canva: https://canva.link/f9ky1aeesxruy6a
-<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/397ac832-d9ea-4e36-9f88-ea7420198eaf" />
+<img alt="image" src="https://github.com/user-attachments/assets/397ac832-d9ea-4e36-9f88-ea7420198eaf" />
 
 # Brainstorming Process
 <img width="500" height="483" alt="votación" src="https://github.com/user-attachments/assets/3095e2bb-208b-4c02-9afd-3a238477d787" />
