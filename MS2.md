@@ -619,5 +619,5 @@ After completing the convergence process, we were able to identify which ideas w
 
 # Prototype
 The following video presents our low fidelity prototype for University Gastronomic Offer, explaining how each screen emerged from our team's brainstorming process, from divergence through convergence into the four idea categories.
-<img width="1357" height="765" alt="WhatsApp Image 2026-08-14 at 19 29 33" src="https://github.com/user-attachments/assets/e812b8ba-fd7a-4b75-bab1-808a81bf192f" />
+<img width="1700" height="765" alt="WhatsApp Image 2026-08-14 at 19 29 33" src="https://github.com/user-attachments/assets/e812b8ba-fd7a-4b75-bab1-808a81bf192f" />
 [![Video of the prototype](https://youtu.be/Zxx6rSjiGVQ)](https://youtu.be/Zxx6rSjiGVQ)
