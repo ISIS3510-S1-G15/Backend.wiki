@@ -500,6 +500,9 @@ https://github.com/user-attachments/assets/df758148-080c-42d1-bcad-89715abbc0bf
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 *Both interviewers used the same interview script shown above, only changing the interviewer's name in the introduction.*  
 
+## Ana's Journey Map: Finding Food Around Campus
+**User Persona:** Ana — Uniandes student with a restricted diet.  
+**Goal:** Find a healthy, affordable and suitable meal near the campus that adapts to her diet.
 
 ### Audio of the interview - Kevin Hernandez
 [Interview-Ana.mp3](https://github.com/user-attachments/files/31090770/Interview-Ana.mp3)
@@ -512,6 +515,30 @@ https://github.com/user-attachments/assets/df758148-080c-42d1-bcad-89715abbc0bf
 | 2 | Exploring new recommended restaurants | She likes going to new restaurants that she watches in social media and others | She searches through her social media or Google Maps to find new interesting restaurants she wants to try | She finds amazing some restaurants offer vegetarian substitutes at a good price to everyday meals like pizza, hamburgers, Mexican food, etc. and she likes to eat out at new restaurants to find new meals she might like | Ana: A student seeking new restaurants and who values restaurants that offer regular meals at a great price and that have into account her dietary restrictions. |
 | 3 | Bring home-made food instead of buying lunch | She prepares her own meals that fit her dietary restrictions and heat them up in the campus microwaves | She cooks at home when she can so that she doesn't have to spend money on lunch. | Money sometimes is tight and the gastronomical offer is not always good enough variety or price wise considering she looks for balanced meals. | Ana: A student with an special diet who not always finds good meals around campus and who values balanced and tasty meals. |
 | 4 | Rush hours and price/quality balance alternatives. | She often realizes vegetarian alternatives take more time to prepare and do not always meet her taste and quality/price balance expectations. | When she orders at a new restaurant she has to be aware that she might not like the food or that the price could be higher than she initially expected. | Restaurants sometimes offer vegetarian alternatives just to comply to demand or to have those items in the menu but they don't always take into account taste, time availability or quality/price balance balance in their offer| Ana: A student that not always has the time or money to eat a good restaurant and who has to work with the usuals instead of being able to try new places due to those restrictions. |
+
+
+
+## Karin's Journey Map: Finding Food Around Campus
+
+**User Persona:** Karin — Uniandes student with limited time between classes.  
+**Goal:** Find a quick, healthy, and affordable meal during a short break ("hueco").
+
+| Row / Section | 1. Identifies Food Need | 2. Looks for Options | 3. Evaluates Alternatives | 4. Encounters Friction | 5. Attempts Workaround | 6. Consumes Meal | 7. Post-Purchase Reflection |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Stage of Journey** | ⭐ Identifies Need | 🔍 Looks for Information | ⚖️ Evaluates Options | ⏳ Experiences Delay | 🔄 Tries Workaround | 🍽️ Eats Food | ❓ Evaluates Value |
+| **Activities** | Realizes she has a short 30-minute break between classes and feels hungry. | Checks nearby streets/alleys, asks classmates, or browses Instagram / Google Maps. | Weighs distance, price, and healthiness against her remaining break time. | Arrives at a vendor/microwave station and faces a long, slow-moving line during rush hour. | Settles for whatever immediate food is available nearby to avoid being late. | Eats rapidly in a crowded campus area or sports center while watching the clock. | Finishes eating, returns to class on time, but reflects on the experience quality. |
+| **Feelings & Needs** | **Feeling:** Anxious about limited time.<br>**Need:** Fast and clear decision-making. | **Feeling:** Hopeful to find a good spot.<br>**Need:** Centralized, accurate information. | **Feeling:** Annoyed by fragmented info.<br>**Need:** Transparent prices and menu details. | **Feeling:** Frustrated and stressed.<br>**Need:** Real-time wait time estimates. | **Feeling:** Defeated and forced to compromise.<br>**Need:** Quick, reliable alternatives. | **Feeling:** Rushed and unsatisfied.<br>**Need:** Healthy, high-protein food options. | **Feeling:** Disappointed with cost/quality.<br>**Need:** Better value for money. |
+| **Emotional Status** | 🙂 Slightly Positive | 🙂 Hopeful | 🙁 Annoyed | 😫 Very Frustrated | 😐 Resigned | 🙁 Unsatisfied | 😫 Frustrated |
+
+---
+
+### Potential Opportunities for Improvement
+
+* **Centralized Food Directory:** Build a single, student-tailored platform showing all nearby restaurants, street vendors, and campus dining options.
+* **Real-Time Wait Times:** Show estimated queue duration, crowd levels, and microwave availability during peak hours.
+* **Time-Based Filtering:** Allow students to filter food options by available time (e.g., *"I have 20 minutes"*).
+* **Nutritional & Price Transparency:** Include accurate menu pricing, portion sizes, and nutritional filters (e.g., high-protein, healthy meals).
+
 
 
 ### Audio of the interview - Alejandro Franco
@@ -619,3 +646,5 @@ To begin the brainstorming process, our team first selected the problem area we 
 After completing the convergence process, we were able to identify which ideas were the most relevant, feasible, engaging, and innovative for the problem we wanted to address. This process helped us move from a broad set of possible solutions to a clearer direction for our project. By combining the strongest ideas from the different convergence categories, we defined the basis for our final solution: a **mobile restaurant directory** that centralizes information about the gastronomic offer around Universidad de los Andes and helps students discover, compare, and choose food options more easily.
 
 # Prototype
+The following video presents our low fidelity prototype for University Gastronomic Offer, explaining how each screen emerged from our team's brainstorming process, from divergence through convergence into the four idea categories.
+[![video of the prototype](https://youtu.be/Zxx6rSjiGVQ)](https://youtu.be/Zxx6rSjiGVQ)
