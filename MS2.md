@@ -492,6 +492,11 @@ Thank you very much for your time and for sharing your experience with us.
 # Interviews  
 Below is the podcast-style audio summary of the six interviews conducted by the members of this group:  
 
+
+https://github.com/user-attachments/assets/df758148-080c-42d1-bcad-89715abbc0bf
+
+
+
 ## University gastronomic offer - Kevin Hernandez and Alejandro Franco
 *Both interviewers used the same interview script shown above, only changing the interviewer's name in the introduction.*  
 
