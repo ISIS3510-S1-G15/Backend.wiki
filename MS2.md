@@ -1,6 +1,10 @@
 # Table of contents 
 1. [Selected Problems](#selected-problems)
 2. [Interview Structures](#interview-structures)
+  - [Second hand clothing](#second-hand-clothing)
+  - [Parking lots](#parking-lots)
+  - [University gastronomic offer](#university-gastronomic-offer)
+  - [Campus interactive app](#campus-interactive-app)
 3. [Interviews](#interviews)
 4. [Journey Maps](#journey-map)
 5. [Brainstroming Process](#brainstorming-process)
