@@ -499,12 +499,40 @@ Below is the podcast-style audio summary of the six interviews conducted by the 
 **User Persona:** Ana — Uniandes student with a restricted diet.  
 **Goal:** Find a healthy, affordable and suitable meal near the campus that adapts to her diet.
 
+### Audio of the interview - Kevin Hernandez
+[Interview-Ana.mp3](https://github.com/user-attachments/files/31090770/Interview-Ana.mp3)
+
+### Interview Situations (What–How–Why–Who)
+
+| # | Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|---|
+| 1 | Managing meal choices based on available break time between classes | Karin adapts where and what she eats depending on the duration of her breaks ("huecos"). | If she only has 30 minutes, she grabs quick, immediate options near campus or the sports center; if she has 3 or more hours, she eats with friends at sit-down spots farther away. | Her time between classes is extremely valuable. Walking too far or waiting in long lines during short breaks directly wastes her limited rest and study time. | Karin: a Uniandes student who must constantly optimize her schedule and meal decisions based on class gaps. |
+| 2 | Discovering new food spots around campus | She explores places to eat through physical exploration, word-of-mouth recommendations, and social media. | She walks through nearby streets and alleys, relies on direct recommendations from classmates, and occasionally checks Instagram or Google Maps for specific cravings. | Information on nearby restaurants and street vendors is fragmented across various channels, making it difficult to find reliable spots quickly without peer input or physical trial. | Karin: a student seeking convenient, trustworthy local food options without a centralized, student-tailored directory. |
+| 3 | Bringing home-cooked meals to campus instead of buying food | She prepares meals at home and brings them to campus to heat up using the university microwaves. | She cooks in advance, carries her lunchbox, and uses campus microwave stations, opting out of buying meals from local vendors. | She feels frustrated by past negative experiences with commercial options around campus, such as small portions, high prices, greasy food, and a lack of healthy, high-protein choices. | Karin: a student prioritizing hygiene, healthy nutrition, and good value for money to avoid bad dining experiences. |
+| 4 | Navigating peak-hour rush, long wait times, and quality uncertainty | She faces uncertainty and annoyance when purchasing food during peak student hours or when searching for specific food items. | She often compromises by choosing whatever option is immediately available due to time constraints, despite doubts about whether the meal will justify the cost or wait time. | The lack of real-time information regarding queue times, pricing, table availability, and food quality creates friction and stress when all students leave class simultaneously. | Karin: a student experiencing time stress and decision fatigue. Campus-area vendors: local food spots facing peak-hour crowd congestion without real-time communication tools. |
+
+
+## Karin's Journey Map: Finding Food Around Campus
+
+**User Persona:** Karin — Uniandes student with limited time between classes.  
+**Goal:** Find a quick, healthy, and affordable meal during a short break ("hueco").
+
 | Row / Section | 1. Identifies Food Need | 2. Looks for Options | 3. Evaluates Alternatives | 4. Encounters Friction | 5. Attempts Workaround | 6. Consumes Meal | 7. Post-Purchase Reflection |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Stage of Journey** | ⭐ Identifies Need | 🔍 Looks for Information | ⚖️ Evaluates Options | ⏳ Experiences Delay | 🔄 Tries Workaround | 🍽️ Eats Food | ❓ Evaluates Value |
+| **Activities** | Realizes she has a short 30-minute break between classes and feels hungry. | Checks nearby streets/alleys, asks classmates, or browses Instagram / Google Maps. | Weighs distance, price, and healthiness against her remaining break time. | Arrives at a vendor/microwave station and faces a long, slow-moving line during rush hour. | Settles for whatever immediate food is available nearby to avoid being late. | Eats rapidly in a crowded campus area or sports center while watching the clock. | Finishes eating, returns to class on time, but reflects on the experience quality. |
+| **Feelings & Needs** | **Feeling:** Anxious about limited time.<br>**Need:** Fast and clear decision-making. | **Feeling:** Hopeful to find a good spot.<br>**Need:** Centralized, accurate information. | **Feeling:** Annoyed by fragmented info.<br>**Need:** Transparent prices and menu details. | **Feeling:** Frustrated and stressed.<br>**Need:** Real-time wait time estimates. | **Feeling:** Defeated and forced to compromise.<br>**Need:** Quick, reliable alternatives. | **Feeling:** Rushed and unsatisfied.<br>**Need:** Healthy, high-protein food options. | **Feeling:** Disappointed with cost/quality.<br>**Need:** Better value for money. |
+| **Emotional Status** | 🙂 Slightly Positive | 🙂 Hopeful | 🙁 Annoyed | 😫 Very Frustrated | 😐 Resigned | 🙁 Unsatisfied | 😫 Frustrated |
 
-### Audio of the interview - Kevin Hernandez
-[Interview Ana.mp3]
+---
+
+### Potential Opportunities for Improvement
+
+* **Centralized Food Directory:** Build a single, student-tailored platform showing all nearby restaurants, street vendors, and campus dining options.
+* **Real-Time Wait Times:** Show estimated queue duration, crowd levels, and microwave availability during peak hours.
+* **Time-Based Filtering:** Allow students to filter food options by available time (e.g., *"I have 20 minutes"*).
+* **Nutritional & Price Transparency:** Include accurate menu pricing, portion sizes, and nutritional filters (e.g., high-protein, healthy meals).
+
 
 
 ### Audio of the interview - Alejandro Franco
@@ -598,9 +626,6 @@ https://github.com/user-attachments/assets/c01630f7-8d9d-4a22-bc5d-5f44187cf646
 | 4 | Low perceived value of a wayfinding app despite the friction experienced | When asked whether an app to find buildings would have been useful to him, Carlos said he would only use it for about two days, or even just a couple of minutes, per semester. | He downplays the potential impact of a dedicated tool, saying it would not have a "big impact" given how short-lived the need is each semester. | This suggests his tolerance for the current workaround (asking and searching images) is high enough, or the pain is brief enough, that he does not see strong ongoing value in a standalone wayfinding tool — an important signal that the value proposition may need to go beyond just building location to feel worthwhile. | Carlos, evaluating the potential solution from his own point of view. |
 ---
 # Journey Map  
-
-## Karin's Journey Map: Finding Food Around Campus
-<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/08f1f512-963c-427c-813b-df3ee43fb314" />
 
 # Brainstorming Process
 <img width="500" height="483" alt="votación" src="https://github.com/user-attachments/assets/3095e2bb-208b-4c02-9afd-3a238477d787" />
