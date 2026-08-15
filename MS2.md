@@ -647,4 +647,4 @@ After completing the convergence process, we were able to identify which ideas w
 
 # Prototype
 The following video presents our low fidelity prototype for University Gastronomic Offer, explaining how each screen emerged from our team's brainstorming process, from divergence through convergence into the four idea categories.
-[![video of the prototype](https://youtu.be/Zxx6rSjiGVQ)](https://youtu.be/Zxx6rSjiGVQ)
+[![Video of the prototype](https://youtu.be/Zxx6rSjiGVQ)](https://youtu.be/Zxx6rSjiGVQ)
