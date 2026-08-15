@@ -611,9 +611,13 @@ https://github.com/user-attachments/assets/c01630f7-8d9d-4a22-bc5d-5f44187cf646
 | 3 | Recurring difficulty finding classrooms every semester | Even though Carlos now generally knows his way around campus, every new semester he encounters unfamiliar classrooms, such as "LSD 0-2," a partially underground room he did not know existed. | He estimates it takes him about two days at the start of each semester to relocate and get used to his new classrooms, repeating a similar process of searching and asking. | The campus has enough unusual or hidden classrooms that this "learning curve" resets every term, showing this is not a one-time onboarding problem but a recurring one throughout a student's time at the university. | Carlos, as a returning student who still faces this difficulty every semester. |
 | 4 | Low perceived value of a wayfinding app despite the friction experienced | When asked whether an app to find buildings would have been useful to him, Carlos said he would only use it for about two days, or even just a couple of minutes, per semester. | He downplays the potential impact of a dedicated tool, saying it would not have a "big impact" given how short-lived the need is each semester. | This suggests his tolerance for the current workaround (asking and searching images) is high enough, or the pain is brief enough, that he does not see strong ongoing value in a standalone wayfinding tool — an important signal that the value proposition may need to go beyond just building location to feel worthwhile. | Carlos, evaluating the potential solution from his own point of view. |
 ---
-# Journey Map  
+# Journey Maps  
 Canva: https://canva.link/f9ky1aeesxruy6a
 <img alt="image" src="https://github.com/user-attachments/assets/397ac832-d9ea-4e36-9f88-ea7420198eaf" />
+
+Canva: https://canva.link/kj21v3uzpxfab49
+<img width="1920" height="1080" alt="Ana's Journey Map" src="https://github.com/user-attachments/assets/0da12c12-71e9-4ee0-9c0f-324ba173b156" />
+
 
 # Brainstorming Process
 
