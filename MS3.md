@@ -15,10 +15,13 @@ After deciding, we relied on the divergence-convergence pattern taught in class,
 
 **Convergence**: Once the divergence phase was closed, each team member cast three votes across all the generated ideas using post-it voting. The most-voted ideas were then sorted into the four convergence categories taught in class:
 
-The Rational Choice (most feasible with current resources): centralized content, search by name or by food type, nearby restaurants, opening/closing hours, photos, saved favorites, and location assistance.
-The Most Likely to Delight (what would most engage users): friends' recommendations, helpful reviews, a "popular this week" section, and daily promotions.
-The Darling (the team's personal favorite): "lunch roulette," a decision quiz, and a cravings-based survey.
-The Long Shot (high risk, high reward): real-time restaurant crowd level, delivery partnerships (e.g., Rappi), and pickup options.
+- The Rational Choice (most feasible with current resources): centralized content, search by name or by food type, nearby restaurants, opening/closing hours, photos, saved favorites, and location assistance.  
+
+- The Most Likely to Delight (what would most engage users): friends' recommendations, helpful reviews, a "popular this week" section, and daily promotions.  
+
+- The Darling (the team's personal favorite): "lunch roulette," a decision quiz, and a cravings-based survey.  
+
+- The Long Shot (high risk, high reward): real-time restaurant crowd level, delivery partnerships (e.g., Rappi), and pickup options.
 <img alt="Brainstorming" src="https://github.com/user-attachments/assets/f7ba87d0-01a4-410c-9dd0-d84f1ef6dc34" />
 
 After all that, we confirmed that this would be the idea to work on, reasuring that this idea is the option most aligned with the broad-impact criterion.
