@@ -6,6 +6,18 @@
 - [Description of solution](#description-of-solution)  
 
 # New brainstorming process
+For MS3, instead of running a brand new divergence-convergence session from scratch, we built directly on the results already produced during MS2's brainstorming process, using them as the foundation to evolve our selected solution (University Gastronomic Offer) with smart features.
+
+We went back to several post-its from our MS2 board that had strong potential to become smart features and asked "what would the intelligent version of this idea look like?" This produced the following smart features, each grounded in a specific idea already generated and categorized during MS2:
+- Restaurant crowd level: a real-time indicator of how crowded a place is, built from user-submitted reports, plus estimated wait time and push notifications when a saved favorite's crowd level drops.
+- Chatbot to help choosing restaurant: a conversational assistant that asks the user a couple of quick questions (budget, cravings, time available) and returns a ranked suggestion instead of making the user browse manually.
+- Custom dietary preferences saved in the user's profile: a recommendation engine that automatically filters and ranks results based on the user's saved profile (vegetarian, halal, gluten-free, etc.) without the user having to re-apply filters every time.
+- Filter by available time between classes: a schedule-aware suggestion feature that, given how much time the user has before their next class, only recommends places they can realistically visit and return in time.
+- Group voting to choose where to eat: a real-time group decision tool where multiple users vote simultaneously and the app surfaces a consensus recommendation, useful for groups of friends who can't agree on where to go.
+- Live daily menu / today's specials: a dynamic feed of daily specials pulled directly from partner restaurants, updated automatically instead of relying on static menu photos.  
+
+Because these ideas had already gone through convergence in MS2, we used that existing prioritization as our starting point: the crowd-level indicator and the dietary-preference features had already surfaced as high-value ideas, while the chatbot, schedule-aware suggestions, and group voting had remained as lower-priority divergence ideas. We kept that same relative prioritization when translating them into smart features: the crowd-level indicator and the personalized dietary recommendation engine became our top two smart features to build first, since both directly respond to needs explicitly raised in our interviews (Karim's frustration with crowded restaurants, and Ana María's dependence on vegetarian-friendly options), while the chatbot, schedule-aware suggestions, and group voting tool remain as stretch goals for later in the semester.
+
 # Decision process
 The team's deciding criterion was the reach of the problem across the university community. Unlike Parking (which only affects those who own a vehicle), Campus App (which mainly helps newcomers), or Second Hand Clothing (an occasional, not daily, need), the question of where to eat is something every single member of the community faces, regardless of what semester they're in, everyone needs to decide where and what to eat near campus every day. This gives the problem a sustained, universal impact, meaning any solution we build generates real, consistent value for the largest possible number of users, rather than just one specific segment of the student population. 
 
