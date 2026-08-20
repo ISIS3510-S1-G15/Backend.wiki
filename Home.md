@@ -1,6 +1,7 @@
 # Deliverables
 ## Sprint 1
 - [MS2](MS2)
+- [MS3](MS3)
 ## Sprint 2
 ## Sprint 3
 ## Sprint 4
