@@ -1,4 +1,9 @@
 # Table of contents
+- [New brainstorming process](#new-brainstorming-process)
+- [Decision process](#decision-process)
+- [Empathy maps](#empathy-maps)
+- [Identified personas](#identified-personas)
+- [Description of solution](#description-of-solution)  
 
 # New brainstorming process
 # Decision process
