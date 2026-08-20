@@ -11,9 +11,9 @@ The team's deciding criterion was the reach of the problem across the university
 
 After deciding, we relied on the divergence-convergence pattern taught in class, which we had already applied once during MS2 and revisited here as the foundation for our final decision.
 
-Divergence: During the Ideate phase of MS2, the team generated ideas without filtering or judging them, following the "yes, and..." rule instead of "yes, but...", which encourages building on a teammate's idea instead of shutting it down. We wrote over 40 ideas from simple features (search restaurants by name, photos of the place, save favorite places) to more disruptive ones (a chatbot to help choose a restaurant, a "surprise me" button, a "lunch roulette").
+**Divergence**: During the Ideate phase of MS2, the team generated ideas without filtering or judging them, following the "yes, and..." rule instead of "yes, but...", which encourages building on a teammate's idea instead of shutting it down. We wrote over 40 ideas from simple features (search restaurants by name, photos of the place, save favorite places) to more disruptive ones (a chatbot to help choose a restaurant, a "surprise me" button, a "lunch roulette").
 
-Convergence: Once the divergence phase was closed, each team member cast three votes across all the generated ideas using post-it voting. The most-voted ideas were then sorted into the four convergence categories taught in class:
+**Convergence**: Once the divergence phase was closed, each team member cast three votes across all the generated ideas using post-it voting. The most-voted ideas were then sorted into the four convergence categories taught in class:
 
 The Rational Choice (most feasible with current resources): centralized content, search by name or by food type, nearby restaurants, opening/closing hours, photos, saved favorites, and location assistance.
 The Most Likely to Delight (what would most engage users): friends' recommendations, helpful reviews, a "popular this week" section, and daily promotions.
