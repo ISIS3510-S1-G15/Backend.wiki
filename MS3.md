@@ -49,8 +49,8 @@ We identifies a second prospective user: a student with very limited time betwee
 
 <img width="510" height="737" alt="Empathy map 2" src="https://github.com/user-attachments/assets/5d5b2bf9-0f42-4c7b-a9ec-974d89bac8a6" />
 
-Link to the empathy map: https://app.mural.co/t/moviles2769/m/moviles2769/1787278184450/37b95db49fb6b916a4e8d4b7845b49f9b620fe65?sender=ucc04ff32bf8fb626e3616352
-
+[Link to the Empathy Map](https://app.mural.co/t/moviles2769/m/moviles2769/1787278184450/37b95db49fb6b916a4e8d4b7845b49f9b620fe65?sender=ucc04ff32bf8fb626e3616352
+)
 
 
 # Identified personas 
