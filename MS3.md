@@ -72,6 +72,8 @@ We identified a third prospective user, a student with specific dietary preferen
 
 
 # Identified personas 
+<img width="1522" height="1636" alt="PersonaOne" src="https://github.com/user-attachments/assets/6c57cdc9-90e1-49e4-9a47-57e799112fda" />
+
 # Description of solution
 _Writen by: Sofia Alcalá and Juan Felipe Ochoa_  
 
