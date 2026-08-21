@@ -6,7 +6,8 @@
 - [Description of solution](#description-of-solution)  
 
 # New brainstorming process
-_Written by: Sofia Alcalá_
+_Written by: Sofia Alcalá_  
+
 For MS3, instead of running a brand new divergence-convergence session from scratch, we built directly on the results already produced during MS2's brainstorming process, using them as the foundation to evolve our selected solution (University Gastronomic Offer) with smart features.
 
 We went back to several post-its from our MS2 board that had strong potential to become smart features and asked "what would the intelligent version of this idea look like?" This produced the following smart features, each grounded in a specific idea already generated and categorized during MS2:
@@ -20,7 +21,8 @@ We went back to several post-its from our MS2 board that had strong potential to
 Because these ideas had already gone through convergence in MS2, we used that existing prioritization as our starting point: the crowd-level indicator and the dietary-preference features had already surfaced as high-value ideas, while the chatbot, schedule-aware suggestions, and group voting had remained as lower-priority divergence ideas. We kept that same relative prioritization when translating them into smart features: the crowd-level indicator and the personalized dietary recommendation engine became our top two smart features to build first, since both directly respond to needs explicitly raised in our interviews (Karim's frustration with crowded restaurants, and Ana María's dependence on vegetarian-friendly options), while the chatbot, schedule-aware suggestions, and group voting tool remain as stretch goals for later in the semester.
 
 # Decision process
-_Written by: Sofia Alcalá_
+_Written by: Sofia Alcalá_  
+
 The team's deciding criterion was the reach of the problem across the university community. Unlike Parking (which only affects those who own a vehicle), Campus App (which mainly helps newcomers), or Second Hand Clothing (an occasional, not daily, need), the question of where to eat is something every single member of the community faces, regardless of what semester they're in, everyone needs to decide where and what to eat near campus every day. This gives the problem a sustained, universal impact, meaning any solution we build generates real, consistent value for the largest possible number of users, rather than just one specific segment of the student population. 
 
 After deciding, we relied on the divergence-convergence pattern taught in class, which we had already applied once during MS2 and revisited here as the foundation for our final decision.
@@ -68,7 +70,8 @@ We identified a third prospective user, a student with specific dietary preferen
 
 # Identified personas 
 # Description of solution
-_Writen by: Sofia Alcalá and Juan Felipe Ochoa_
+_Writen by: Sofia Alcalá and Juan Felipe Ochoa_  
+
 
 aaaaaaaa
  
