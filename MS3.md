@@ -2,7 +2,7 @@
 - [New brainstorming process](#new-brainstorming-process)
 - [Decision process](#decision-process)
 - [Empathy maps](#empathy-maps)
-    -[Empathy Map 1 - Sofia Alcalá](#empathy-map-1-sofia-alcala)
+    -[Empathy Map 1 - Sofía Alcalá](#empathy-map-1-sofía-alcalá)
     -[Empathy Map 2 - Juan Felipe Ochoa](#empathy-map-2-juan-felipe-ochoa)
     -[Empathy Map 3 - Juan Felipe Ochoa](#empathy-map-3-juan-felipe-ochoa)
 - [Identified personas](#identified-personas)
