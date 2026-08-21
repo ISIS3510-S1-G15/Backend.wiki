@@ -39,11 +39,14 @@ After deciding, we relied on the divergence-convergence pattern taught in class,
 After all that, we confirmed that this would be the idea to work on, reasuring that this idea is the option most aligned with the broad-impact criterion.
 
 # Empathy maps
+## Empathy Map 1 - Sofía Alcalá
 After conducting two interviews, we found the first prospective user: a member of the university community who invest time and effort in doing research before choosing where to eat near campus. They check reviews on Instagram or TikTok and is influenced by a place’s popularity or recommendations from friends, but they discover that this preliminary research doesn’t guarantee a good experience: as happened to Karim, who arrived with high expectations at a spot very popular among students and ended up disappointed because “the burger wasn’t that good,” or as Ana María describes it more subtly, acknowledging that even when she’s seen very good reviews, she sometimes ends up disappointed and admits that “it’s not so certain that the effort was worth it.” This user experiences a constant tension between the effort they put into gathering information and the real uncertainty of whether that information will translate into a good decision, which gradually erodes their trust in the sources they use to choose where to eat.  
 
 <img width="500" height="700" alt="Empathy map_2026-08-20_21-31-20" src="https://github.com/user-attachments/assets/8c299f9c-1d8f-491c-af03-6cc49f39d3e2" />  
 
 [Link to the empathy map](https://app.mural.co/t/sofia1814/m/sofia1814/1787181904502/f447d629d1565a3ef9645dda400ff756413fdbba?sender=u0bd30612e5567dee74679288)
+
+## Empathy Map 2 - Juan Felipe Ochoa
 
 We identified a second prospective user: a student with very limited time between clases who prioritizes speed, proximity, and predictable when choosing where to eat. Karim mentioned that she sometimes has only around thirty minutes between classes, while Ana María also tends to repeat familiar options when time is limited. This user is mainly affected by the uncertainty of waiting times and distance, which often leads them to choose nearby, known restaurants instead of exploring new alternatives.
 
@@ -51,6 +54,8 @@ We identified a second prospective user: a student with very limited time betwee
 
 [Link to the Empathy Map](https://app.mural.co/t/moviles2769/m/moviles2769/1787278184450/37b95db49fb6b916a4e8d4b7845b49f9b620fe65?sender=ucc04ff32bf8fb626e3616352
 )
+
+## Empathy Map 3 - Juan Felipe Ochoa
 
 We identified a third prospective user, a student with specific dietary preferences who looks for balanced, affordable, and suitable food options near campus. Ana María, for example, follows a vegetarian diet and often returns to familiar restaurants because she already knows they offer meals that fit both her nutritional expectations and budget. Although there is a wide gastronomic offer around the university, this user faces fewer realistic options once dietary needs, price, variety, and available time are considered together, which often leads them to rely on the same trusted places instead of exploring new alternatives.
 
