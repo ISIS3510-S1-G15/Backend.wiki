@@ -78,15 +78,18 @@ We identified a fourth prospective user: a student with a limited food budget wh
 
 ## Empathy Map 5 - Alejandro Franco
 We identified a fifth prospective user: a student who usually eats with a large group of friends and struggles to find a place where everyone agrees and can sit together. This user experiences the constant tension of balancing different cravings, individual budgets, and the physical space available at nearby restaurants. The challenge of group decision-making often wastes a significant portion of their short break time, which frequently leads them to compromise on their preferred food or settle for the same familiar spot just to avoid further arguing and ensure the whole group can actually eat together.
+
 <img width="1024" height="579" alt="image" src="https://github.com/user-attachments/assets/647d0a55-bd15-48ab-9c27-f4d5a6756f4b" />
+[Link to the Empathy Map](https://canva.link/0zu82kpqiu0p34f)
 
 
 ## Empathy Map 6 - Alejandro Franco
 We identified a sixth prospective user: a student on a strict daily budget who wants to find affordable, filling meals near campus without sacrificing quality. This user is highly sensitive to the elevated prices of many popular spots and the hidden costs of eating out, constantly searching for daily specials, combos, or student discounts to make their weekly allowance last. They are mainly affected by the financial stress of dining around campus, which often leads them to walk further away to find cheaper alternatives, skip buying drinks, or feel excluded when their friends choose more expensive restaurants.
+
 <img width="1447" height="800" alt="image" src="https://github.com/user-attachments/assets/024b8821-0c4e-405a-80a7-7b670855eebc" />
+[Link to the Empathy Map](https://canva.link/0zu82kpqiu0p34f)
 
 
-[Link to the Empathy Map](https://app.mural.co/t/jeronimo0893/m/jeronimo0893/1787351085254/8642e411dfa7407fd9f862b58e39ae5e583c416c?sender=u5c1c76968a0eaba8de571082)
 # Identified personas 
 ## Persona 1 & 2 -Camilo Tellez
 <img width="1522" height="1636" alt="PersonaOne" src="https://github.com/user-attachments/assets/6c57cdc9-90e1-49e4-9a47-57e799112fda" />
