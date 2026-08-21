@@ -5,6 +5,7 @@
     - [Empathy Map 1 - Sofía Alcalá](#empathy-map-1---sofía-alcalá)
     - [Empathy Map 2 - Juan Felipe Ochoa](#empathy-map-2---juan-felipe-ochoa)
     - [Empathy Map 3 - Juan Felipe Ochoa](#empathy-map-3---juan-felipe-ochoa)
+    - [Empathy Map 4 - Jeronimo Vasquez](#empathy-map-4---jeronimo-vasquez)
 - [Identified personas](#identified-personas)
 - [Description of solution](#description-of-solution)  
 
