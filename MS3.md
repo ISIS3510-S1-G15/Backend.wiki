@@ -71,6 +71,8 @@ We identified a third prospective user, a student with specific dietary preferen
 [Link to the Empathy Map](https://app.mural.co/t/moviles2769/m/moviles2769/1787281470013/1e8c26decef0930a5921724ee7fada822abc3f9b?sender=ucc04ff32bf8fb626e3616352)
 
 ## Empathy Map 4 - Jeronimo Vasquez Ponce
+We identified a fourth prospective user: a student with a limited food budget who wants to find affordable options near campus without sacrificing quality or variety. This user usually compares prices, checks menus, looks for promotions or lunch specials, and often returns to familiar places where they already know how much they will spend. However, prices are not always clearly available online and promotions can change frequently, making it difficult to know which option offers the best value. As a result, this user may feel frustrated or limited by their budget and tends to prioritize restaurants with predictable prices and a good price–quality balance instead of exploring more expensive or unfamiliar alternatives.
+
 <img width="500" height="650" alt="Empathy Map 4_2026-08-21_22-46-41" src="https://github.com/user-attachments/assets/8f339b78-651b-4394-b94f-569992827df2" />
 
 
