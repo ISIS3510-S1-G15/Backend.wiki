@@ -52,6 +52,12 @@ We identified a second prospective user: a student with very limited time betwee
 [Link to the Empathy Map](https://app.mural.co/t/moviles2769/m/moviles2769/1787278184450/37b95db49fb6b916a4e8d4b7845b49f9b620fe65?sender=ucc04ff32bf8fb626e3616352
 )
 
+We identified a third prospective user, a student with specific dietary preferences who looks for balanced, affordable, and suitable food options near campus. Ana María, for example, follows a vegetarian diet and often returns to familiar restaurants because she already knows they offer meals that fit both her nutritional expectations and budget. Although there is a wide gastronomic offer around the university, this user faces fewer realistic options once dietary needs, price, variety, and available time are considered together, which often leads them to rely on the same trusted places instead of exploring new alternatives.
+
+<img width="500" height="650" alt="image" src="https://github.com/user-attachments/assets/1b9c0353-5848-4703-82a0-07e177f0ae5e" />
+
+[Link to the Empathy Map](https://app.mural.co/t/moviles2769/m/moviles2769/1787281470013/1e8c26decef0930a5921724ee7fada822abc3f9b?sender=ucc04ff32bf8fb626e3616352)
+
 
 # Identified personas 
 # Description of solution
