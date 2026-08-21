@@ -89,7 +89,6 @@ We identified a sixth prospective user: a student on a strict daily budget who w
 <img width="1447" height="800" alt="image" src="https://github.com/user-attachments/assets/024b8821-0c4e-405a-80a7-7b670855eebc" />
 [Link to the Empathy Map](https://canva.link/0zu82kpqiu0p34f)
 
-
 # Identified personas 
 ## Persona 1 & 2 -Camilo Tellez
 <img width="1522" height="1636" alt="PersonaOne" src="https://github.com/user-attachments/assets/6c57cdc9-90e1-49e4-9a47-57e799112fda" />
