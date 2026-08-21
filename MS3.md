@@ -75,6 +75,28 @@ We identified a third prospective user, a student with specific dietary preferen
 # Description of solution
 _Writen by: Sofia Alcalá and Juan Felipe Ochoa_  
 
+The solution addresses University Gastronomic Offer: despite the wide variety of places to eat, drink coffee, or grab a snack around Universidad de los Andes, there is no single centralized place where students and staff can discover, compare, and decide where to go. As confirmed through our interviews, people currently rely on a fragmented mix of Instagram and TikTok accounts, word of mouth, a process that is time-consuming, inconsistent, and doesn't account for personal constraints like dietary restrictions, budget, or the short time windows between classes.
 
-aaaaaaaa
- 
+Our proposed solution is a mobile app that centralizes the university's gastronomic offer into a single, easy-to-navigate experience, structured around six core screens validated in our low-fidelity prototype:
+
+• Home Discover: the homepage acts as the main discovery space of the app, presenting personalized restaurant suggestions, nearby options, popular places, and relevant categories so users can quickly explore the gastronomic offer without needing to search across multiple external sources.
+
+• Campus Map: an interactive map showing all nearby eating spots, whether they're currently open or closed, and a list of nearby places with estimated wait times, directly addressing the lack of centralized, location-aware information.
+
+• Search: a dedicated search option allows users to look for restaurants, specific types of food, or categories and apply relevant filters such as price range, dietary preferences, and distance, making it easier to find an option that matches their immediate needs.
+
+• Place Detail: a dedicated page per restaurant showing photos, hours of operation, location with directions, and general information, giving users the confidence to make a decision without needing to leave the app to verify details elsewhere.
+
+• Saved & Food Preferences: users can save favorite spots, filter by dietary preferences (vegan, gluten-free, halal, vegetarian), and complete a short onboarding survey about the cuisines they enjoy, so recommendations are personalized from the very first use.
+
+• Preferences survey: a short survey presented during onboarding gathers information about the user's preferred cuisines, dietary restrictions, budget preferences, and other relevant food interests. This information is then used to personalize the content shown across the app and make restaurant recommendations more relevant to each user.
+
+Beyond this core solution, we plan on incorporating a set of smart features derived directly from patterns identified in our interviews and refined through our team's divergence-convergence process from MS2:
+
+• A real-time crowd-level indicator, letting users see how busy a restaurant is and its estimated wait time before heading there — responding directly to the frustration described by one interviewee about all students going out to eat at the same time.
+
+• A personalized dietary recommendation engine, automatically filtering and ranking results based on the user's saved dietary profile, addressing the recurring difficulty faced by users with specific dietary restrictions who must repeatedly search for the same limited set of compliant options.
+
+• Planned stretch features for later in the semester include a conversational assistant to suggest a place based on quick prompts (budget, cravings, time available), a schedule-aware suggestion feature that only recommends places reachable within the user's free time between classes, and a group voting tool for friends deciding together where to eat.
+
+Together, these features turn a currently fragmented, word-of-mouth-driven decision process into a single, personalized, and time-aware experience, reducing the uncertainty and repeated disappointment our interviewees described, while helping smaller or lesser-known establishments gain visibility within the university community.
