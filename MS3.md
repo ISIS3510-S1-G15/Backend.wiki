@@ -93,7 +93,7 @@ Our proposed solution is a mobile app that centralizes the university's gastrono
 
 Beyond this core solution, we plan on incorporating a set of smart features derived directly from patterns identified in our interviews and refined through our team's divergence-convergence process from MS2:
 
-• A real-time crowd-level indicator, letting users see how busy a restaurant is and its estimated wait time before heading there — responding directly to the frustration described by one interviewee about all students going out to eat at the same time.
+• A real-time crowd-level indicator, letting users see how busy a restaurant is and its estimated wait time before heading there, responding directly to the frustration described by one interviewee about all students going out to eat at the same time.
 
 • A personalized dietary recommendation engine, automatically filtering and ranking results based on the user's saved dietary profile, addressing the recurring difficulty faced by users with specific dietary restrictions who must repeatedly search for the same limited set of compliant options.
 
