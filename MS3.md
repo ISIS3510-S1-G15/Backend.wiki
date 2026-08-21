@@ -45,6 +45,12 @@ After conducting two interviews, we found the first prospective user: a member o
 
 Link to the empathy map: https://app.mural.co/t/sofia1814/m/sofia1814/1787181904502/f447d629d1565a3ef9645dda400ff756413fdbba?sender=u0bd30612e5567dee74679288
 
+We identifies a second prospective user: a student with very limited time between clases who prioritizes speed, proximity, and predictable when choosing where to eat. Karim mentioned that she sometimes has only around thirty minutes between classes, while Ana María also tends to repeat familiar options when time is limited. This user is mainly affected by the uncertainty of waiting times and distance, which often leads them to choose nearby, known restaurants instead of exploring new alternatives.
+
+<img width="510" height="737" alt="Empathy map 2" src="https://github.com/user-attachments/assets/5d5b2bf9-0f42-4c7b-a9ec-974d89bac8a6" />
+[Link to the empathy map](https://app.mural.co/t/moviles2769/m/moviles2769/1787278184450/37b95db49fb6b916a4e8d4b7845b49f9b620fe65?sender=ucc04ff32bf8fb626e3616352)
+
+
 
 # Identified personas 
 # Description of solution
