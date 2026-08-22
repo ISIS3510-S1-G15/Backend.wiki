@@ -97,6 +97,10 @@ We identified a sixth prospective user: a student on a strict daily budget who w
 
 <img width="1522" height="1637" alt="PersonaTwo" src="https://github.com/user-attachments/assets/0bf51f2d-cce5-476c-bfbf-ded6313fc34f" />
 
+## Persona 3 General - Kevin Hernandez
+<img width="1522" height="1636" alt="PersonaGeneral" src="https://github.com/user-attachments/assets/665e289e-4426-4f9c-a237-1d319015d6d2" />
+
+
 # Description of solution
 _Writen by: Sofia Alcalá and Juan Felipe Ochoa_  
 
