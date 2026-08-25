@@ -48,5 +48,20 @@ The main capabilities of the proposed solution include:
 # Context Canvas
 
 # Business Questions
+## Type 1: App’s telemetry
+    - On average, how many times does a user open the app during a typical academic week?
+## Type 2: Direct user experience improvement
+    - Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat?
+    - How long does it take, on average, for a user to go from opening the app to selecting a place to eat?
+    - What percentage of users complete the food preferences survey during onboarding?
+    - How often do users check or inquire about a restaurant’s occupancy level before deciding to go?
+## Type 3: New or deprecated/updated features
+    - What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)?
+    - What places are saved as favorites but rarely viewed in detail again?
+    - Which sections of the prototype (map, filters, details, favorites) receive the least interaction and could be redesigned or removed?
+## Type 4: Benefits from data
+    - What patterns of traffic by time slot could be shared with partner restaurants to help them better manage their peak hours?
+## Type*: combination of two or more types
+    - How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?
 
 # VD Map
