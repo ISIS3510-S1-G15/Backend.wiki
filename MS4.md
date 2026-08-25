@@ -47,9 +47,8 @@ The main capabilities of the proposed solution include:
 
 # Context Canvas
 
-# Business Questions
+# Business Questions - Sofía Alcalá
 ## Type 1: App’s telemetry
-
     - On average, how many times does a user open the app during a typical academic week?
 ## Type 2: Direct user experience improvement
     - Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat?
