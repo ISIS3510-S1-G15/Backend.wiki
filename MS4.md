@@ -47,7 +47,8 @@ The main capabilities of the proposed solution include:
 
 The following Problems-Alternative-Solutions (PAS) were defined based on the needs and pain points identified for the prospective users and the analytics persona. For each problem, we considered how the persona currently addresses the issue and proposed a solution that improves the current alternative through the application's functionality and analytics capabilities.
 
-| ID | Problem | Alternative | Solution |
+
+| **ID** | **Problem** | **Alternative** | **Solution** |
 |---|---|---|---|
 | 1 | Students and university staff have difficulty discovering the variety of restaurants and food options available around Universidad de los Andes because the information is fragmented across multiple sources. | Users rely on Instagram, TikTok, Google Maps, recommendations from friends, or the restaurants they already know. | The app centralizes the gastronomic offer in a single platform where users can discover and explore nearby restaurants and food options. |
 | 2 | Users have limited time between classes or university activities and may spend too much time comparing different places before deciding where to eat. | Users manually search different platforms, ask friends, or choose a familiar restaurant to avoid spending additional time deciding. | The app provides search, filters, restaurant details, and personalized recommendations that allow users to quickly identify options that match their current needs. |
