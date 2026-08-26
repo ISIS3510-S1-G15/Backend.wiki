@@ -3,7 +3,7 @@
 - [Personas](#personas)
 - [Problems-Alternative-Solutions (PAS)](#problems-alternative-solutions-pas)
 - [Context Canvas](#context-canvas)
-- [Business Questions](#business-questions)
+- [Business Questions](#business-questions---sofía-alcalá)
 - [VD Map](#vd-map)  
 
 # Description of the problems and the proposed solution
