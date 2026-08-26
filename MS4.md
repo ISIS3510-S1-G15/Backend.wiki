@@ -67,7 +67,7 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 
 # Business Questions - Sofía Alcalá
 ## Type 1: App’s telemetry
-   - On avarage, how many times does a user open the app during a typical academic week?
+     - On avarage, how many times does a user open the app during a typical academic week?
 ## Type 2: Direct user experience improvement
    - Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat?
    - How long does it take, on average, for a user to go from opening the app to selecting a place to eat?
