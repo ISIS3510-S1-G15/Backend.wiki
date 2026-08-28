@@ -41,7 +41,9 @@ The main capabilities of the proposed solution include:
 - The possibility of saving and revisiting **favorite restaurants**.
 
 
-# Personas
+# Analytics persona
+<img width="1522" height="1636" alt="Persona" src="https://github.com/user-attachments/assets/39c1ec72-a502-4825-83bb-4206e829e6d5" />
+
 
 # Problems-Alternative-Solutions (PAS)
 
