@@ -67,7 +67,7 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 
 # Context Canvas
 
-# Business Questions - Sofía Alcalá
+# Business Questions
 ## Type 1: App’s telemetry
    - On avarage, how many times does a user open the app during a typical academic week?
 ## Type 2: Direct user experience improvement
