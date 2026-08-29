@@ -66,6 +66,8 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 | 12 | The Product Manager does not know which filters actually help users narrow down restaurant options and which filters are rarely used or provide little value. | She relies on assumptions, interviews, or occasional feedback when deciding whether a filter should be maintained, changed, or removed. | The analytics system tracks how frequently each filter is selected and whether filtered searches lead to restaurant-detail views or favorites, allowing the Product Manager to evaluate the usefulness of each filter. |
 
 # Context Canvas
+<img width="1008" height="428" alt="Diagrama en blanco" src="https://github.com/user-attachments/assets/f695f8da-dcc8-4dbc-a8ab-65d56cafe3d7" />
+
 
 # Business Questions
 ## Type 1: App’s telemetry
