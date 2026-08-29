@@ -85,4 +85,4 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
    - How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?
 
 # VD Map
-<img width="1281" height="607" alt="VD Map" src="https://github.com/user-attachments/assets/33e0b75e-05b9-4b3f-8d85-f2b25b496647" />
+<img width="1481" height="607" alt="VD Map" src="https://github.com/user-attachments/assets/33e0b75e-05b9-4b3f-8d85-f2b25b496647" />
