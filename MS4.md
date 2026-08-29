@@ -81,7 +81,7 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
    - Which sections of the prototype (map, filters, details, favorites) receive the least interaction and could be redesigned or removed?
 ## Type 4: Benefits from data
    - What patterns of traffic by time slot could be shared with partner restaurants to help them better manage their peak hours?
-## Type*: combination of two or more types
+## Type 5: combination of two or more types
    - How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?
 
 # VD Map
