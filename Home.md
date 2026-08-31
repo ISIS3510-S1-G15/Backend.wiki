@@ -3,7 +3,7 @@
 - [MS2](MS2)
 - [MS3](MS3)
 - [MS4](MS4)
-- [Sprint 1 Deliverable](Sprint 1 Deliverable)
+- [Sprint 1 Deliverable](Sprint-1-Deliverable)
 ## Sprint 2
 ## Sprint 3
 ## Sprint 4
