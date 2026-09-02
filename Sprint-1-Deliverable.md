@@ -1,6 +1,6 @@
 # Table of contents
-[Proposed Solution](#proposed-solution)  
-[Description of problems, alternatives and solutions](#description-of-problems,-alternatives-and-solutions)  
+- [Proposed Solution](#proposed-solution)  
+- [Description of problems, alternatives and solutions](#description-of-problems,-alternatives-and-solutions)  
 
 # Proposed Solution
 ## Description of the selected problem
