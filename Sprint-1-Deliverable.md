@@ -16,6 +16,12 @@ There are a large number of restaurants, cafes, and snack spots around the Unive
 A student-centered mobile app that brings together dining options near campus through four key features: an interactive map of nearby locations, search and filters by diet, budget, and distance, detailed information about each location, and a section for favorites and dietary preferences saved during the onboarding process. As smart differentiators, the app includes a real-time indicator of how crowded a place is and a personalized recommendation engine based on the user’s saved dietary preferences.
 ## Revenue model
 Since the target audience consists of college students on a tight budget, charging for app usage or specific features is not a viable primary strategy, as it would discourage adoption of the product. Therefore, the revenue model is based on a source that does not rely on the end user:
+As a team, we evaluated three monetization options for the app:
+- Standard in-app advertising: conventional ad spaces (banners, sponsored content) targeted at businesses in the food and beverage sector and other advertisers interested in the student population.
+- Commissions and paid advertising from partner restaurants: businesses near campus paying to appear prominently in search results or on the map, or through a commission on interactions facilitated by the app.
+- Data monetization: selling insights derived from user reviews to restaurants (for feedback) and new businesses (to understand the market) in an anonymous and aggregated form.
+Ultimately, we decided on standard advertising.
+We chose this option because it’s the simplest to implement at this stage, doesn’t rely on restaurants paying to appear (which makes it easier to build a broad selection from the start), and scales naturally with user growth, without the need for external commercial agreements. Since students have limited budgets, any model that relied on charging them directly wasn’t viable.  
 ## Value proposal
 For students, the app saves time and reduces uncertainty by centralizing in one place information that is currently scattered across multiple platforms, and it personalizes recommendations based on their budget, dietary restrictions, and free time between classes, all at no cost to them. For partner restaurants, the app offers targeted visibility to a high-volume, repeat-business college audience, something that’s difficult to achieve through generic channels like social media or conventional maps.  
 
