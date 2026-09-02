@@ -42,6 +42,7 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 # Description of Personas
 ## Persona 1
 <img width="600" height="650" alt="PersonaOne" src="https://github.com/user-attachments/assets/6c57cdc9-90e1-49e4-9a47-57e799112fda" />  
+
 ## Persona 2
 <img width="600" height="650" alt="PersonaTwo" src="https://github.com/user-attachments/assets/0bf51f2d-cce5-476c-bfbf-ded6313fc34f" />
 
