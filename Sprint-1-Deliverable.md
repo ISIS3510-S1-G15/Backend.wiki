@@ -1,5 +1,5 @@
 # Table of contents
-[Proposed Solution](#proposed-solution)
+[Proposed Solution](#proposed-solution)  
 [Description of problems, alternatives and solutions](#description-of-problems,-alternatives-and-solutions)  
 
 # Proposed Solution
