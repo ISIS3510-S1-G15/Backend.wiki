@@ -81,7 +81,7 @@ We identified a fifth prospective user: a student who usually eats with a large 
 ## Empathy Map 6 
 We identified a sixth prospective user: a student on a strict daily budget who wants to find affordable, filling meals near campus without sacrificing quality. This user is highly sensitive to the elevated prices of many popular spots and the hidden costs of eating out, constantly searching for daily specials, combos, or student discounts to make their weekly allowance last. They are mainly affected by the financial stress of dining around campus, which often leads them to walk further away to find cheaper alternatives, skip buying drinks, or feel excluded when their friends choose more expensive restaurants.
 
-<img width="1447" height="800" alt="image" src="https://github.com/user-attachments/assets/024b8821-0c4e-405a-80a7-7b670855eebc" />
+<img width="1447" height="700" alt="image" src="https://github.com/user-attachments/assets/024b8821-0c4e-405a-80a7-7b670855eebc" />
 
 [Link to the Empathy Map](https://canva.link/0zu82kpqiu0p34f)
 
