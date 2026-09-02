@@ -41,14 +41,14 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 # Context Canvas
 # Description of Personas
 # Empathy Maps  
-## Empathy Map 1 - Sofía Alcalá
+## Empathy Map 1
 After conducting two interviews, we found the first prospective user: a member of the university community who invest time and effort in doing research before choosing where to eat near campus. They check reviews on Instagram or TikTok and is influenced by a place’s popularity or recommendations from friends, but they discover that this preliminary research doesn’t guarantee a good experience: as happened to Karim, who arrived with high expectations at a spot very popular among students and ended up disappointed because “the burger wasn’t that good,” or as Ana María describes it more subtly, acknowledging that even when she’s seen very good reviews, she sometimes ends up disappointed and admits that “it’s not so certain that the effort was worth it.” This user experiences a constant tension between the effort they put into gathering information and the real uncertainty of whether that information will translate into a good decision, which gradually erodes their trust in the sources they use to choose where to eat.  
 
 <img width="500" height="700" alt="Empathy map_2026-08-20_21-31-20" src="https://github.com/user-attachments/assets/8c299f9c-1d8f-491c-af03-6cc49f39d3e2" />  
 
 [Link to the empathy map](https://app.mural.co/t/sofia1814/m/sofia1814/1787181904502/f447d629d1565a3ef9645dda400ff756413fdbba?sender=u0bd30612e5567dee74679288)
 
-## Empathy Map 2 - Juan Felipe Ochoa
+## Empathy Map 2 
 
 We identified a second prospective user: a student with very limited time between clases who prioritizes speed, proximity, and predictable when choosing where to eat. Karim mentioned that she sometimes has only around thirty minutes between classes, while Ana María also tends to repeat familiar options when time is limited. This user is mainly affected by the uncertainty of waiting times and distance, which often leads them to choose nearby, known restaurants instead of exploring new alternatives.
 
@@ -57,7 +57,7 @@ We identified a second prospective user: a student with very limited time betwee
 [Link to the Empathy Map](https://app.mural.co/t/moviles2769/m/moviles2769/1787278184450/37b95db49fb6b916a4e8d4b7845b49f9b620fe65?sender=ucc04ff32bf8fb626e3616352
 )
 
-## Empathy Map 3 - Juan Felipe Ochoa
+## Empathy Map 3 
 
 We identified a third prospective user, a student with specific dietary preferences who looks for balanced, affordable, and suitable food options near campus. Ana María, for example, follows a vegetarian diet and often returns to familiar restaurants because she already knows they offer meals that fit both her nutritional expectations and budget. Although there is a wide gastronomic offer around the university, this user faces fewer realistic options once dietary needs, price, variety, and available time are considered together, which often leads them to rely on the same trusted places instead of exploring new alternatives.
 
@@ -65,12 +65,12 @@ We identified a third prospective user, a student with specific dietary preferen
 
 [Link to the Empathy Map](https://app.mural.co/t/moviles2769/m/moviles2769/1787281470013/1e8c26decef0930a5921724ee7fada822abc3f9b?sender=ucc04ff32bf8fb626e3616352)
 
-## Empathy Map 4 - Jeronimo Vasquez Ponce
+## Empathy Map 4 
 We identified a fourth prospective user: a student with a limited food budget who wants to find affordable options near campus without sacrificing quality or variety. This user usually compares prices, checks menus, looks for promotions or lunch specials, and often returns to familiar places where they already know how much they will spend. However, prices are not always clearly available online and promotions can change frequently, making it difficult to know which option offers the best value. As a result, this user may feel frustrated or limited by their budget and tends to prioritize restaurants with predictable prices and a good price–quality balance instead of exploring more expensive or unfamiliar alternatives.
 
-<img width="500" height="650" alt="Empathy Map 4_2026-08-21_22-46-41" src="https://github.com/user-attachments/assets/8f339b78-651b-4394-b94f-569992827df2" />
+<img width="1000" height="1500" alt="Empathy Map 4_2026-08-21_22-46-41" src="https://github.com/user-attachments/assets/8f339b78-651b-4394-b94f-569992827df2" />
 
-## Empathy Map 5 - Alejandro Franco
+## Empathy Map 5
 We identified a fifth prospective user: a student who usually eats with a large group of friends and struggles to find a place where everyone agrees and can sit together. This user experiences the constant tension of balancing different cravings, individual budgets, and the physical space available at nearby restaurants. The challenge of group decision-making often wastes a significant portion of their short break time, which frequently leads them to compromise on their preferred food or settle for the same familiar spot just to avoid further arguing and ensure the whole group can actually eat together.
 
 <img width="1024" height="579" alt="image" src="https://github.com/user-attachments/assets/647d0a55-bd15-48ab-9c27-f4d5a6756f4b" />
@@ -78,7 +78,7 @@ We identified a fifth prospective user: a student who usually eats with a large 
 [Link to the Empathy Map](https://canva.link/0zu82kpqiu0p34f)
 
 
-## Empathy Map 6 - Alejandro Franco
+## Empathy Map 6 
 We identified a sixth prospective user: a student on a strict daily budget who wants to find affordable, filling meals near campus without sacrificing quality. This user is highly sensitive to the elevated prices of many popular spots and the hidden costs of eating out, constantly searching for daily specials, combos, or student discounts to make their weekly allowance last. They are mainly affected by the financial stress of dining around campus, which often leads them to walk further away to find cheaper alternatives, skip buying drinks, or feel excluded when their friends choose more expensive restaurants.
 
 <img width="1447" height="800" alt="image" src="https://github.com/user-attachments/assets/024b8821-0c4e-405a-80a7-7b670855eebc" />
