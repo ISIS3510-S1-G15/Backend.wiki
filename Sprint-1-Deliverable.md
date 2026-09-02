@@ -12,4 +12,4 @@ Since the target audience consists of college students on a tight budget, chargi
 ## Value proposal
 For students, the app saves time and reduces uncertainty by centralizing in one place information that is currently scattered across multiple platforms, and it personalizes recommendations based on their budget, dietary restrictions, and free time between classes, all at no cost to them. For partner restaurants, the app offers targeted visibility to a high-volume, repeat-business college audience, something that’s difficult to achieve through generic channels like social media or conventional maps.  
 
-#Description of problems, alternatives and solutions
+# Description of problems, alternatives and solutions
