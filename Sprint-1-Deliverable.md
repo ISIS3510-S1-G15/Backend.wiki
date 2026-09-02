@@ -1,6 +1,13 @@
 # Table of contents
 - [Proposed Solution](#proposed-solution)  
 - [Description of problems, alternatives and solutions](#description-of-problems,-alternatives-and-solutions)  
+- [Context Canvas](#context-canvas)
+- [Description of personas](#description-of-personas)
+- [Empathy Maps](#empathy-maps)
+- [Business Questions](#business-questions)
+- [VD Map](#vd-map)
+- [Functional Scenarios](#functional-scenarios)
+- [Quality Scenarios](#quality-scenarios)
 
 # Proposed Solution
 ## Description of the selected problem
@@ -29,4 +36,12 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 | 9 | Users may repeatedly choose the same restaurants because they do not know which less familiar places offer food similar to what they already enjoy. | They rely on recommendations from friends, social media posts, or continue visiting the same known restaurants. | The app uses the user's selected cuisine preferences, favorites, and previous interactions to recommend less familiar restaurants with similar characteristics. |
 | 10 | The Product Manager cannot easily identify whether users abandon the restaurant discovery process after performing a search without opening any restaurant. | She reviews general usage metrics or user feedback, but cannot determine at which specific point users stop interacting with the search flow. | The platform records search events, result impressions, restaurant-detail openings, and subsequent actions so the Product Manager can identify searches that frequently end without meaningful interaction. |
 | 11 | The Product Manager cannot easily determine whether personalized restaurant recommendations are relevant and useful to users. | She relies on occasional feedback or general application usage without directly measuring how users interact with the recommendations they receive. | The platform tracks interactions with personalized recommendations, such as recommendation views, restaurant detail visits, and favorites, allowing the Product Manager to evaluate their effectiveness and identify opportunities to improve personalization. |
-| 12 | The Product Manager does not know which filters actually help users narrow down restaurant options and which filters are rarely used or provide little value. | She relies on assumptions, interviews, or occasional feedback when deciding whether a filter should be maintained, changed, or removed. | The analytics system tracks how frequently each filter is selected and whether filtered searches lead to restaurant-detail views or favorites, allowing the Product Manager to evaluate the usefulness of each filter. |
+| 12 | The Product Manager does not know which filters actually help users narrow down restaurant options and which filters are rarely used or provide little value. | She relies on assumptions, interviews, or occasional feedback when deciding whether a filter should be maintained, changed, or removed. | The analytics system tracks how frequently each filter is selected and whether filtered searches lead to restaurant-detail views or favorites, allowing the Product Manager to evaluate the usefulness of each filter. |  
+
+# Context Canvas
+# Description of Personas
+# Empathy Maps
+# Business Questions
+# VD Map
+# Functional Scenarios
+# Quality scenarios
