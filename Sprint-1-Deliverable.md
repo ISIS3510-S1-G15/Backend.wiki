@@ -41,9 +41,9 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 # Context Canvas
 # Description of Personas
 ## Persona 1
-<img width="1522" height="1536" alt="PersonaOne" src="https://github.com/user-attachments/assets/6c57cdc9-90e1-49e4-9a47-57e799112fda" />
+<img width="600" height="650" alt="PersonaOne" src="https://github.com/user-attachments/assets/6c57cdc9-90e1-49e4-9a47-57e799112fda" />  
 ## Persona 2
-<img width="1522" height="1537" alt="PersonaTwo" src="https://github.com/user-attachments/assets/0bf51f2d-cce5-476c-bfbf-ded6313fc34f" />
+<img width="600" height="650" alt="PersonaTwo" src="https://github.com/user-attachments/assets/0bf51f2d-cce5-476c-bfbf-ded6313fc34f" />
 
 # Empathy Maps  
 ## Empathy Map 1
