@@ -19,7 +19,8 @@ Since the target audience consists of college students on a tight budget, chargi
 As a team, we evaluated three monetization options for the app:
 - Standard in-app advertising: conventional ad spaces (banners, sponsored content) targeted at businesses in the food and beverage sector and other advertisers interested in the student population.
 - Commissions and paid advertising from partner restaurants: businesses near campus paying to appear prominently in search results or on the map, or through a commission on interactions facilitated by the app.
-- Data monetization: selling insights derived from user reviews to restaurants (for feedback) and new businesses (to understand the market) in an anonymous and aggregated form.
+- Data monetization: selling insights derived from user reviews to restaurants (for feedback) and new businesses (to understand the market) in an anonymous and aggregated form.  
+
 Ultimately, we decided on standard advertising.
 We chose this option because it’s the simplest to implement at this stage, doesn’t rely on restaurants paying to appear (which makes it easier to build a broad selection from the start), and scales naturally with user growth, without the need for external commercial agreements. Since students have limited budgets, any model that relied on charging them directly wasn’t viable.  
 ## Value proposal
