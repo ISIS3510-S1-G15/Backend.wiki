@@ -1,5 +1,6 @@
 # Table of contents
 [Proposed Solution](#proposed-solution)
+[Description of problems, alternatives and solutions](#description-of-problems,-alternatives-and-solutions)  
 
 # Proposed Solution
 ## Description of the selected problem
@@ -9,4 +10,6 @@ A student-centered mobile app that brings together dining options near campus th
 ## Revenue model
 Since the target audience consists of college students on a tight budget, charging for app usage or specific features is not a viable primary strategy, as it would discourage adoption of the product. Therefore, the revenue model is based on a source that does not rely on the end user:
 ## Value proposal
-For students, the app saves time and reduces uncertainty by centralizing in one place information that is currently scattered across multiple platforms, and it personalizes recommendations based on their budget, dietary restrictions, and free time between classes, all at no cost to them. For partner restaurants, the app offers targeted visibility to a high-volume, repeat-business college audience, something that’s difficult to achieve through generic channels like social media or conventional maps.
+For students, the app saves time and reduces uncertainty by centralizing in one place information that is currently scattered across multiple platforms, and it personalizes recommendations based on their budget, dietary restrictions, and free time between classes, all at no cost to them. For partner restaurants, the app offers targeted visibility to a high-volume, repeat-business college audience, something that’s difficult to achieve through generic channels like social media or conventional maps.  
+
+#Description of problems, alternatives and solutions
