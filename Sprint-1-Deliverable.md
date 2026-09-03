@@ -13,7 +13,18 @@
 ## Description of the selected problem
 There are a large number of restaurants, cafes, and snack spots around the Universidad de los Andes, but there is no centralized platform where students can discover and compare these dining options. Currently, students rely on a fragmented mix of Instagram, visiting restaurants to check menus, word of mouth, and WhatsApp groups to decide where to eat, a process that is slow, inconsistent, and fails to account for personal constraints such as budget, dietary preferences, or limited free time between classes. This leads to recurring frustrations, such as arriving at crowded places during peak hours without knowing it beforehand, being disappointed despite having done research beforehand, and ending up repeating the same choices because they can’t find alternatives that fit their constraints.
 ## Description of the proposed solution 
-A student-centered mobile app that brings together dining options near campus through four key features: an interactive map of nearby locations, search and filters by diet, budget, and distance, detailed information about each location, and a section for favorites and dietary preferences saved during the onboarding process. As smart differentiators, the app includes a real-time indicator of how crowded a place is and a personalized recommendation engine based on the user’s saved dietary preferences.
+Our proposed solution is a mobile application that centralizes the gastronomic offer available around Universidad de los Andes and supports users throughout the process of discovering, comparing, and selecting where to eat. Instead of requiring users to search through multiple social networks, maps, or recommendations from other people, the application provides a single platform where relevant information about nearby restaurants and food options can be explored in a structured and accessible way.
+The application allows users to discover restaurants from a personalized home screen, search for specific places or food categories, and explore nearby options through an interactive campus map. Each restaurant can provide relevant information such as its location, type of food, estimated price range, opening hours, dietary alternatives, and other characteristics that can influence the user's decision. Users can also save their favorite places and complete a preference survey that helps the application understand factors such as preferred cuisines, budget, and dietary restrictions.
+Additionally, the proposed solution seeks to reduce uncertainty during the decision-making process by incorporating information such as estimated crowd levels and waiting times. By combining restaurant information, user preferences, location, and interaction data, the application can provide more relevant recommendations and help users quickly identify alternatives that fit their current needs.
+The main capabilities of the proposed solution include:
+- A **Home Discover** section with restaurant suggestions and relevant food options.
+- A **Search** functionality to find restaurants based on specific criteria.
+- An interactive **Campus Map** displaying nearby gastronomic options.
+- Detailed restaurant information to support comparison between alternatives.
+- A **Preference Survey** to identify user interests, budget, dietary restrictions, and food preferences.
+- **Personalized recommendations** based on user preferences and interactions with the application.
+- Information about **estimated crowd levels and waiting times** to support faster dining decisions.
+- The possibility of saving and revisiting **favorite restaurants**.
 ## Revenue model
 Since the target audience consists of college students on a tight budget, charging for app usage or specific features is not a viable primary strategy, as it would discourage adoption of the product. Therefore, the revenue model is based on a source that does not rely on the end user:
 As a team, we evaluated three monetization options for the app:
@@ -46,12 +57,17 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 | 12 | The Product Manager does not know which filters actually help users narrow down restaurant options and which filters are rarely used or provide little value. | She relies on assumptions, interviews, or occasional feedback when deciding whether a filter should be maintained, changed, or removed. | The analytics system tracks how frequently each filter is selected and whether filtered searches lead to restaurant-detail views or favorites, allowing the Product Manager to evaluate the usefulness of each filter. |  
 
 # Context Canvas
+<img width="1008" height="428" alt="Diagrama en blanco" src="https://github.com/user-attachments/assets/f695f8da-dcc8-4dbc-a8ab-65d56cafe3d7" />
+
 # Description of Personas
 ## Persona 1
 <img width="600" height="650" alt="PersonaOne" src="https://github.com/user-attachments/assets/6c57cdc9-90e1-49e4-9a47-57e799112fda" />  
 
 ## Persona 2
 <img width="600" height="650" alt="PersonaTwo" src="https://github.com/user-attachments/assets/0bf51f2d-cce5-476c-bfbf-ded6313fc34f" />
+
+## Analytics Persona
+<img width="1522" height="1636" alt="Persona" src="https://github.com/user-attachments/assets/39c1ec72-a502-4825-83bb-4206e829e6d5" />
 
 # Empathy Maps  
 ## Empathy Map 1
@@ -99,6 +115,25 @@ We identified a sixth prospective user: a student on a strict daily budget who w
 [Link to the Empathy Map](https://canva.link/0zu82kpqiu0p34f)
 
 # Business Questions
+## Type 1: App’s telemetry
+   - On avarage, how many times does a user open the app during a typical academic week?
+   - How long does it take for the real-time occupancy indicator to update after a place reports its status?
+## Type 2: Direct user experience improvement
+   - Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat?
+   - How long does it take, on average, for a user to go from opening the app to selecting a place to eat?
+   - What percentage of users complete the food preferences survey during onboarding?
+   - How often do users check or inquire about a restaurant’s occupancy level before deciding to go?
+## Type 3: New or deprecated/updated features
+   - What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)?
+   - What places are saved as favorites but rarely viewed in detail again?
+   - Which sections of the prototype (map, filters, details, favorites) receive the least interaction and could be redesigned or removed?
+   - How often do users go back and edit their saved dietary preferences after their first use?
+## Type 4: Benefits from data
+   - What patterns of traffic by time slot could be shared with partner restaurants to help them better manage their peak hours?
+   - What type of report based on anonymous reviews (visit volume, recurring complaints, overall sentiment) would be most valuable to offer partner restaurants?
+## Type 5: combination of two or more types
+   - How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?
+   - How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place?
 # VD Map
 # Functional Scenarios
 # Quality scenarios
