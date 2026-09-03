@@ -67,7 +67,7 @@ The following Problems-Alternative-Solutions (PAS) were defined based on the nee
 <img width="600" height="650" alt="PersonaTwo" src="https://github.com/user-attachments/assets/0bf51f2d-cce5-476c-bfbf-ded6313fc34f" />
 
 ## Analytics Persona
-<img width="1522" height="1636" alt="Persona" src="https://github.com/user-attachments/assets/39c1ec72-a502-4825-83bb-4206e829e6d5" />
+<img width="600" height="650" alt="Persona" src="https://github.com/user-attachments/assets/39c1ec72-a502-4825-83bb-4206e829e6d5" />
 
 # Empathy Maps  
 ## Empathy Map 1
