@@ -258,5 +258,11 @@ Quality scenarios describe how the application should react when changes in the 
 | **Changes in the context** | An unexpected bug or internal error occurs, causing the application to crash. |
 | **System reaction** | The application collects relevant crash information and sends it to the backend service for analysis. When the user reopens the app, the system starts normally and informs the user that an unexpected error occurred. |
 
-
+| Scenario | 12 |
+|---|---|
+| **Scenario Name** | Favorite Not Saved Due to Lost Connection |
+| **Quality Attributes** | Resilience, Eventual Connectivity |
+| **App Status** | The user is viewing a restaurant and selects the option to save it as a favorite. |
+| **Changes in the context** | The internet connection is lost before the favorite is successfully saved in the backend. |
+| **System reaction** | The application temporarily stores the favorite action locally. When the internet connection is restored, the application sends the pending request to the backend and synchronizes the user's favorites. |
 
