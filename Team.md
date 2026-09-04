@@ -6,7 +6,7 @@
 - Camilo Andres Tellez Sanguino
 - Jeronimo Vasquez Ponce
 
-### 👑Leader👑: Sofia Alcala Gonzalez
+**👑Leader👑: Sofia Alcala Gonzalez**
 
 ## Subgroups
 ### Flutter
