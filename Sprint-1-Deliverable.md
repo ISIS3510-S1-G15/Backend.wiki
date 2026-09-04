@@ -202,5 +202,61 @@ Quality scenarios describe how the application should react when changes in the 
 | **Changes in the context** | The application cannot obtain updated crowd or waiting-time information. |
 | **System reaction** | The application indicates that the estimate may be outdated and still allows the user to access the rest of the restaurant information and compare alternatives. |
 
+| Scenario | 5 |
+|---|---|
+| **Scenario Name** | Search Results Take Too Long to Update |
+| **Quality Attributes** | Performance, Responsiveness, Usability |
+| **App Status** | The user is viewing restaurant search results and applies a new filter such as price range, food category, or dietary restriction. |
+| **Changes in the context** | The backend takes longer than expected to process the new filter combination and return updated results. |
+| **System reaction** | The application keeps the interface responsive, shows a loading indicator, and updates the results as soon as the filtered information is available without freezing the current screen. |
+
+| Scenario | 6 |
+|---|---|
+| **Scenario Name** | Map Data Fails to Load |
+| **Quality Attributes** | Availability, Resilience, Usability |
+| **App Status** | The user opens the map to explore restaurants near Universidad de los Andes. |
+| **Changes in the context** | The map data or restaurant location information cannot be loaded temporarily. |
+| **System reaction** | The application informs the user that the map information is unavailable and allows them to continue discovering restaurants through search, filters, or other available sections of the app. |
+
+| Scenario | 7 |
+|---|---|
+| **Scenario Name** | Favorite Restaurant Cannot Be Saved |
+| **Quality Attributes** | Reliability, Availability, Usability |
+| **App Status** | The user is viewing a restaurant detail page and attempts to add the restaurant to their favorites. |
+| **Changes in the context** | The request to save the favorite cannot be completed because the service is temporarily unavailable. |
+| **System reaction** | The application informs the user that the restaurant could not be saved, keeps the current restaurant information visible, and allows the user to retry the action later. |
+
+| Scenario | 8 |
+|---|---|
+| **Scenario Name** | Restaurant Information Is Incomplete |
+| **Quality Attributes** | Reliability, Data Accuracy, Usability |
+| **App Status** | The user opens a restaurant detail page to compare information such as price range, dietary options, opening hours, and location. |
+| **Changes in the context** | One or more restaurant attributes are unavailable or missing from the data source. |
+| **System reaction** | The application clearly indicates which information is unavailable instead of displaying incorrect or fabricated values, while still presenting the remaining restaurant information. |
+
+| Scenario | 9 |
+|---|---|
+| **Scenario Name** | Application Rotated |
+| **Quality Attributes** | Responsiveness, Usability |
+| **App Status** | The user is browsing gastronomic options, using the map, applying filters, or viewing the details of a restaurant. |
+| **Changes in the context** | The user rotates the device 90° from portrait mode to landscape mode. |
+| **System reaction** | The application remains in portrait mode and preserves the current screen and user progress without interrupting the ongoing interaction. |
+
+| Scenario | 10 |
+|---|---|
+| **Scenario Name** | Screen Size Changes |
+| **Quality Attributes** | Responsiveness, Usability |
+| **App Status** | The user is browsing Home Discover, search results, the map, or restaurant details on a supported mobile device. |
+| **Changes in the context** | The application is opened on a device with a different screen size or resolution. |
+| **System reaction** | The interface adapts to the available screen dimensions without hiding essential information, overlapping controls, or preventing access to core functionality. |
+
+| Scenario | 11 |
+|---|---|
+| **Scenario Name** | Crash in the Application |
+| **Quality Attributes** | Usability, Reliability |
+| **App Status** | The application is running and the user is browsing gastronomic options, viewing restaurant details, or using search and filters. |
+| **Changes in the context** | An unexpected bug or internal error occurs, causing the application to crash. |
+| **System reaction** | The application collects relevant crash information and sends it to the backend service for analysis. When the user reopens the app, the system starts normally and informs the user that an unexpected error occurred. |
+
 
 
