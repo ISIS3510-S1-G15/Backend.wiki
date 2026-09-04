@@ -166,3 +166,41 @@ Functional Scenarios describe how prospective users interact with the main featu
 12. Given that the recommendations initially shown do not match what I currently want to eat, I want to modify my search criteria or preferences, so the application can show alternatives that better match my current needs. *(Typing and selecting filters on the screen)*
 
 # Quality scenarios
+
+Quality scenarios describe how the application should react when changes in the execution context affect its normal operation. Each scenario identifies the relevant quality attributes, the current status of the application, the contextual change, and the expected system reaction.
+
+| Scenario | 1 |
+|---|---|
+| **Scenario Name** | Loss of Connectivity During Restaurant Search |
+| **Quality Attributes** | Availability, Resilience, Usability |
+| **App Status** | The user is browsing restaurant options around Universidad de los Andes and has already loaded a list of gastronomic places. |
+| **Changes in the context** | While the user performs a new search or changes a filter, the mobile device temporarily loses its internet connection. |
+| **System reaction** | The application remains stable, informs the user that the connection has been lost, preserves previously loaded information when possible, and allows the user to retry once connectivity is restored. |
+
+| Scenario | 2 |
+|---|---|
+| **Scenario Name** | High Demand During Lunch Hours |
+| **Quality Attributes** | Performance, Scalability, Availability |
+| **App Status** | The application is operating normally and users are searching, filtering, and browsing restaurant options around campus. |
+| **Changes in the context** | During the main lunch period, a significantly larger number of students simultaneously access the application. |
+| **System reaction** | The system continues processing requests without becoming unavailable, and searches, filters, and restaurant detail views continue responding within an acceptable time. |
+
+
+| Scenario | 3 |
+|---|---|
+| **Scenario Name** | Personalized Recommendations Cannot Be Generated |
+| **Quality Attributes** | Availability, Resilience, Usability |
+| **App Status** | The user has previously completed the preference survey and has interaction history used for personalized recommendations. |
+| **Changes in the context** | The application is temporarily unable to generate or retrieve personalized recommendations. |
+| **System reaction** | The application continues showing general gastronomic options and keeps search, filters, map, and restaurant details available. |
+
+| Scenario | 4 |
+|---|---|
+| **Scenario Name** | Crowd or Waiting-Time Information Is Not Current |
+| **Quality Attributes** | Data Accuracy, Reliability, Usability |
+| **App Status** | The user is evaluating a restaurant and checks its estimated crowd level or waiting time. |
+| **Changes in the context** | The application cannot obtain updated crowd or waiting-time information. |
+| **System reaction** | The application indicates that the estimate may be outdated and still allows the user to access the rest of the restaurant information and compare alternatives. |
+
+
+
