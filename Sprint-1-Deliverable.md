@@ -139,4 +139,30 @@ We identified a sixth prospective user: a student on a strict daily budget who w
    - How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place?
 # VD Map
 # Functional Scenarios
+Functional Scenarios describe how prospective users interact with the main features of the application in realistic situations. The scenarios follow the structure proposed in the book, combining the user's context or need, the expected outcome, and the interaction performed with the application.
+
+1. As a student looking for a place to eat near Universidad de los Andes, I want to browse the available gastronomic options around campus, so I can discover restaurants beyond the places I already know. *(Scrolling on the screen)*
+
+2. Given that I have a specific type of food in mind, I want to search restaurants by name or food category, so I can quickly find options that match what I want to eat. *(Typing on the keyboard)*
+
+3. Given that I am vegetarian or have another dietary restriction, I want to filter the available restaurants by dietary options, so I only see places that can satisfy my needs. *(Clicking on the screen)*
+
+4. As a student with a limited budget, I want to filter or compare restaurants according to their price range, so I can identify options that fit the amount of money I am willing to spend. *(Clicking on the screen)*
+
+5. Given that I have limited time between classes, I want to see the estimated waiting time or crowd level of a restaurant, so I can avoid choosing a place where I may not have enough time to eat. *(Scrolling on the screen)*
+
+6. As a student who does not know all the gastronomic options around campus, I want to explore restaurants through a map, so I can understand where each option is located relative to my current position. *(Dragging and clicking on the map)*
+
+7. Given that I am comparing different alternatives, I want to open the detailed information of a restaurant, so I can review its cuisine type, approximate price, location, opening hours, and dietary options before deciding where to eat. *(Clicking on the screen)*
+
+8. As a user with particular food preferences, I want to complete a preference survey with information such as my preferred cuisines, budget, and dietary restrictions, so the application can provide recommendations that are more relevant to me. *(Selecting options on the screen)*
+
+9. Given that I have already provided my preferences and interacted with restaurants in the application, I want to receive personalized restaurant recommendations, so I can discover places that are more likely to match my interests. *(Scrolling on the Home Discover screen)*
+
+10. As a user who finds a restaurant that I like or want to visit later, I want to save it as a favorite, so I can easily find it again without repeating the search process. *(Clicking on the favorite button)*
+
+11. Given that I have saved several restaurants as favorites, I want to access my saved places from one section of the application, so I can quickly reconsider restaurants that previously caught my attention. *(Clicking and scrolling on the screen)*
+
+12. Given that the recommendations initially shown do not match what I currently want to eat, I want to modify my search criteria or preferences, so the application can show alternatives that better match my current needs. *(Typing and selecting filters on the screen)*
+
 # Quality scenarios
