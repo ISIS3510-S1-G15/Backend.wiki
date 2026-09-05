@@ -273,4 +273,4 @@ Quality scenarios describe how the application should react when changes in the 
 [Ethics Video On Youtube](https://youtu.be/8YHH7IKeZmY)
 
 _In Case the one above doesn't work_
-[Ethics Video on Onedrive](https://uniandes-my.sharepoint.com/:v:/g/personal/k_hernandezt_uniandes_edu_co/IQCUv68lsoj5SI760StmEYMaARsPwjnAhq0gajwcadVCytw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=gjaCzI)
+[Ethics Video on Onedrive](https://uniandes-my.sharepoint.com/:v:/g/personal/k_hernandezt_uniandes_edu_co/IQCUv68lsoj5SI760StmEYMaARsPwjnAhq0gajwcadVCytw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XuoVTx)
