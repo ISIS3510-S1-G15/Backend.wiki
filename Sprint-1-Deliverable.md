@@ -138,7 +138,7 @@ We identified a sixth prospective user: a student on a strict daily budget who w
    - How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?
    - How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place?
 # VD Map
-<img width="950" height="800" alt="Blank diagram (6)" src="https://github.com/user-attachments/assets/e0835b05-c449-43d5-a7cd-dbfee6072796" />
+<img width="1000" height="800" alt="Blank diagram (6)" src="https://github.com/user-attachments/assets/e0835b05-c449-43d5-a7cd-dbfee6072796" />
 
 # Functional Scenarios
 Functional Scenarios describe how prospective users interact with the main features of the application in realistic situations. The scenarios follow the structure proposed in the book, combining the user's context or need, the expected outcome, and the interaction performed with the application.
