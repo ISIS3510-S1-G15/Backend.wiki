@@ -8,6 +8,7 @@
 - [VD Map](#vd-map)
 - [Functional Scenarios](#functional-scenarios)
 - [Quality Scenarios](#quality-scenarios)
+- [Ethics Video](#ethics-video)
 
 # Proposed Solution
 ## Description of the selected problem
@@ -266,5 +267,7 @@ Quality scenarios describe how the application should react when changes in the 
 | **Quality Attributes** | Resilience, Eventual Connectivity |
 | **App Status** | The user is viewing a restaurant and selects the option to save it as a favorite. |
 | **Changes in the context** | The internet connection is lost before the favorite is successfully saved in the backend. |
-| **System reaction** | The application temporarily stores the favorite action locally. When the internet connection is restored, the application sends the pending request to the backend and synchronizes the user's favorites. |
+| **System reaction** | The application temporarily stores the favorite action locally. When the internet connection is restored, the application sends the pending request to the backend and synchronizes the user's favorites. |  
+
+# Ethics Video
 
