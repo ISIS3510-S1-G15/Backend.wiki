@@ -7,6 +7,8 @@ Unlike the current approach students take piecing together information from Inst
 
 # UI/UX Design
 ## Colour palette
+<img width="1080" height="926" alt="Multi Color Pallete Instagram Post" src="https://github.com/user-attachments/assets/a4a67e73-e234-4fbb-a5a6-2c6a8cc74e63" />
+
 ## Fonts
 ## Icons and images
 ## UI prototype
