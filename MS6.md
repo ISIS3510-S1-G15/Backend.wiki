@@ -12,5 +12,7 @@ Unlike the current approach students take piecing together information from Inst
 ## Fonts
 ## Icons and images
 ## UI prototype
+The prototype can be found [here](https://www.figma.com/make/oZrhN247SGqOFco8GiTja3/Mobile-Restaurant-Directory-Views?t=IUcM58S9oc6qsZCY-20&fullscreen=1).
+
 ## Navigational pattern
 
