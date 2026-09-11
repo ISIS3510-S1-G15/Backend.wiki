@@ -24,4 +24,22 @@ Finally, the limited color palette (two dominant tones, one accent, and one func
 The prototype can be found [here](https://www.figma.com/make/oZrhN247SGqOFco8GiTja3/Mobile-Restaurant-Directory-Views?t=IUcM58S9oc6qsZCY-20&fullscreen=1).
 
 ## Navigational pattern
+### 1. Sequential Navigation — Initial Survey
+<img width="350" height="96" alt="nav 1" src="https://github.com/user-attachments/assets/734f387e-faaf-4754-bd8e-9c95c9a41044" />
 
+We use a **Sequential Navigation pattern** for the initial preference survey. The **Continue** button guides the user through the survey step by step, keeping the process simple and focused. During this flow, the main navigation bar is intentionally hidden because completing the survey is required before accessing the rest of the application. This also prevents users from leaving the process accidentally and ensures that the app has the information needed to provide personalized recommendations.
+
+### 2. Bottom Navigation Bar
+<img width="376" height="92" alt="nav 2" src="https://github.com/user-attachments/assets/6807ddc3-2a1c-4735-94d8-e3ae92e81535" />
+
+We use a **Bottom Navigation Bar pattern** to provide direct access to the main sections of the application: **Discover, Search, Map, Saved, and Profile**. These are the most important and frequently used views, so keeping them permanently accessible reduces the number of steps required to move between them. The selected section is also visually highlighted, helping users understand where they are within the application.
+
+### 3. Modal Navigation — Crowd Report
+<img width="397" height="767" alt="nav 3" src="https://github.com/user-attachments/assets/0459e816-0cd6-4f1d-8bf9-88d7a96d53e9" />
+
+We use a **Modal Navigation pattern** for the crowd-reporting interaction. The report appears as a focused layer over the current screen, allowing users to provide information without losing the context of the restaurant they were viewing. Since this is a short and optional task, the user can either submit the report or skip it and immediately return to the normal navigation flow.
+
+### 4. Contextual / Action Navigation — Reviews
+<img width="436" height="147" alt="nav 4" src="https://github.com/user-attachments/assets/cf4d6ba1-cc52-4166-85d8-cf66ad596820" />
+
+We use **Contextual Navigation through action buttons** for secondary actions such as viewing or writing restaurant reviews. Buttons such as **See Reviews** and **Write a Review** are placed inside the restaurant details view because these actions are directly related to the restaurant currently being explored. This keeps secondary functionality close to its relevant content without adding unnecessary options to the main navigation bar.
