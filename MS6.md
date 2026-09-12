@@ -19,6 +19,20 @@ The contrast between the dark brown and cream background gives the interface a c
 Finally, the limited color palette (two dominant tones, one accent, and one functional color) keeps the interface easy to scan quickly, which matters given the real context of use, which is making a fast decision about where to eat between classes.
 
 ## Fonts
+
+The app uses a single rounded, geometric sans-serif typeface (Poppins) across the entire interface, relying on weight and size — rather than multiple font families — to build visual hierarchy, keeping the typography consistent with the warm, approachable identity established by the color palette and custom icons.
+
+| Text Element | Weight | Size | Usage |
+|---|---|---|---|
+| Primary Headlines | Bold / ExtraBold | 24–28pt | Anchors key screens and captures immediate attention |
+| Card Titles | Bold | 18–20pt | Highlights prominent content without competing with headlines |
+| Buttons / CTAs | Bold | 16pt | Reinforces tappable, actionable elements |
+| Navigation Labels & Badges | Bold / SemiBold | 11–12pt | Compact, legible labels with slight letter-spacing |
+| Secondary / Supporting Text | Regular / Medium | 13–14pt | Descriptions and helper copy, lower visual priority |
+
+This single-family, weight-and-size-based hierarchy keeps the interface calm and fast to scan, matching the real context of use: a student making a quick decision about where to eat between classes.
+
+
 ## Icons and images
 Icons are custom, minimal line-based SVGs rather than a generic icon library, so every icon can match the app's warm, rounded visual identity and use the exact palette colors instead of a mismatched default set. Most utility and navigation icons (search, filter, wait time, location) are thin outlined strokes with rounded caps, which keeps the interface calm and quick to scan, matching the real context of use: a student making a fast decision between classes. Filled, solid-color icons are reserved for high-priority signals only, such as the star rating (gold) and the "Open" status, so these are the elements that immediately catch the eye rather than competing with every other icon on screen.
 
