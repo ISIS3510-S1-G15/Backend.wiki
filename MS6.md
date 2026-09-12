@@ -20,6 +20,9 @@ Finally, the limited color palette (two dominant tones, one accent, and one func
 
 ## Fonts
 ## Icons and images
+Icons are custom, minimal line-based SVGs rather than a generic icon library, so every icon can match the app's warm, rounded visual identity and use the exact palette colors instead of a mismatched default set. Most utility and navigation icons (search, filter, wait time, location) are thin outlined strokes with rounded caps, which keeps the interface calm and quick to scan, matching the real context of use: a student making a fast decision between classes. Filled, solid-color icons are reserved for high-priority signals only, such as the star rating (gold) and the "Open" status, so these are the elements that immediately catch the eye rather than competing with every other icon on screen.
+
+Images are real photography of the food and restaurant interiors, not illustrations or placeholder icons, because authentic photos build trust and answer a question a map pin or star rating can't: "what does this place actually look like right now." All photos are cropped and displayed with the same aspect ratio and cover-fit treatment across cards, lists, and detail views, so restaurants stay visually uniform and easy to compare at a glance, reinforcing the curated, premium feel established by the color palette instead of looking like a generic, cluttered directory.
 ## UI prototype
 The prototype can be found [here](https://www.figma.com/make/oZrhN247SGqOFco8GiTja3/Mobile-Restaurant-Directory-Views?t=IUcM58S9oc6qsZCY-20&fullscreen=1).
 
