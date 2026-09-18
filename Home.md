@@ -6,5 +6,6 @@
 - [Sprint 1 Deliverable](Sprint-1-Deliverable)
 ## Sprint 2
 - [MS6](MS6)
+- [MS7](MS7)
 ## Sprint 3
 ## Sprint 4
