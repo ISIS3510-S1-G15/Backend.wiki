@@ -29,7 +29,8 @@ We created the favorites screen, which displays the user's saved dietary prefere
 
 #### Video of the screen functioning: 
 
-https://github.com/user-attachments/assets/ad91fb0c-7e91-4a13-a633-4afe85c6a49a
+https://github.com/user-attachments/assets/8f819763-3e45-407f-8277-aaec61039b6f
+
 
 
 
