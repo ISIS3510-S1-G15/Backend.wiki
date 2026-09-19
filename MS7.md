@@ -30,6 +30,12 @@ The Saved screen displays the user's saved dietary preferences at the top, a fea
 
 <img width="472" height="986" alt="image" src="https://github.com/user-attachments/assets/ef36c387-e8f7-4e0e-90f7-c3a5d01c976b" />
 
+### Profile View - Kotlin
+The My Profile screen displays a dark card at the top featuring the user's initials, name (Kevin), university affiliation, and a progress bar indicating that the profile is 83% complete. Right below, three quick-stat cards detail the number of selected cuisines, frequency of use, and budget range, followed by organized sections with tags and fields for dietary restrictions (such as vegetarian and vegan), cuisine preferences (Colombian and Asian), usual meal times, top priorities, and foods to avoid, keeping the personalization layer under the user's direct control.   
+
+<img width="485" height="987" alt="image" src="https://github.com/user-attachments/assets/daa4a681-e106-4f1b-abb7-70fffbf28b18" />
+
+
 ## Video Demostration
 https://www.youtube.com/shorts/GNrUZaHBJhA
 
