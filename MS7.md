@@ -18,6 +18,10 @@ The Home screen (Discover) serves as the app's landing page and main discovery s
 
 <img width="462" height="971" alt="image" src="https://github.com/user-attachments/assets/dba2b3a5-dea2-4bf5-a440-1bc942b110ed" />
 
+### Search View - Kotlin
+The Search screen allows users to quickly find specific restaurants within the application using an interactive text bar that filters results in real time by name, category, location, or tags. Its purpose is to facilitate direct access to establishments by displaying recent searches, popular quick-filter tags, and the complete list of restaurants available on campus.
+
+<img width="472" height="985" alt="image" src="https://github.com/user-attachments/assets/9ba87014-341b-4a0e-969a-de27db526d89" />
 
 ### Map View - Kotlin
 The Map screen provides a spatial overview of all restaurant locations across the Universidad de los Andes campus, featuring a stylized map drawn with a custom CustomPainter that displays paths, buildings, and a water feature as visual landmarks. Restaurants appear as circular pins with category-specific emojis and colors indicating their open or closed status, accompanied by a floating legend, toggle chips at the top to filter between "All Spots" and "Open Now," and interactive tooltips. Below the map, a scrollable quick-list displays all visible spots with their name, wait time, and open/closed badge, allowing users to seamlessly select a restaurant from either the map or the list.
