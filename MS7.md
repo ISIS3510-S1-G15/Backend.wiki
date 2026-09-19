@@ -1,6 +1,7 @@
 # Table of contents
 - [Value Proposal](#value-proposal)
 - [Native Prototype](#native-prototype)
+  - [Flutter](#Flutter)
 
 # Value Proposal
 Unlike the current approach students take piecing together information from Instagram, Tiktok, Google Maps, word of mouth, and WhatsApp groups, our app centralizes the entire nearby gastronomic offer in one place and personalizes it automatically based on budget, dietary restrictions, and free time between classes. Where existing tools only show what exists (a location pin, a photo, a generic review), our app tells students what fits them right now: it combines a real-time occupancy indicator with a personalized recommendation engine, something no single existing platform offers together. This saves students time and reduces the uncertainty of showing up to a full restaurant or a place that doesn't match their diet or budget, all at no cost to them.  
@@ -10,7 +11,7 @@ The app's smart features  (the real-time occupancy indicator and the personalize
 The app's context-aware features (using the student's free time between classes and their current location on campus) generate value by making the recommendation relevant to the exact moment the student is using the app, not just their general preferences. A generic recommendation engine might suggest a great restaurant that takes 20 minutes to reach when the student only has 10 minutes free. The context-aware layer helps you filters that out automatically, factoring in the actual constraint the student is under right now. This is what makes the app fundamentally different from browsing Instagram or a static map, it doesn't just centralize information, it adapts that information to the situation the student is currently in, which is precisely the differentiation the value proposition claims over existing tools.
 
 # Native Prototype
-## Views
+## Flutter
 ### Search View - Flutter
 We created the search screen with a text field that filters the list of restaurants in real time by name, category, location, or tags. When no text is entered, it displays recent searches, popular tags for quick filtering, and the complete list of restaurants. As the user types, it highlights the text in the list that matches the search and displays an empty status if there are no results.  
 #### Screenshot of the screen:  
@@ -31,7 +32,50 @@ We created the favorites screen, which displays the user's saved dietary prefere
 
 https://github.com/user-attachments/assets/8f819763-3e45-407f-8277-aaec61039b6f
 
+### Home View (Discover) - Flutter
+ 
+The Home screen serves as the app's landing page and main discovery surface. It presents personalized restaurant recommendations for the student, organized into sections that highlight what is most relevant right now: trending spots near campus, places that match the student's dietary preferences, and restaurants with short wait times. The screen uses a vertical scrollable layout with horizontally scrollable cards for each category, allowing the user to browse multiple curated lists without leaving the page.
+
+#### Screenshots of the screen: 
+
+<img width="300" height="600" alt="WhatsApp Image 2026-09-19 at 12 01 07 AM" src="https://github.com/user-attachments/assets/2e8cd5f9-664d-4354-b678-98688e675c50" />
+
+<img width="300" height="600" alt="WhatsApp Image 2026-09-19 at 12 02 02 AM" src="https://github.com/user-attachments/assets/4e2d7532-0bdb-4813-9958-9857a7cdd53a" />
+
+### Map View - Flutter
+ 
+The Map screen provides a spatial overview of all restaurant locations across the Universidad de los Andes campus. It renders a stylized campus map drawn with a custom `CustomPainter`, showing paths, buildings, and a water feature as visual landmarks. Restaurants appear as circular pins with category-specific emoji (☕ for cafés, 🍜 for Asian, 🍔 for burgers, etc.), colored to indicate their current status: dark brown for open, gray for closed, and orange for the currently selected pin. Users can filter between "All Spots" and "Open Now" using toggle chips at the top. Tapping a pin reveals a tooltip with the restaurant's name and wait time, and a detail card appears below the map showing the restaurant's full summary. A scrollable quick-list below the map shows all visible spots with their name, wait time, and open/closed badge, allowing the user to select a restaurant from either the map or the list.
+ 
+#### Screenshot of the screen:
+ 
+<img width="300" height="600" alt="map view" src="https://github.com/user-attachments/assets/ee720dd5-2f02-4b7f-9018-a71dcb4dcb5a" />
+
+ 
+### Profile View - Flutter
+ 
+The Profile screen shows the user's personal information and app preferences. It displays the user's name, profile photo, and university affiliation at the top, followed by their dietary preferences and notification settings. The screen allows the user to review and edit the preferences that the recommendation engine and filtering system use across the app, keeping the personalization layer transparent and under the user's control.
+ 
+#### Screenshot of the screen:
+ 
+<img width="300" height="600" alt="Profile View" src="https://github.com/user-attachments/assets/74939bb1-8b5a-40ed-b2b1-a01e013b98fb" />
+
+### Detail View - Flutter
+ 
+The Detail View is the full information page for a single restaurant, accessed by tapping any restaurant card or list item from any of the main views. It opens with a large hero image spanning the top of the screen, overlaid with a back button, a save/unsave bookmark toggle, and status chips showing "OPEN NOW" or "CLOSED" alongside the restaurant's category. Below the image, a rounded info card presents the restaurant's name, location (with a pin icon), and three key stats in columns: star rating (with review count), average wait time, and price range. Further down, a card displays operating hours with a clock icon and a set of tag chips (e.g., "Coffee", "Pastries", "Ramen"). If crowding reports exist, a dedicated crowding card shows a visual bar indicator (scaled to 5 bars), a label ("Not crowded", "Moderate", or "Busy"), a linear progress bar, and the number of reports. The restaurant's description appears as body text. The menu section uses horizontally scrollable category tabs (e.g., "Drinks", "Food", "Ramen", "Pho"); tapping a tab displays the items in that category, each showing its name, description, and price. At the bottom, two buttons allow the user to "See Reviews" or "Write a Review."
+ 
+#### Screenshots of the screen:
+<img width="300" height="600" alt="Detail 1" src="https://github.com/user-attachments/assets/2886b2af-00e8-463f-8d1d-ab6152a61b1d" />
+<img width="300" height="600" alt="Detail 2" src="https://github.com/user-attachments/assets/c50aafa7-674b-4e70-8d6b-2ba981d811b2" />
+
+## Video Demostration
 
 
+---
+
+## Implementation
+ 
+The release containing the Flutter implementation of all six views for MS7 can be found here:
+ 
+🔗 [Release v1.0.0 — MS7](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v1.0.0)
 
 
