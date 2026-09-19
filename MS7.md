@@ -15,14 +15,17 @@ The app's context-aware features (using the student's free time between classes 
 ### Map View - Kotlin
 The Map screen provides a spatial overview of all restaurant locations across the Universidad de los Andes campus, featuring a stylized map drawn with a custom CustomPainter that displays paths, buildings, and a water feature as visual landmarks. Restaurants appear as circular pins with category-specific emojis and colors indicating their open or closed status, accompanied by a floating legend, toggle chips at the top to filter between "All Spots" and "Open Now," and interactive tooltips. Below the map, a scrollable quick-list displays all visible spots with their name, wait time, and open/closed badge, allowing users to seamlessly select a restaurant from either the map or the list.
 
+<img width="470" height="976" alt="image" src="https://github.com/user-attachments/assets/c6c4735e-8624-4686-8d1b-a40ec6913ba2" />
+
+
 ### Saved View - Kotlin
 The Saved screen displays the user's saved dietary preferences at the top, a featured dark card highlighting spots currently open with their closing times, and a list of saved restaurants shown as large photo cards complete with location details, bookmark toggles, ratings, open statuses, and crowding indicators.     
+
 <img width="472" height="986" alt="image" src="https://github.com/user-attachments/assets/ef36c387-e8f7-4e0e-90f7-c3a5d01c976b" />
 
 ## Video Demostration
 https://www.youtube.com/shorts/GNrUZaHBJhA
 
-<img width="470" height="976" alt="image" src="https://github.com/user-attachments/assets/c6c4735e-8624-4686-8d1b-a40ec6913ba2" />
 
 ## Flutter
 ### Search View - Flutter
