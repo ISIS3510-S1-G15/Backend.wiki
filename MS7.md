@@ -18,19 +18,12 @@ We created the search screen with a text field that filters the list of restaura
 
 <img width="300" height="600" alt="Screenshot_1789696357" src="https://github.com/user-attachments/assets/b94900e5-0ff0-4e44-bf8f-c0e5e17650ef" />  
 
-#### Video of the screen functioning: 
-https://github.com/user-attachments/assets/7e5d9a93-bd65-4ac0-95b5-3f2e84064405
-
 ### Saved View - Flutter
 We created the favorites screen, which displays the user's saved dietary preferences (just as informational text, for now), a featured section with up to 3 restaurants that are currently open and their closing times, a list of saved restaurants (also hardcoded, for the time being) as large photo cards, and a “recently viewed” section with horizontal scrolling for unsaved restaurants. It includes an empty state if the user hasn’t saved any places yet.
 #### Screenshots of the screen:  
 
 <img width="300" height="600" alt="saved screen 1" src="https://github.com/user-attachments/assets/531180b4-2bdf-4fd5-a147-27a79c3e91df" />
 <img width="300" height="600" alt="saved screen 2" src="https://github.com/user-attachments/assets/1107c988-e1e3-4b2c-b698-24d08602b40c" />
-
-#### Video of the screen functioning: 
-
-https://github.com/user-attachments/assets/8f819763-3e45-407f-8277-aaec61039b6f
 
 ### Home View (Discover) - Flutter
  
@@ -69,12 +62,13 @@ The Detail View is the full information page for a single restaurant, accessed b
 
 ## Video Demostration
 
+[Flutter | Android](https://youtu.be/cl_A_1vJVI4?si=GJA89DOrPwG1sPCA)
 
 ---
 
 ## Implementation
  
-The release containing the Flutter implementation of all six views for MS7 can be found here:
+The release containing the _**Flutter**_ implementation of all six views for MS7 can be found here:
  
 🔗 [Release v1.0.0 — MS7](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v1.0.0)
 
