@@ -12,6 +12,13 @@ The app's context-aware features (using the student's free time between classes 
 
 # Native Prototype
 ## Kotlin
+
+### Home View - Kotlin
+The Home screen (Discover) serves as the app's landing page and main discovery surface. Its purpose is to present personalized restaurant recommendations for the student, organized into sections that highlight what is most relevant right now—such as trending spots near campus, places matching dietary preferences, and restaurants with short wait times. It uses a vertical scrollable layout with category filter chips and featured cards, allowing users to quickly browse curated lists and find food options tailored to their current needs between classes.   
+
+<img width="462" height="971" alt="image" src="https://github.com/user-attachments/assets/dba2b3a5-dea2-4bf5-a440-1bc942b110ed" />
+
+
 ### Map View - Kotlin
 The Map screen provides a spatial overview of all restaurant locations across the Universidad de los Andes campus, featuring a stylized map drawn with a custom CustomPainter that displays paths, buildings, and a water feature as visual landmarks. Restaurants appear as circular pins with category-specific emojis and colors indicating their open or closed status, accompanied by a floating legend, toggle chips at the top to filter between "All Spots" and "Open Now," and interactive tooltips. Below the map, a scrollable quick-list displays all visible spots with their name, wait time, and open/closed badge, allowing users to seamlessly select a restaurant from either the map or the list.
 
