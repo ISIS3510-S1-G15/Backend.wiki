@@ -11,6 +11,12 @@ The app's smart features  (the real-time occupancy indicator and the personalize
 The app's context-aware features (using the student's free time between classes and their current location on campus) generate value by making the recommendation relevant to the exact moment the student is using the app, not just their general preferences. A generic recommendation engine might suggest a great restaurant that takes 20 minutes to reach when the student only has 10 minutes free. The context-aware layer helps you filters that out automatically, factoring in the actual constraint the student is under right now. This is what makes the app fundamentally different from browsing Instagram or a static map, it doesn't just centralize information, it adapts that information to the situation the student is currently in, which is precisely the differentiation the value proposition claims over existing tools.
 
 # Native Prototype
+## Kotlin
+### Map View - Kotlin
+The Map screen provides a spatial overview of all restaurant locations across the Universidad de los Andes campus, featuring a stylized map drawn with a custom CustomPainter that displays paths, buildings, and a water feature as visual landmarks. Restaurants appear as circular pins with category-specific emojis and colors indicating their open or closed status, accompanied by a floating legend, toggle chips at the top to filter between "All Spots" and "Open Now," and interactive tooltips. Below the map, a scrollable quick-list displays all visible spots with their name, wait time, and open/closed badge, allowing users to seamlessly select a restaurant from either the map or the list.
+
+<img width="470" height="976" alt="image" src="https://github.com/user-attachments/assets/c6c4735e-8624-4686-8d1b-a40ec6913ba2" />
+
 ## Flutter
 ### Search View - Flutter
 We created the search screen with a text field that filters the list of restaurants in real time by name, category, location, or tags. When no text is entered, it displays recent searches, popular tags for quick filtering, and the complete list of restaurants. As the user types, it highlights the text in the list that matches the search and displays an empty status if there are no results.  
