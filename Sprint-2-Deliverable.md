@@ -1,5 +1,8 @@
 # Table of contents
 - [Business Questions](#business-questions)
+- [Analytics Pipeline](#analytics-pipeline
+- [Architectural Design](#architectural-design)
+- [Implemented Features](#implemented-features
 
 # Business Questions
 ## Sofía Alcalá  
@@ -8,3 +11,12 @@ To answer the Type 3 business question "What categories of food or restaurants d
 
 An example of unsuccessful searches and what they would look like:
 <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/a86efde2-8131-4bb2-a8e0-4524bddb1bd0" />
+
+# Analytics Pipeline
+
+# Architectural Design
+
+# Implemented Features
+## Flutter
+### Functionality that uses external services - Sofia
+The zero-result search tracking functionality mentioned before at the BQ part satisfies this requirement because it connects the Flutter app to an external service, a FastAPI backend running independently from the app itself, communicating over HTTP. When a user's search yields no results, the app sends an HTTP POST request to the /analytics/zero-result-search endpoint, which persists the data in a SQLite database hosted by the backend rather than storing it locally on the device. This is distinct from the authentication requirement, since it doesn't involve logging in a user, it's a data-driven feature that depends entirely on a live network connection to a server the team built and controls, fulfilling the requirement that at least one non-authentication feature be connected to the backend.
