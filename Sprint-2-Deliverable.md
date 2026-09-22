@@ -1,8 +1,8 @@
 # Table of contents
 - [Business Questions](#business-questions)
-- [Analytics Pipeline](#analytics-pipeline
+- [Analytics Pipeline](#analytics-pipeline)
 - [Architectural Design](#architectural-design)
-- [Implemented Features](#implemented-features
+- [Implemented Features](#implemented-features)
 
 # Business Questions
 ## Sofía Alcalá  
