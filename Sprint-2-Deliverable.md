@@ -14,7 +14,17 @@ An example of unsuccessful searches and what they would look like:
 
 # Analytics Pipeline
 
-# Architectural Design
+# Architectural design  
+
+## Design patterns and architectural tactics  
+
+### Design Pattern: Service Layer / Facade
+A Service Layer pattern introduces an intermediate class that sits between the UI and the actual data source, exposing a small, stable set of methods while hiding the implementation details of where or how the data is actually stored or retrieved.  
+
+occupancy_service (and similarly search_analytics) acts as this service layer for the crowding indicator feature. The UI components (detail_screen, occupancy_survey, and crowding_badge) never talk directly to a storage mechanism, they only call occupancy_service.submitReport(restaurantId, level) and occupancy_service.getReports(restaurantId). The service decides internally how those operations are actually carried out.  
+
+This pattern decouples the UI from the data layer, which is especially valuable where the underlying data source was expected to change as the app matured (starting local, moving to a backend). By giving the UI a single, simple contract to depend on, any team member could build and test screens against occupancy_service without needing the backend to exist yet, and without needing to rewrite UI code once it did.
+
 
 # Implemented Features
 ## Flutter
