@@ -21,7 +21,8 @@ MVC is an architectural pattern that separates an application into three interco
 Flutter's own widget structure naturally maps onto MVC, and our codebase follows that separation consistently. Taking detail_screen as a representative example:
 - The Model is represented by plain data classes such as Restaurant and MenuItem, which hold the restaurant's data and have no knowledge of how that data is displayed.
 - The View is the build() method of each widget, which is purely responsible for rendering the current state onto the screen, it contains no decision-making logic of its own.
-- The Controller is the State class behind each stateful screen (e.g. _DetailScreenState). It receives user input, such as tapping the bookmark icon or the "Report crowding level" button, and decides what should happen next: updating local state, calling OccupancySurvey.show(), or triggering _loadReports() to refresh the data shown by the View.
+- The Controller is the State class behind each stateful screen (e.g. _DetailScreenState). It receives user input, such as tapping the bookmark icon or the "Report crowding level" button, and decides what should happen next: updating local state, calling OccupancySurvey.show(), or triggering _loadReports() to refresh the data shown by the View.  
+
 MVC keeps each piece of the screen responsible for a single concern, which made it possible for different team members to work on different screens in parallel without one person's view logic interfering with another's data logic. It also made our app easier to extend incrementally: new user interactions (like reporting occupancy) could be added by extending the Controller layer of a screen without needing to touch how the Model is defined or how the View renders the rest of the screen.
 
 ## Design patterns and architectural tactics  
