@@ -60,8 +60,7 @@ Screens communicate user actions through callbacks. When a restaurant is selecte
 | Maintainability | Centralize screen and overlay transitions, and define screens through data and callbacks. | `CampusEatsMainScreen` manages tabs, restaurant details, onboarding, and review flows; screens receive callbacks for events. `MainActivity.kt` | Kevin Hernandez |
 | UI consistency | Keep shared state at the root and pass it to the screens that need it. | Saved IDs, crowding reports, and reviews are passed from `CampusEatsMainScreen` to the corresponding views. `MainActivity.kt` | Alejandro Franco |
 
-<img width="1266" height="681" alt="image" src="https://github.com/user-attachments/assets/dba31c0f-e2d8-4ff2-9599-943ac4067e0e" />
-
+<img width="1266" height="641" alt="image" src="https://github.com/user-attachments/assets/7102ce59-9137-4db7-a0ed-4364ab62fdca" />
 
 ## Flutter
 
