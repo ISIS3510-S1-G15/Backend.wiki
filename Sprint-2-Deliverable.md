@@ -334,7 +334,7 @@ _Same Discover screen at 12:30 pm (lunch: greeting, open-now pick and the user's
 # Ethics Video
 [Ethics Video On Youtube](https://www.youtube.com/watch?v=YiwcsQywwUY)
 
-
+# Release 
  
 The release containing the _**Kotlin**_ implementation for Sprint 2 can be found here:
  
