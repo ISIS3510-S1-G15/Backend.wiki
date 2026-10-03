@@ -46,6 +46,8 @@ Answering it correctly requires knowing **who** opens the app. Counting opens pe
 
 The app records an open when a logged-in user enters the app (after logging in or when a saved session is restored) and every time they come back from the background after at least 30 seconds away, so quickly checking a notification is not counted twice. Each open is sent to the backend (POST /analytics/app-open, protected with the user's JWT) together with the meal moment of that time (Breakfast, Mid-morning snack, Lunch, Afternoon snack, Dinner or Late night), which is the same context the app uses on the Discover screen. GET /analytics/app-opens/weekly groups the opens by user and by calendar week and returns the average number of opens per user per week (the answer to the question), together with the number of active users and how the opens are distributed across meal moments. GET /analytics/app-opens/export produces a CSV report with one row per user and week, using only the internal user id (no names or emails).
 
+<img width="1332" height="920" alt="app-weekly" src="https://github.com/user-attachments/assets/7f0c0851-a90e-4c1b-99a1-ec065663ed4d" />
+
 
 # Analytics Pipeline
 
