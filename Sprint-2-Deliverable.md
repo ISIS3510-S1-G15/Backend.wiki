@@ -22,6 +22,9 @@ An example of unsuccessful searches and what they would look like:
 
 # Analytics Pipeline
 
+<img width="1266" height="1281" alt="image" src="https://github.com/user-attachments/assets/1eb39db4-ff20-46d8-9690-eaa70eaa5bda" />
+
+
 # Architectural design  
 
 ## Kotlin 
