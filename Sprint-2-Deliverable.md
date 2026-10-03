@@ -116,7 +116,29 @@ MVC keeps each piece of the screen responsible for a single concern, which made 
 
 #### MVC in login_screen and home_screen
 
-<img width="1384" height="798" alt="3_auth_sequence" src="https://github.com/user-attachments/assets/f247feb8-ef53-4604-aa32-6599d9bf72bb" />
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant V as LoginScreen build() (View)
+    participant C as _LoginScreenState (Controller)
+    participant S as AuthService (service)
+    participant M as AuthUser / userProfile (Model)
+    participant G as AuthGate
+    U->>V: types email + password, taps "Log in"
+    V->>C: _submit()
+    C->>C: _validate() (uniandes email, 8+ characters)
+    alt invalid data
+        C->>C: setState(_error = message)
+        C-->>V: rebuild shows the error
+    else valid data
+        C->>C: setState(_loading = true)
+        C->>S: login(email, password)
+        S-->>C: AuthUser (or AuthException)
+        C->>M: userProfile.name = user.name
+        C->>G: enterApp(user, isNewUser)
+        G-->>U: survey (new account) or Discover
+    end
+```
 
 The diagram shows how the login follows MVC. The View (build()) only draws the fields, the error text and the button, and calls the Controller when the user taps it. The Controller (_LoginScreenState) owns the state of the screen (loading, error, login or register mode), validates the fields before calling the network, asks AuthService to authenticate and decides where to navigate. The Model is AuthUser (who is logged in) and userProfile, which Discover and Profile listen to. The Discover screen follows the same split: _HomeScreenState (Controller) reads the current time every minute and asks lib/utils/meal_context.dart for the meal moment and the open-now pick, so the rules live outside the View. Keeping validation and navigation in the Controller let us change the screen's design without touching the authentication logic.
 
