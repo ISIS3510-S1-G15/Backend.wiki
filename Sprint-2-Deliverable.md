@@ -36,6 +36,9 @@ An example of unsuccessful searches and what they would look like:
 #### What percentage of users complete the food preferences survey during onboarding? - Type 2
 To answer the Type 2 business question "What percentage of users complete the food preferences survey during onboarding?", I instrumented the onboarding survey, which is the first screen of the Flutter app and has five steps. Every time the survey is opened for the first time, the app creates a session id and sends a "started" event to the FastAPI backend (POST /analytics/onboarding-event); after that it sends a "step" event each time the user moves forward and a "completed" event when the preferences are saved. Each event is stored in SQLite with its timestamp. A second endpoint (GET /analytics/onboarding-completion) counts how many sessions started and how many were completed, returns the completion rate as a percentage, and also shows how many sessions reached each step. Retaking the survey from the profile is not tracked, so the rate only reflects the first-time onboarding. This answers the question directly and goes one step further: if many users drop off at the same step, that step is the one making the onboarding too long or confusing, which tells the team exactly what to simplify to improve the experience. The summary can also be exported as CSV (GET /analytics/onboarding-completion/export).
 
+<img width="580" height="557" alt="image" src="https://github.com/user-attachments/assets/276d7695-9d3c-4fcc-a567-fbc1552acfde" />
+
+
 # Analytics Pipeline
 
 <img width="1266" height="1281" alt="image" src="https://github.com/user-attachments/assets/1eb39db4-ff20-46d8-9690-eaa70eaa5bda" />
