@@ -23,7 +23,7 @@ To answer the Type 2 business question "Which filters (diet, budget, distance, a
 #### How often do users go back and edit their saved dietary preferences after their first use? - Type 3 
 To answer the Type 3 business question "How often do users go back and edit their saved dietary preferences after their first use?", I implemented event tracking around the profile management flow. The app stores the user's initial onboarding survey results locally and displays them comprehensively in the My Profile screen, which includes detailed sections for "Dietary Restrictions" and "Cuisine Preferences". By registering an event whenever a user taps the "Edit" button and successfully saves changes to these specific fields after their initial setup, the system tracks the long-term relevance of the profile feature. This directly answers the business question by measuring if users actively maintain their personalization settings over time or if the profile screen becomes a forgotten feature, informing future decisions on whether to periodically prompt users to update their preferences.
 
-
+<img width="982" height="740" alt="3" src="https://github.com/user-attachments/assets/f5453a1d-bc68-40b7-a46e-3f632918fc5b" />
 
 ### Sofía Alcalá  
 #### What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? - Type 3  
