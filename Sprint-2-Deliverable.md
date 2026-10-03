@@ -6,15 +6,15 @@
 
 # Business Questions
 
-## Alejandro Franco
-### How often do users check or inquire about a restaurant’s occupancy level before deciding to go? - Type 2 
+### Alejandro Franco
+#### How often do users check or inquire about a restaurant’s occupancy level before deciding to go? - Type 2 
 To answer the Type 2 business question "How often do users check or inquire about a restaurant’s occupancy level before deciding to go?", I focused on how the application's interface prominently displays real-time occupancy indicators and crowd status tags directly on the restaurant cards across the Home, Map, and Saved screens. By analyzing user interaction patterns with these specific UI components where live capacity data (such as active customer counts and open/closed crowding badges) is shown, the system tracks how frequently students inspect crowd levels before choosing a spot. This directly answers the business question by quantifying user attention toward real-time occupancy metrics, helping evaluate whether these visible crowding indicators effectively guide student decision-making between classes without requiring deep code implementation.
 
 <img width="882" height="693" alt="1" src="https://github.com/user-attachments/assets/50eba8ad-2c4d-4898-9847-42902bc54674" />
 
 
-## Sofía Alcalá  
-### What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? - Type 3  
+### Sofía Alcalá  
+#### What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? - Type 3  
 To answer the Type 3 business question "What categories of food or restaurants do users search for without getting any results?", I implemented an analytics pipeline connecting the app to a real backend service. When a user submits a search on the Search screen (by pressing Enter) and no restaurants or key words match their query, the app sends the search term to a FastAPI endpoint (POST /analytics/zero-result-search), which stores it in a SQLite database along with a timestamp. A second endpoint (GET /analytics/search-gaps) aggregates this data, grouping and counting how many times each term has been searched without results, returning the terms ordered from most to least frequent. This directly answers the business question by surfacing concrete gaps in the app's current restaurant offerings. For example, if "mexican" or "breakfast" repeatedly appear with no matches, that signals demand the team could address by adding partner restaurants in those categories. The pipeline can also be exported as a CSV report (GET /analytics/search-gaps/export) for easier review outside the app.  
 
 An example of unsuccessful searches and what they would look like:
@@ -24,9 +24,9 @@ An example of unsuccessful searches and what they would look like:
 
 # Architectural design  
 
-# Kotlin 
+## Kotlin 
 
-## Design Patterns
+### Design Patterns
 
 | Category | Pattern | Where | Responsible | Why |
 | :--- | :--- | :--- | :--- | :--- |
@@ -34,7 +34,7 @@ An example of unsuccessful searches and what they would look like:
 | Behavioral / UI | Unidirectional data flow and state hoisting | The root coordinator passes data and callbacks to the screens; screens report actions such as selecting a restaurant or submitting a review. `MainActivity.kt`, `HomeView.kt`, `WriteReviewView.kt` | Kevin  | It centralizes state changes that affect multiple screens and lets UI components focus on rendering and collecting user input. |
 | Structural | Local store / persistence adapter | `AppDataStore` saves and loads reviews, crowding reports, and saved restaurant IDs; `ProfileStore` handles the profile and onboarding status using `SharedPreferences`. `AppDataStore.kt`, `ProfileStore.kt` | Jeronimo | It encapsulates preference access and serialization, so screens do not need to know storage keys or JSON formats. This is a local persistence abstraction; it is **not a Repository with remote or interchangeable data sources.** | 
 
-## Architectural Tactics
+### Architectural Tactics
 
 | Quality attribute | Tactic | Where | Responsible |
 | :--- | :--- | :--- | :--- |
@@ -44,9 +44,9 @@ An example of unsuccessful searches and what they would look like:
 | Maintainability | Centralize screen and overlay transitions, and define screens through data and callbacks. | `CampusEatsMainScreen` manages tabs, restaurant details, onboarding, and review flows; screens receive callbacks for events. `MainActivity.kt` | **To be assigned** |
 | UI consistency | Keep shared state at the root and pass it to the screens that need it. | Saved IDs, crowding reports, and reviews are passed from `CampusEatsMainScreen` to the corresponding views. `MainActivity.kt` | **To be assigned** |
 
-# Flutter
+## Flutter
 
-## Architectural pattern
+### Architectural pattern
 MVC is an architectural pattern that separates an application into three interconnected components: the Model, which manages data and business logic, the View, which defines what the user sees, and the Controller, which handles user input and coordinates between the Model and the View.
 Flutter's own widget structure naturally maps onto MVC, and our codebase follows that separation consistently. Taking detail_screen as a representative example:
 - The Model is represented by plain data classes such as Restaurant and MenuItem, which hold the restaurant's data and have no knowledge of how that data is displayed.
@@ -55,9 +55,9 @@ Flutter's own widget structure naturally maps onto MVC, and our codebase follows
 
 MVC keeps each piece of the screen responsible for a single concern, which made it possible for different team members to work on different screens in parallel without one person's view logic interfering with another's data logic. It also made our app easier to extend incrementally: new user interactions (like reporting occupancy) could be added by extending the Controller layer of a screen without needing to touch how the Model is defined or how the View renders the rest of the screen.
 
-## Design patterns and architectural tactics  
+### Design patterns and architectural tactics  
 
-### Design Pattern: Service Layer/Facade - Sofia Alcalá
+#### Design Pattern: Service Layer/Facade - Sofia Alcalá
 A Service Layer pattern introduces an intermediate class that sits between the UI and the actual data source, exposing a small, stable set of methods while hiding the implementation details of where or how the data is actually stored or retrieved.  
 
 occupancy_service (and similarly search_analytics) acts as this service layer for the crowding indicator feature. The UI components (detail_screen, occupancy_survey, and crowding_badge) never talk directly to a storage mechanism, they only call occupancy_service.submitReport(restaurantId, level) and occupancy_service.getReports(restaurantId). The service decides internally how those operations are actually carried out.  
@@ -69,15 +69,15 @@ This pattern decouples the UI from the data layer, which is especially valuable 
 
 ## Kotlin
 
-### Functionality that answers type 2 business questions - Alejandro Franco
+#### Functionality that answers type 2 business questions - Alejandro Franco
 To fulfill the requirement for a feature that addresses direct user experience and decision-making, the application implements real-time occupancy indicators and crowding status badges explicitly integrated into the restaurant cards across the Home, Map, and Saved screens. Rather than requiring complex code structures, this feature makes crowding data instantly visible to students right when they are browsing options between classes. By displaying active crowd counts and open/closed status tags directly next to each restaurant name, the interface allows users to check occupancy levels seamlessly before deciding where to go, providing the core visual touchpoint through which user engagement with live capacity data can be observed and evaluated.
 
 ## Flutter
 
-### Functionality that uses external services - Sofia
+#### Functionality that uses external services - Sofia
 The zero-result search tracking functionality mentioned before at the BQ part satisfies this requirement because it connects the Flutter app to an external service, a FastAPI backend running independently from the app itself, communicating over HTTP. When a user's search yields no results, the app sends an HTTP POST request to the /analytics/zero-result-search endpoint, which persists the data in a SQLite database hosted by the backend rather than storing it locally on the device. This is distinct from the authentication requirement, since it doesn't involve logging in a user, it's a data-driven feature that depends entirely on a live network connection to a server the team built and controls, fulfilling the requirement that at least one non-authentication feature be connected to the backend.
 
-### Smart feature - Sofia
+#### Smart feature - Sofia
 As mentioned before during the Sprint 1, to help students avoid arriving at a full restaurant, the app implements a crowdsourced crowding indicator built on the same real-time occupancy question raised during the empathy interviews. From the restaurant's detail screen, any user can report how busy a place currently is by selecting one of three options (Not crowded, Moderate or Busy) through a simple survey dialog. At this point, these reports are stored locally on the device using Flutter's local storage (SharedPreferences), tied to each specific restaurant's ID.
 
 What makes this a smart feature is that the app doesn't just display raw reports, it aggregates and interprets them into a single, actionable conclusion. The app calculates the average of the stored reports for a given restaurant and classifies that average into a clear label and color (green "Not crowded," orange "Moderate," or gray "Busy"), rather than forcing the user to interpret individual data points themselves. This same aggregated value also drives a five-bar visual indicator, giving students an immediate sense of how full a place is at a glance.
