@@ -273,7 +273,7 @@ As a smart feature, the application implements dynamic recommendations and wait-
 #### Interactive Campus Map & Location Status - Alejandro Franco
 To further enhance spatial awareness and location-based decision-making, the application implements an interactive Campus Map screen backed by OpenStreetMap. This feature dynamically renders the university campus area and overlays pins for nearby restaurants, embedding real-time operational status (such as "Open" or "Closed") directly into the map markers and descriptive info-windows. By leveraging the device emulator's location configuration tools, the app accurately tracks and resolves proximity based on the specified coordinates. This visual integration allows students to instantly inspect nearby food options, review operating states at a glance, and bridge the gap between geographic positioning and immediate dining choices.   
 
-<img width="720" height="1600" alt="image" src="https://github.com/user-attachments/assets/7a480fbc-663e-4b1a-84a2-2302101475b2" />
+<img width="457" height="957" alt="image" src="https://github.com/user-attachments/assets/7a480fbc-663e-4b1a-84a2-2302101475b2" />
 
 
 ## Flutter
