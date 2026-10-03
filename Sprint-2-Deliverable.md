@@ -51,7 +51,7 @@ The app records an open when a logged-in user enters the app (after logging in o
 
 # Analytics Pipeline
 
-<img width="1266" height="1281" alt="image" src="https://github.com/user-attachments/assets/1eb39db4-ff20-46d8-9690-eaa70eaa5bda" />
+<img width="1200" height="1200" alt="image" src="https://github.com/user-attachments/assets/66e85bff-5429-4ddf-87a6-2e6bf688acc6" />
 
 Captures usage, search, and quality events in both the Kotlin and Flutter apps, covering interactions such as opening restaurants, applying filters, searching without results, submitting crowding reports, and app crashes. Events are buffered locally when connectivity is lost and sent through HTTP POST requests to a shared FastAPI backend, which receives them at its /analytics endpoints. Each event is stored with a timestamp in a SQLite database, and GET endpoints then group and count the records to produce aggregated metrics. The results are delivered as a CSV export and as insights that answer the business questions. A single backend for both platforms keeps the data consistent and avoids duplicating analytics logic in each app.  
 
