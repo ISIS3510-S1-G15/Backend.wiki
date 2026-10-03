@@ -114,7 +114,7 @@ Flutter's own widget structure naturally maps onto MVC, and our codebase follows
 
 MVC keeps each piece of the screen responsible for a single concern, which made it possible for different team members to work on different screens in parallel without one person's view logic interfering with another's data logic. It also made our app easier to extend incrementally: new user interactions (like reporting occupancy) could be added by extending the Controller layer of a screen without needing to touch how the Model is defined or how the View renders the rest of the screen.
 
-#### Architectural contribution: MVC in login_screen and home_screen - Juan Felipe Ochoa
+#### MVC in login_screen and home_screen
 
 <img alt="2_architecture" src="https://github.com/user-attachments/assets/c92717c3-171c-4adb-905c-b62fc53d4308" />
 
