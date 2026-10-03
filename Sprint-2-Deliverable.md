@@ -108,6 +108,8 @@ Flutter's own widget structure naturally maps onto MVC, and our codebase follows
 
 MVC keeps each piece of the screen responsible for a single concern, which made it possible for different team members to work on different screens in parallel without one person's view logic interfering with another's data logic. It also made our app easier to extend incrementally: new user interactions (like reporting occupancy) could be added by extending the Controller layer of a screen without needing to touch how the Model is defined or how the View renders the rest of the screen.
 
+**MVC in authentication and Discover:** the features I implemented follow the same separation. In authentication, the View is the build() method of LoginScreen, the Controller is _LoginScreenState (it validates the fields, calls AuthService and decides where to navigate) and the Model is AuthUser. In the context-aware Discover screen, the View is HomeScreen's build(), the Controller is _HomeScreenState (it reads the current time every minute and asks for the pick of that moment), and the rules that decide the meal moment and whether a Restaurant is open now live outside the View, in lib/utils/meal_context.dart. Keeping those rules out of the screens let us check them without the UI and change the screens' design without touching them.
+
 ### Design patterns and architectural tactics  
 
 #### Architectural tactic: Encapsulate (Modifiability) - Sofia Alcalá
@@ -154,6 +156,19 @@ OnboardingAnalytics is a Gateway: a single class that wraps the access to an ext
 #### Architectural Tactic: Fire-and-forget asynchronous logging (Availability / Performance) - Camilo Tellez
 Analytics events are sent asynchronously and any error is caught inside the gateway. A failed or slow request never blocks the onboarding or crashes the app, so new users can always finish the survey even without a connection; in that case only the analytics event is lost, not the user's preferences.
 
+#### Design Pattern: Singleton - Juan Felipe Ochoa
+The Singleton pattern guarantees that a class has only one instance and gives the whole application a single global point of access to it.
+
+ApiClient (lib/services/api_client.dart) is implemented as a Singleton: its constructor is private (ApiClient._internal()), the only instance is created once in a static field, and the factory constructor ApiClient() always returns that same instance. It is the single place that knows the backend's base URL, the request timeout (5 seconds), how to send and receive JSON and, after login, the user's session token, which it adds to every request.
+
+**Justification:** the session token is the main reason for this pattern. AuthService sets the token once after login, and from that moment AppUsageAnalytics (and any service that uses ApiClient) sends it automatically because they all use the same instance; on logout it is cleared for all of them at once. With separate instances, each service would need its own copy of the token and they could get out of sync, for example one service still sending the token of a user who already logged out. The pattern also keeps the backend URL in one place, so moving from the emulator to a physical phone or a deployed server means changing one line.
+
+#### Architectural tactic: Authenticate actors (security) - Juan Felipe Ochoa
+Protected endpoints (GET /auth/me and POST /analytics/app-open) use a FastAPI dependency, get_current_user, that rejects any request without a valid, non-expired JWT with 401. The user is always taken from the token, never from the request body, so one user cannot record data in another user's name. Registration only accepts institutional emails (@uniandes.edu.co), because the app is for the university community, and passwords need at least 8 characters and are stored only as bcrypt hashes.
+
+#### Architectural tactic: Graceful degradation without the backend (availability) - Juan Felipe Ochoa
+If the server cannot be reached when the app starts, AuthService keeps the saved session instead of logging the user out, so the student can keep browsing restaurants offline. App-open events fail silently, and the context-aware Discover screen works entirely on the phone (device clock and opening hours), so it never depends on the network. The only effect of a backend failure is that some analytics events are not recorded.
+
 
 # Implemented Features
 
@@ -189,3 +204,19 @@ The Map screen uses the phone's GPS through the geolocator package. When the scr
 The Map screen adapts its recommendation to the student's current context, combining three pieces of information: where they are (GPS), what time it is, and which places are open. The list is sorted from closest to farthest and each spot shows the distance and the estimated minutes walking (80 m per minute). A banner above the list changes according to the context: while the location is loading it says so; if it cannot be read it explains why and offers "Retry"; if the student is more than 600 m away from the campus center it tells them how far they are; and when they are on campus it recommends the closest open spot that fits the current meal (breakfast 6-11, lunch 11-15, snack 15-18, dinner 18-22), with a "Show" button that moves the map to it. For example, at 12:30 the closest place is Starbucks (40 m), but since it is lunch time the app recommends Yamato Sushi Wok (188 m), which actually serves lunch. This answers a need found in the interviews: students have little time between classes and want to know which open place that fits what they want to eat is the fastest to reach from where they are.
 
 <img width="400" alt="Map screen at lunch time: live GPS position and closest open spot for lunch" src="images/camilo-gps-map.png" />
+
+#### Functionality that allows user authentication - Juan Felipe Ochoa
+The app now starts with a login screen. A new student creates an account with their name, institutional email (@uniandes.edu.co) and a password of at least 8 characters; the app validates the fields on the phone first and then calls the backend (POST /auth/register), which stores the password only as a bcrypt hash and returns a signed JWT. A new account continues to the food preferences survey, pre-filled with the account name, and then to the main app; an existing user logs in (POST /auth/login) and goes directly to the main app.
+
+The session is kept on the phone, so the student does not have to log in every time: when the app starts, it validates the saved token with GET /auth/me and goes straight to Discover if it is still valid (tokens last 7 days). From the Profile screen the user can see which account is logged in and log out, which deletes the saved session, clears the profile data shown on screen and returns to the login screen. Errors are shown in plain language (wrong credentials, email already registered, no connection). Authentication is also what makes the Type 1 BQ possible: app opens are attributed to the logged-in account through its token.
+
+Known limitation: the token is stored with SharedPreferences, which is not encrypted. Moving it to encrypted storage is planned for the next sprint.
+
+#### Functionality that is context aware - Juan Felipe Ochoa
+The Discover screen adapts to the time of day without the user doing anything. The app reads the phone's clock and determines the current meal moment, using the same six moments the user chooses in the survey (Breakfast, Mid-morning snack, Lunch, Afternoon snack, Dinner, Late night). With that context:
+- The greeting changes ("Good morning / Good afternoon / Good evening, name").
+- "Today's Pick" is no longer a fixed restaurant: the app reads each restaurant's opening hours, keeps only the places that are **open right now** and recommends the best rated one, with an "OPEN NOW" label and a header such as "Lunch time · open now". If everything is closed, it says so instead of recommending a closed place.
+- If the user said in the survey that they usually eat at this moment, Discover adds "You usually eat at this time".
+- The screen refreshes every minute, so the pick and the labels change when a place opens or closes or when the meal moment changes, even if the app stays open.
+
+The same context is also sent with every app open to the analytics backend (meal moment of the open), which lets the Type 1 BQ show at what moments of the day students use the app.
