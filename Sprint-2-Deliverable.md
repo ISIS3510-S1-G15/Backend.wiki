@@ -12,6 +12,15 @@ To answer the Type 2 business question "How often do users check or inquire abou
 
 <img width="882" height="693" alt="1" src="https://github.com/user-attachments/assets/50eba8ad-2c4d-4898-9847-42902bc54674" />
 
+### Kevin Hernandez 
+#### Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat? - Type 2
+To answer the Type 2 business question "Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat?", I focused on tracking user interactions with the filter chips available in the UI. The application features horizontal scrolling categories (like "Dining Hall", "Café", "Asian") on the Discover screen and quick-filter tags (like "# Vegan options", "# Halal", "# Open late") on the Search screen. By logging an analytics event every time a user taps one of these specific chips, the system captures exactly which criteria students prioritize when actively looking for food. This directly answers the business question by revealing whether users are more driven by dietary restrictions, convenience, or cuisine types, allowing the team to optimize the default sorting and prominently display the most in-demand filters.
+
+### Jeronimo Vasquez 
+#### How often do users go back and edit their saved dietary preferences after their first use? - Type 3 
+To answer the Type 3 business question "How often do users go back and edit their saved dietary preferences after their first use?", I implemented event tracking around the profile management flow. The app stores the user's initial onboarding survey results locally and displays them comprehensively in the My Profile screen, which includes detailed sections for "Dietary Restrictions" and "Cuisine Preferences". By registering an event whenever a user taps the "Edit" button and successfully saves changes to these specific fields after their initial setup, the system tracks the long-term relevance of the profile feature. This directly answers the business question by measuring if users actively maintain their personalization settings over time or if the profile screen becomes a forgotten feature, informing future decisions on whether to periodically prompt users to update their preferences.
+
+
 
 ### Sofía Alcalá  
 #### What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? - Type 3  
