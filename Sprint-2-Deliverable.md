@@ -83,6 +83,11 @@ Rationale: An Android application organized around a Jetpack Compose presentatio
 Rationale: Centralized coordination through CampusEatsMainScreen, which maintains the active tab, overlay stack, selected and pending restaurants, profile, reviews, crowding reports, saved restaurant IDs, and shared location state. Screens receive the data they need and report user actions through callbacks such as onSelect, onSubmit, onBack, and onToggleSave. Restaurant selections from the Discover, Search, Map, and Saved screens are handled by the coordinator, which displays the crowding modal before opening the restaurant detail when applicable. Actions from the Detail, Profile, and review screens are also routed through the coordinator to display the review list, write-review form, or survey. Persistence requests are made by the coordinator to AppDataStore and ProfileStore, which use separate SharedPreferences files. This approach centralizes shared state and navigation instead of duplicating them across screens.
 <img width="700" height="500" alt="22" src="https://github.com/user-attachments/assets/d919afe1-a1b6-4f9d-8425-a8577414a1f3" />
 
+### Restaurant Detail and Review Flow
+Rationale: The restaurant flow uses CampusEatsMainScreen as the coordinator between screens and persistent data. When a restaurant is selected, the application first allows the user to report its crowding level and then opens its details. Reviews are created in WriteReviewView and passed back to MainActivity, which updates the application state and persists the reviews through AppDataStore. This keeps the screens focused on presentation and user interaction while persistence remains centralized.
+
+<img width="3429" height="2006" alt="33" src="https://github.com/user-attachments/assets/0f5348f3-4eec-4480-8121-2ffdb24664ed" />
+
 
 ### Design Patterns
 
