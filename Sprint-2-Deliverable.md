@@ -302,4 +302,8 @@ The Discover screen adapts to the time of day without the user doing anything. T
 - If the user said in the survey that they usually eat at this moment, Discover adds "You usually eat at this time".
 - The screen refreshes every minute, so the pick and the labels change when a place opens or closes or when the meal moment changes, even if the app stays open.
 
-The same context is also sent with every app open to the analytics backend (meal moment of the open), which lets the Type 1 BQ show at what moments of the day students use the app.
+<img width="300" alt="discover-lunch" src="https://github.com/user-attachments/assets/953f5d3a-99d9-4c0e-aaf5-50bd4907b11a" />
+<img width="300" alt="discover-night" src="https://github.com/user-attachments/assets/fd7ed3c5-ab91-41ed-aaf0-7db50306ad4f" />
+
+_Same Discover screen at 12:30 pm (lunch: greeting, open-now pick and the user's usual meal time) and at 11:00 pm (everything closed). The user did nothing different: only the time changed._
+
