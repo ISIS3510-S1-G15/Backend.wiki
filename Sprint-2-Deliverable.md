@@ -31,11 +31,17 @@ Campus Eats is built with a single-activity Android architecture, using Kotlin a
 
 The data layer contains Kotlin models for restaurants, profiles, reviews, and crowding reports, along with a local restaurant catalog. Persistence uses SharedPreferences: AppDataStore stores reviews, crowding reports, and saved restaurant IDs; ProfileStore stores the profile and onboarding status. 
 
+<img width="1266" height="1076" alt="image" src="https://github.com/user-attachments/assets/0a918ddb-ad21-4a7d-80b6-2887a94f7d57" />
+
+
 ### How the main components interact and communicate. 
 Interaction begins in MainActivity, which loads CampusEatsMainScreen and applies the Jetpack Compose theme. The root coordinator reads the profile, reviews, crowding reports, and saved restaurant IDs from ProfileStore and AppDataStore; it then maintains shared state and passes data to the relevant screens. MainActivity.kt · AppDataStore.kt · ProfileStore.kt
 
 Screens communicate user actions through callbacks. When a restaurant is selected, the coordinator shows the crowding prompt and then opens the details after a report is submitted or skipped. Saving a restaurant or posting a review updates observable state and persists the change through AppDataStore. Compose observes state changes and recomposes the screens that use the updated data. The onboarding survey, or a survey reopened from the profile, follows a similar flow through SurveyView and saves its result using ProfileStore.
 
+<img width="1262" height="398" alt="image" src="https://github.com/user-attachments/assets/49ea6031-ec0e-4874-bf35-6262bea4f16c" />
+
+<img width="1266" height="681" alt="image" src="https://github.com/user-attachments/assets/2cd7ce25-8d40-4bc0-9f7f-ba2afdce9700" />
 
 ### Design Patterns
 
