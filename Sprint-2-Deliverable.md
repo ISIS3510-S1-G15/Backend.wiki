@@ -97,7 +97,7 @@ MVC keeps each piece of the screen responsible for a single concern, which made 
 
 ### Design patterns and architectural tactics  
 
-#### Architectural tactic: Encapsulate (Modifiability)
+#### Architectural tactic: Encapsulate (Modifiability) - Sofia Alcalá
 
 Architectural Tactic: Encapsulate (Modifiability)
 Encapsulate is a modifiability tactic that reduces the cost of change by hiding a part of the system likely to change behind a stable interface, so that when that part changes, the modification stays contained instead of rippling through the rest of the codebase.
