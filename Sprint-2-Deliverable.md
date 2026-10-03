@@ -26,7 +26,7 @@ An example of unsuccessful searches and what they would look like:
 
 # Kotlin 
 
-### 3.3 Design Patterns
+## Design Patterns
 
 | Category | Pattern | Where | Responsible | Why |
 | :--- | :--- | :--- | :--- | :--- |
@@ -34,6 +34,15 @@ An example of unsuccessful searches and what they would look like:
 | Behavioral / UI | Unidirectional data flow and state hoisting | The root coordinator passes data and callbacks to the screens; screens report actions such as selecting a restaurant or submitting a review. `MainActivity.kt`, `HomeView.kt`, `WriteReviewView.kt` | Kevin  | It centralizes state changes that affect multiple screens and lets UI components focus on rendering and collecting user input. |
 | Structural | Local store / persistence adapter | `AppDataStore` saves and loads reviews, crowding reports, and saved restaurant IDs; `ProfileStore` handles the profile and onboarding status using `SharedPreferences`. `AppDataStore.kt`, `ProfileStore.kt` | Jeronimo | It encapsulates preference access and serialization, so screens do not need to know storage keys or JSON formats. This is a local persistence abstraction; it is **not a Repository with remote or interchangeable data sources.** | 
 
+## Architectural Tactics
+
+| Quality attribute | Tactic | Where | Responsible |
+| :--- | :--- | :--- | :--- |
+| Local availability | Persist user data on the device so it can be loaded when the app is reopened. No server synchronization is implemented. | Reviews, crowding reports, and saved IDs in `AppDataStore`; profile and survey completion in `ProfileStore`. `AppDataStore.kt`, `ProfileStore.kt` | **To be assigned** |
+| Performance | Load images asynchronously through Coil Compose rather than implementing image downloads in each screen's rendering logic. | Components using `AsyncImage`, including Home, Search, and Map. `HomeView.kt`, `SearchView.kt`, `MapView.kt` | **To be assigned** |
+| Maintainability | Separate presentation, data models, and persistence access into distinct components and files. | `ui` and `data` packages; for example, Compose screens are separated from `Restaurant`, `Review`, `AppDataStore`, and `ProfileStore`. `ui/`, `data/` | **To be assigned** |
+| Maintainability | Centralize screen and overlay transitions, and define screens through data and callbacks. | `CampusEatsMainScreen` manages tabs, restaurant details, onboarding, and review flows; screens receive callbacks for events. `MainActivity.kt` | **To be assigned** |
+| UI consistency | Keep shared state at the root and pass it to the screens that need it. | Saved IDs, crowding reports, and reviews are passed from `CampusEatsMainScreen` to the corresponding views. `MainActivity.kt` | **To be assigned** |
 
 # Flutter
 
