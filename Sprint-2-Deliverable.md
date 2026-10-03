@@ -191,6 +191,8 @@ Analytics events are sent asynchronously and any error is caught inside the gate
 #### Design Pattern: Singleton - Juan Felipe Ochoa
 The Singleton pattern guarantees that a class has only one instance and gives the whole application a single global point of access to it.
 
+<img width="583" height="830" alt="4_singleton_class" src="https://github.com/user-attachments/assets/80447092-d6b4-408a-a154-1c6c61ab2893" />
+
 ApiClient (lib/services/api_client.dart) is implemented as a Singleton: its constructor is private (ApiClient._internal()), the only instance is created once in a static field, and the factory constructor ApiClient() always returns that same instance. It is the single place that knows the backend's base URL, the request timeout (5 seconds), how to send and receive JSON and, after login, the user's session token, which it adds to every request.
 
 **Justification:** the session token is the main reason for this pattern. AuthService sets the token once after login, and from that moment AppUsageAnalytics (and any service that uses ApiClient) sends it automatically because they all use the same instance; on logout it is cleared for all of them at once. With separate instances, each service would need its own copy of the token and they could get out of sync, for example one service still sending the token of a user who already logged out. The pattern also keeps the backend URL in one place, so moving from the emulator to a physical phone or a deployed server means changing one line.
