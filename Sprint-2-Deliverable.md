@@ -339,5 +339,5 @@ The release containing the _**Kotlin**_ implementation for Sprint 2 can be found
 
 The release containing the _**Flutter**_ implementation for Sprint 2 can be found here:
 
- [Flutter Release v2.0.0 — Sprint 2]
+ [Flutter Release v2.0.0 — Sprint 2](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v2.0.0)
 
