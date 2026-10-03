@@ -191,7 +191,7 @@ Analytics events are sent asynchronously and any error is caught inside the gate
 #### Design Pattern: Singleton - Juan Felipe Ochoa
 The Singleton pattern guarantees that a class has only one instance and gives the whole application a single global point of access to it.
 
-<img width="300" height="600" alt="4_singleton_class" src="https://github.com/user-attachments/assets/80447092-d6b4-408a-a154-1c6c61ab2893" />
+<img width="400" height="600" alt="4_singleton_class" src="https://github.com/user-attachments/assets/80447092-d6b4-408a-a154-1c6c61ab2893" />
 
 ApiClient (lib/services/api_client.dart) is implemented as a Singleton: its constructor is private (ApiClient._internal()), the only instance is created once in a static field, and the factory constructor ApiClient() always returns that same instance. It is the single place that knows the backend's base URL, the request timeout (5 seconds), how to send and receive JSON and, after login, the user's session token, which it adds to every request.
 
