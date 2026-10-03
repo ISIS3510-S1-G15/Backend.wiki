@@ -38,6 +38,14 @@ To answer the Type 2 business question "What percentage of users complete the fo
 
 <img width="580" height="557" alt="image" src="https://github.com/user-attachments/assets/276d7695-9d3c-4fcc-a567-fbc1552acfde" />
 
+### Juan Felipe Ochoa
+#### On average, how many times does a user open the app during a typical academic week? - Type 1
+This question comes from the Type 1 (app telemetry) list of our Sprint 1 deliverable. It is Type 1 because it measures how the app itself is used, and its answer is for the team, not for the end user: it tells us whether students make the app part of their weekly routine on campus or open it only occasionally, which is the base to evaluate any future feature.
+
+Answering it correctly requires knowing **who** opens the app. Counting opens per device would mix users who share a phone and split one student who uses two devices. For that reason this BQ is built on top of user authentication: only logged-in users reach the main app, and every open is attributed to the account in the session token.
+
+The app records an open when a logged-in user enters the app (after logging in or when a saved session is restored) and every time they come back from the background after at least 30 seconds away, so quickly checking a notification is not counted twice. Each open is sent to the backend (POST /analytics/app-open, protected with the user's JWT) together with the meal moment of that time (Breakfast, Mid-morning snack, Lunch, Afternoon snack, Dinner or Late night), which is the same context the app uses on the Discover screen. GET /analytics/app-opens/weekly groups the opens by user and by calendar week and returns the average number of opens per user per week (the answer to the question), together with the number of active users and how the opens are distributed across meal moments. GET /analytics/app-opens/export produces a CSV report with one row per user and week, using only the internal user id (no names or emails).
+
 
 # Analytics Pipeline
 
@@ -143,6 +151,7 @@ OnboardingAnalytics is a Gateway: a single class that wraps the access to an ext
 
 #### Architectural Tactic: Fire-and-forget asynchronous logging (Availability / Performance) - Camilo Tellez
 Analytics events are sent asynchronously and any error is caught inside the gateway. A failed or slow request never blocks the onboarding or crashes the app, so new users can always finish the survey even without a connection; in that case only the analytics event is lost, not the user's preferences.
+
 
 # Implemented Features
 
