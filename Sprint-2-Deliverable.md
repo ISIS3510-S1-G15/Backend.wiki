@@ -53,19 +53,15 @@ The business question "What percentage of users complete the food preferences su
 ## Kotlin 
 
 ### Overall system structure and components
-Campus Eats is built with a single-activity Android architecture, using Kotlin and Jetpack Compose. The presentation layer includes MainActivity and CampusEatsMainScreen, which coordinate tabs, overlays, shared state, and navigation. The Home, Search, Map, Saved, Profile, and Restaurant Details screens render the interface and communicate actions through callbacks. MainActivity.kt
+Rationale: The application uses a layered structure where Jetpack Compose screens are responsible for the user interface, MainActivity coordinates navigation and application state, and the data layer contains the models and local persistence classes. AppDataStore manages reviews, crowding reports and saved restaurants, while ProfileStore manages the user's survey profile. This separation keeps persistence logic outside the UI components and makes the application easier to maintain.
 
-The data layer contains Kotlin models for restaurants, profiles, reviews, and crowding reports, along with a local restaurant catalog. Persistence uses SharedPreferences: AppDataStore stores reviews, crowding reports, and saved restaurant IDs; ProfileStore stores the profile and onboarding status. 
-
-<img width="1266" height="1076" alt="image" src="https://github.com/user-attachments/assets/0a918ddb-ad21-4a7d-80b6-2887a94f7d57" />
+<img width="1380" height="1689" alt="11" src="https://github.com/user-attachments/assets/ab756058-29e5-4fd1-8901-b15ebebbe7ff" />
 
 
 ### How the main components interact and communicate. 
-Interaction begins in MainActivity, which loads CampusEatsMainScreen and applies the Jetpack Compose theme. The root coordinator reads the profile, reviews, crowding reports, and saved restaurant IDs from ProfileStore and AppDataStore; it then maintains shared state and passes data to the relevant screens. MainActivity.kt · AppDataStore.kt · ProfileStore.kt
+Rationale: CampusEatsMainScreen acts as the central coordinator of the application. It maintains the selected restaurant, active tab, overlay stack, reviews, crowding reports and saved restaurant IDs. Individual screens communicate user actions back to this coordinator through callbacks such as onSelect, onSubmit, onBack and onToggleSave. This design avoids duplicating navigation and shared state across multiple screens.
 
-Screens communicate user actions through callbacks. When a restaurant is selected, the coordinator shows the crowding prompt and then opens the details after a report is submitted or skipped. Saving a restaurant or posting a review updates observable state and persists the change through AppDataStore. Compose observes state changes and recomposes the screens that use the updated data. The onboarding survey, or a survey reopened from the profile, follows a similar flow through SurveyView and saves its result using ProfileStore.
-
-<img width="1262" height="398" alt="image" src="https://github.com/user-attachments/assets/49ea6031-ec0e-4874-bf35-6262bea4f16c" />
+<img width="2597" height="1749" alt="22" src="https://github.com/user-attachments/assets/d919afe1-a1b6-4f9d-8425-a8577414a1f3" />
 
 
 ### Design Patterns
