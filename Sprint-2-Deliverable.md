@@ -47,7 +47,7 @@ This pattern decouples the UI from the data layer, which is especially valuable 
 
 ## Kotlin
 
-### Real-Time Occupancy Indicators in Restaurant Cards - Alejandro Franco
+### Functionality that answers type 2 business questions - Alejandro Franco
 To fulfill the requirement for a feature that addresses direct user experience and decision-making, the application implements real-time occupancy indicators and crowding status badges explicitly integrated into the restaurant cards across the Home, Map, and Saved screens. Rather than requiring complex code structures, this feature makes crowding data instantly visible to students right when they are browsing options between classes. By displaying active crowd counts and open/closed status tags directly next to each restaurant name, the interface allows users to check occupancy levels seamlessly before deciding where to go, providing the core visual touchpoint through which user engagement with live capacity data can be observed and evaluated.
 
 ## Flutter
