@@ -333,8 +333,11 @@ _Same Discover screen at 12:30 pm (lunch: greeting, open-now pick and the user's
 
 ## Implementation
  
-The release containing the _**Kotlin**_ implementation of all six views for Sprint 2 can be found here:
+The release containing the _**Kotlin**_ implementation for Sprint 2 can be found here:
  
-🔗 [Release v2.0.0 — Sprint 2](https://github.com/ISIS3510-S1-G15/App_Kotlin/releases/tag/2.0.0) 
+ [Release v2.0.0 — Sprint 2](https://github.com/ISIS3510-S1-G15/App_Kotlin/releases/tag/2.0.0) 
 
-### Flutter
+The release containing the _**Flutter**_ implementation for Sprint 2 can be found here:
+
+ [Release v2.0.0 — Sprint 2]
+
