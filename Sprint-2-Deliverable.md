@@ -188,6 +188,19 @@ If the server cannot be reached when the app starts, AuthService keeps the saved
 #### Functionality that answers type 2 business questions - Alejandro Franco
 To fulfill the requirement for a feature that addresses direct user experience and decision-making, the application implements real-time occupancy indicators and crowding status badges explicitly integrated into the restaurant cards across the Home, Map, and Saved screens. Rather than requiring complex code structures, this feature makes crowding data instantly visible to students right when they are browsing options between classes. By displaying active crowd counts and open/closed status tags directly next to each restaurant name, the interface allows users to check occupancy levels seamlessly before deciding where to go, providing the core visual touchpoint through which user engagement with live capacity data can be observed and evaluated.
 
+#### Functionality that uses a sensor (GPS) - Kevin Hernandez
+To fulfill the requirement of using a device sensor, the Map View implements GPS-based location tracking to calculate distances between the student and the restaurants. This feature accesses the phone's location services to determine the user's current coordinates. Once the location is obtained, the app computes the real-time distance to each pinned restaurant on the OpenStreetMap interface. This directly enhances the user experience by allowing students to see exactly how far they are from food spots on campus, answering the practical need of minimizing walking time between classes.
+
+#### Context-aware functionality - Jeronimo Vasquez
+To fulfill the context-aware requirement, the Search View implements an adaptive filtering mechanism based on the restaurants' real-time operational status. The app uses the current time to evaluate the opening hours of each location, determining whether a spot is currently "Open" or "Closed." This context is then used to enable dynamic filtering options, allowing students to filter search results to display only places that are "Open Now". This functionality adapts seamlessly to the time of day, ensuring that users only receive actionable recommendations relevant to their immediate context.
+
+#### Functionality that uses external services - Kevin Hernandez
+To satisfy the external services requirement, the Map View integrates OpenStreetMap (OSM) as a third-party mapping service. Instead of relying on static images, the application fetches and renders map tiles dynamically from OSM servers to display the exact coordinates and layout of the Universidad de los Andes campus and its restaurants. This implementation provides an interactive map interface without the need for paid API keys (like Google Maps), effectively leveraging an external data source to provide crucial spatial context for users navigating the campus.
+ 
+#### Smart feature - Jeronimo Vasquez
+As a smart feature, the application implements dynamic recommendations and wait-time estimations on the Home and Map screens. By combining the calculated distance between the user (via GPS) and the restaurants with operational statuses, the app dynamically updates the estimated wait times (e.g., "2-5 min wait" or "10-15 min wait") displayed on the cards. Rather than static text, these estimations are smartly presented to guide user decisions when time is constrained, fulfilling the need to intelligently aggregate contextual data (location and time) into a single actionable metric for the student.
+
+
 ## Flutter
 
 #### Functionality that uses external services - Sofia
