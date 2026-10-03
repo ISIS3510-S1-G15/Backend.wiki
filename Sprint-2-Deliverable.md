@@ -26,6 +26,13 @@ An example of unsuccessful searches and what they would look like:
 
 ## Kotlin 
 
+### Overall system structure and components
+Campus Eats is built with a single-activity Android architecture, using Kotlin and Jetpack Compose. The presentation layer includes MainActivity and CampusEatsMainScreen, which coordinate tabs, overlays, shared state, and navigation. The Home, Search, Map, Saved, Profile, and Restaurant Details screens render the interface and communicate actions through callbacks. MainActivity.kt
+
+The data layer contains Kotlin models for restaurants, profiles, reviews, and crowding reports, along with a local restaurant catalog. Persistence uses SharedPreferences: AppDataStore stores reviews, crowding reports, and saved restaurant IDs; ProfileStore stores the profile and onboarding status. 
+
+### how the main components interact and communicate. 
+
 ### Design Patterns
 
 | Category | Pattern | Where | Responsible | Why |
