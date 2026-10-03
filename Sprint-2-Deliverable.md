@@ -55,13 +55,13 @@ The business question "What percentage of users complete the food preferences su
 ### Overall system structure and components
 Rationale: The application uses a layered structure where Jetpack Compose screens are responsible for the user interface, MainActivity coordinates navigation and application state, and the data layer contains the models and local persistence classes. AppDataStore manages reviews, crowding reports and saved restaurants, while ProfileStore manages the user's survey profile. This separation keeps persistence logic outside the UI components and makes the application easier to maintain.
 
-<img width="1380" height="1689" alt="11" src="https://github.com/user-attachments/assets/ab756058-29e5-4fd1-8901-b15ebebbe7ff" />
+<img width="700" height="500" alt="11" src="https://github.com/user-attachments/assets/ab756058-29e5-4fd1-8901-b15ebebbe7ff" />
 
 
 ### How the main components interact and communicate. 
 Rationale: CampusEatsMainScreen acts as the central coordinator of the application. It maintains the selected restaurant, active tab, overlay stack, reviews, crowding reports and saved restaurant IDs. Individual screens communicate user actions back to this coordinator through callbacks such as onSelect, onSubmit, onBack and onToggleSave. This design avoids duplicating navigation and shared state across multiple screens.
 
-<img width="2597" height="1749" alt="22" src="https://github.com/user-attachments/assets/d919afe1-a1b6-4f9d-8425-a8577414a1f3" />
+<img width="700" height="500" alt="22" src="https://github.com/user-attachments/assets/d919afe1-a1b6-4f9d-8425-a8577414a1f3" />
 
 
 ### Design Patterns
