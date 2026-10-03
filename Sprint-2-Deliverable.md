@@ -114,7 +114,12 @@ Flutter's own widget structure naturally maps onto MVC, and our codebase follows
 
 MVC keeps each piece of the screen responsible for a single concern, which made it possible for different team members to work on different screens in parallel without one person's view logic interfering with another's data logic. It also made our app easier to extend incrementally: new user interactions (like reporting occupancy) could be added by extending the Controller layer of a screen without needing to touch how the Model is defined or how the View renders the rest of the screen.
 
-**MVC in authentication and Discover:** the features I implemented follow the same separation. In authentication, the View is the build() method of LoginScreen, the Controller is _LoginScreenState (it validates the fields, calls AuthService and decides where to navigate) and the Model is AuthUser. In the context-aware Discover screen, the View is HomeScreen's build(), the Controller is _HomeScreenState (it reads the current time every minute and asks for the pick of that moment), and the rules that decide the meal moment and whether a Restaurant is open now live outside the View, in lib/utils/meal_context.dart. Keeping those rules out of the screens let us check them without the UI and change the screens' design without touching them.
+#### Architectural contribution: MVC in login_screen and home_screen - Juan Felipe Ochoa
+
+<img alt="2_architecture" src="https://github.com/user-attachments/assets/c92717c3-171c-4adb-905c-b62fc53d4308" />
+
+
+The diagram shows how the login follows MVC. The View (build()) only draws the fields, the error text and the button, and calls the Controller when the user taps it. The Controller (_LoginScreenState) owns the state of the screen (loading, error, login or register mode), validates the fields before calling the network, asks AuthService to authenticate and decides where to navigate. The Model is AuthUser (who is logged in) and userProfile, which Discover and Profile listen to. The Discover screen follows the same split: _HomeScreenState (Controller) reads the current time every minute and asks lib/utils/meal_context.dart for the meal moment and the open-now pick, so the rules live outside the View. Keeping validation and navigation in the Controller let us change the screen's design without touching the authentication logic.
 
 ### Design patterns and architectural tactics  
 
