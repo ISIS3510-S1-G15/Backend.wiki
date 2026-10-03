@@ -55,7 +55,7 @@ The business question "What percentage of users complete the food preferences su
 ### Overall system structure and components
 Rationale: The application uses a layered structure where Jetpack Compose screens are responsible for the user interface, MainActivity coordinates navigation and application state, and the data layer contains the models and local persistence classes. AppDataStore manages reviews, crowding reports and saved restaurants, while ProfileStore manages the user's survey profile. This separation keeps persistence logic outside the UI components and makes the application easier to maintain.
 
-<img width="700" height="500" alt="11" src="https://github.com/user-attachments/assets/ab756058-29e5-4fd1-8901-b15ebebbe7ff" />
+<img width="900" height="700" alt="11" src="https://github.com/user-attachments/assets/ab756058-29e5-4fd1-8901-b15ebebbe7ff" />
 
 
 ### How the main components interact and communicate. 
