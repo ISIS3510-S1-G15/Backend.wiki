@@ -331,7 +331,12 @@ The Discover screen adapts to the time of day without the user doing anything. T
 
 _Same Discover screen at 12:30 pm (lunch: greeting, open-now pick and the user's usual meal time) and at 11:00 pm (everything closed). The user did nothing different: only the time changed._
 
-## Implementation
+# Ethics Video
+[Ethics Video On Youtube](https://youtu.be/8YHH7IKeZmY)
+
+_In Case the one above doesn't work_
+[Ethics Video on Onedrive](https://uniandes-my.sharepoint.com/:v:/g/personal/k_hernandezt_uniandes_edu_co/IQCUv68lsoj5SI760StmEYMaARsPwjnAhq0gajwcadVCytw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XuoVTx)
+# Implementation
  
 The release containing the _**Kotlin**_ implementation for Sprint 2 can be found here:
  
