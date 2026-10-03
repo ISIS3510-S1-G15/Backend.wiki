@@ -10,20 +10,20 @@
 #### How often do users check or inquire about a restaurant’s occupancy level before deciding to go? - Type 2 
 To answer the Type 2 business question "How often do users check or inquire about a restaurant’s occupancy level before deciding to go?", I focused on how the application's interface prominently displays real-time occupancy indicators and crowd status tags directly on the restaurant cards across the Home, Map, and Saved screens. By analyzing user interaction patterns with these specific UI components where live capacity data (such as active customer counts and open/closed crowding badges) is shown, the system tracks how frequently students inspect crowd levels before choosing a spot. This directly answers the business question by quantifying user attention toward real-time occupancy metrics, helping evaluate whether these visible crowding indicators effectively guide student decision-making between classes without requiring deep code implementation.
 
-<img width="882" height="693" alt="1" src="https://github.com/user-attachments/assets/50eba8ad-2c4d-4898-9847-42902bc54674" />
+<img width="782" height="593" alt="1" src="https://github.com/user-attachments/assets/50eba8ad-2c4d-4898-9847-42902bc54674" />
 
 ### Kevin Hernandez 
 #### Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat? - Type 2
 To answer the Type 2 business question "Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat?", I focused on tracking user interactions with the filter chips available in the UI. The application features horizontal scrolling categories (like "Dining Hall", "Café", "Asian") on the Discover screen and quick-filter tags (like "# Vegan options", "# Halal", "# Open late") on the Search screen. By logging an analytics event every time a user taps one of these specific chips, the system captures exactly which criteria students prioritize when actively looking for food. This directly answers the business question by revealing whether users are more driven by dietary restrictions, convenience, or cuisine types, allowing the team to optimize the default sorting and prominently display the most in-demand filters.
 
-<img width="882" height="693" alt="2" src="https://github.com/user-attachments/assets/52400085-93e3-4e79-9aba-94a547a0048e" />
+<img width="782" height="593" alt="2" src="https://github.com/user-attachments/assets/52400085-93e3-4e79-9aba-94a547a0048e" />
 
 
 ### Jeronimo Vasquez 
 #### How often do users go back and edit their saved dietary preferences after their first use? - Type 3 
 To answer the Type 3 business question "How often do users go back and edit their saved dietary preferences after their first use?", I implemented event tracking around the profile management flow. The app stores the user's initial onboarding survey results locally and displays them comprehensively in the My Profile screen, which includes detailed sections for "Dietary Restrictions" and "Cuisine Preferences". By registering an event whenever a user taps the "Edit" button and successfully saves changes to these specific fields after their initial setup, the system tracks the long-term relevance of the profile feature. This directly answers the business question by measuring if users actively maintain their personalization settings over time or if the profile screen becomes a forgotten feature, informing future decisions on whether to periodically prompt users to update their preferences.
 
-<img width="982" height="740" alt="3" src="https://github.com/user-attachments/assets/f5453a1d-bc68-40b7-a46e-3f632918fc5b" />
+<img width="772" height="593" alt="3" src="https://github.com/user-attachments/assets/f5453a1d-bc68-40b7-a46e-3f632918fc5b" />
 
 ### Sofía Alcalá  
 #### What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? - Type 3  
