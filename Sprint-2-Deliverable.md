@@ -200,6 +200,31 @@ ApiClient (lib/services/api_client.dart) is implemented as a Singleton: its cons
 #### Architectural tactic: Authenticate actors (security) - Juan Felipe Ochoa
 Protected endpoints (GET /auth/me and POST /analytics/app-open) use a FastAPI dependency, get_current_user, that rejects any request without a valid, non-expired JWT with 401. The user is always taken from the token, never from the request body, so one user cannot record data in another user's name. Registration only accepts institutional emails (@uniandes.edu.co), because the app is for the university community, and passwords need at least 8 characters and are stored only as bcrypt hashes.
 
+```mermaid
+sequenceDiagram
+    actor U as Student
+    participant L as LoginScreen
+    participant AS as AuthService
+    participant API as ApiClient (Singleton)
+    participant BE as FastAPI /auth
+    participant DB as SQLite users
+    U->>L: email + password
+    L->>AS: login(email, password)
+    AS->>API: postJson("/auth/login")
+    API->>BE: POST /auth/login
+    BE->>DB: find user by email
+    BE->>BE: bcrypt.checkpw(password, stored hash)
+    BE-->>API: 200 {access_token: JWT valid 7 days, user}
+    API-->>AS: token + user
+    AS->>AS: save session in SharedPreferences, ApiClient.setToken(token)
+    AS-->>L: AuthUser
+    Note over API,BE: Every later request carries "Authorization: Bearer JWT"
+    API->>BE: POST /analytics/app-open + Bearer JWT
+    BE->>BE: get_current_user validates the JWT (401 if missing, invalid or expired)
+    BE->>DB: insert app_open with user_id taken from the token
+```
+**Justification of the diagram:** it shows the two moments of the tactic. At login, the password is checked against its bcrypt hash and the backend answers with a signed JWT instead of keeping a session in memory. Afterwards, every protected request is authenticated by validating that JWT, and the user id is read from the token, never from the request body, so a request cannot record data in another user's name. The same message is returned for an unknown email and a wrong password, so the login does not reveal which emails are registered.
+
 #### Architectural tactic: Graceful degradation without the backend (availability) - Juan Felipe Ochoa
 If the server cannot be reached when the app starts, AuthService keeps the saved session instead of logging the user out, so the student can keep browsing restaurants offline. App-open events fail silently, and the context-aware Discover screen works entirely on the phone (device clock and opening hours), so it never depends on the network. The only effect of a backend failure is that some analytics events are not recorded.
 
