@@ -16,7 +16,7 @@ To answer the Type 2 business question "How often do users check or inquire abou
 #### Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat? - Type 2
 To answer the Type 2 business question "Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat?", I focused on tracking user interactions with the filter chips available in the UI. The application features horizontal scrolling categories (like "Dining Hall", "Café", "Asian") on the Discover screen and quick-filter tags (like "# Vegan options", "# Halal", "# Open late") on the Search screen. By logging an analytics event every time a user taps one of these specific chips, the system captures exactly which criteria students prioritize when actively looking for food. This directly answers the business question by revealing whether users are more driven by dietary restrictions, convenience, or cuisine types, allowing the team to optimize the default sorting and prominently display the most in-demand filters.
 
-<img width="684" height="460" alt="2" src="https://github.com/user-attachments/assets/fe3f9fe8-673b-425b-b3c0-cd9f90616fb4" />
+<img width="678" height="460" alt="2" src="https://github.com/user-attachments/assets/52400085-93e3-4e79-9aba-94a547a0048e" />
 
 
 ### Jeronimo Vasquez 
