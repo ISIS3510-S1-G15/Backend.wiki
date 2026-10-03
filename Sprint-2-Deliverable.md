@@ -166,3 +166,12 @@ The feature is not yet connected to the backend, meaning reports are currently o
 
 #### Functionality that answers type 2 business questions - Camilo Tellez
 The onboarding survey completion tracking answers the Type 2 business question described in the BQ section. While a new user goes through the food preferences survey, the app reports when it was started, each step reached and when it was completed, and the backend turns these events into a completion rate and a drop-off per step. This directly improves the user experience: it shows whether the onboarding is too long and which question makes users quit, so the team can shorten or simplify that step.
+
+
+#### Functionality that uses a sensor (GPS) - Camilo Tellez
+The Map screen uses the phone's GPS through the geolocator package. When the screen opens, LocationService checks that the location service is turned on, asks for the location permission the first time (Android ACCESS_FINE_LOCATION / iOS "when in use"), and reads the current position once. That position is drawn as a blue dot on a real map (flutter_map with OpenStreetMap tiles, which does not need an API key) where every restaurant is pinned at its real coordinates, and it is used to compute the straight-line distance to each spot. If the GPS is off or the permission is denied, the screen keeps working and shows a message with a "Retry" option instead of failing.
+
+#### Context-aware functionality - Camilo Tellez
+The Map screen adapts to where the student is at the moment. With the GPS position, the list of spots is sorted from closest to farthest and each one shows the distance and the estimated minutes walking (at an average of 80 m per minute), and the map camera centers on the user when they are on campus. A banner above the list changes according to the context: while the location is loading it says so; if it cannot be read it explains why and offers "Retry"; if the student is more than 600 m away from the campus center it tells them how far they are; and when they are on campus it recommends the closest spot that is currently open, with a "Show" button that moves the map to it. This answers the real need found in the interviews: students have little time between classes and want to know which open place they can reach fastest from where they are.
+
+<img width="400" alt="Map screen with GPS location, real map and closest open spot" src="images/camilo-gps-map.png" />
