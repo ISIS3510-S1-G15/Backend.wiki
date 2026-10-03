@@ -116,8 +116,7 @@ MVC keeps each piece of the screen responsible for a single concern, which made 
 
 #### MVC in login_screen and home_screen
 
-<img alt="2_architecture" src="https://github.com/user-attachments/assets/c92717c3-171c-4adb-905c-b62fc53d4308" />
-
+<img width="1384" height="798" alt="3_auth_sequence" src="https://github.com/user-attachments/assets/f247feb8-ef53-4604-aa32-6599d9bf72bb" />
 
 The diagram shows how the login follows MVC. The View (build()) only draws the fields, the error text and the button, and calls the Controller when the user taps it. The Controller (_LoginScreenState) owns the state of the screen (loading, error, login or register mode), validates the fields before calling the network, asks AuthService to authenticate and decides where to navigate. The Model is AuthUser (who is logged in) and userProfile, which Discover and Profile listen to. The Discover screen follows the same split: _HomeScreenState (Controller) reads the current time every minute and asks lib/utils/meal_context.dart for the meal moment and the open-now pick, so the rules live outside the View. Keeping validation and navigation in the Controller let us change the screen's design without touching the authentication logic.
 
