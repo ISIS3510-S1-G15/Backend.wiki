@@ -286,6 +286,15 @@ The session is kept on the phone, so the student does not have to log in every t
 
 Known limitation: the token is stored with SharedPreferences, which is not encrypted. Moving it to encrypted storage is planned for the next sprint.
 
+<img width="250" alt="login-flutter" src="https://github.com/user-attachments/assets/0e980d53-29be-4671-b87c-170e9b8dcaea" />
+
+<img width="250" alt="register-flutter" src="https://github.com/user-attachments/assets/f2bec6ec-f1ec-4a98-b3dd-5967b3629b18" />
+
+<img width="250" alt="logout-flutter" src="https://github.com/user-attachments/assets/c30837d7-6670-4f43-983b-d5fb8085e83c" />
+
+_Left to right: login screen, validation of the institutional email when creating an account, and the session (logged-in account and "Log out") in the Profile screen._
+
+
 #### Functionality that is context aware - Juan Felipe Ochoa
 The Discover screen adapts to the time of day without the user doing anything. The app reads the phone's clock and determines the current meal moment, using the same six moments the user chooses in the survey (Breakfast, Mid-morning snack, Lunch, Afternoon snack, Dinner, Late night). With that context:
 - The greeting changes ("Good morning / Good afternoon / Good evening, name").
