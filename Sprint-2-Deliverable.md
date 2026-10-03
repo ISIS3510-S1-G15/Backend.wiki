@@ -32,6 +32,10 @@ To answer the Type 3 business question "What categories of food or restaurants d
 An example of unsuccessful searches and what they would look like:
 <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/a86efde2-8131-4bb2-a8e0-4524bddb1bd0" />
 
+### Camilo Tellez
+#### What percentage of users complete the food preferences survey during onboarding? - Type 2
+To answer the Type 2 business question "What percentage of users complete the food preferences survey during onboarding?", I instrumented the onboarding survey, which is the first screen of the Flutter app and has five steps. Every time the survey is opened for the first time, the app creates a session id and sends a "started" event to the FastAPI backend (POST /analytics/onboarding-event); after that it sends a "step" event each time the user moves forward and a "completed" event when the preferences are saved. Each event is stored in SQLite with its timestamp. A second endpoint (GET /analytics/onboarding-completion) counts how many sessions started and how many were completed, returns the completion rate as a percentage, and also shows how many sessions reached each step. Retaking the survey from the profile is not tracked, so the rate only reflects the first-time onboarding. This answers the question directly and goes one step further: if many users drop off at the same step, that step is the one making the onboarding too long or confusing, which tells the team exactly what to simplify to improve the experience. The summary can also be exported as CSV (GET /analytics/onboarding-completion/export).
+
 # Analytics Pipeline
 
 <img width="1266" height="1281" alt="image" src="https://github.com/user-attachments/assets/1eb39db4-ff20-46d8-9690-eaa70eaa5bda" />
@@ -41,6 +45,8 @@ Captures usage, search, and quality events in both the Kotlin and Flutter apps, 
 Regarding the business question "What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)?", it follows the analytics pipeline from start to finish. It begins at the capture stage: when a user searches for something in Flutter's search_screen and no restaurant matches, that moment is registered as the event to be measured. Right after that, in the ingestion stage, SearchAnalytics.logZeroResultSearch() sends that term through a POST request to the backend's /analytics/zero-result-search endpoint.  
 Once the backend receives the request, we move into storage: the searched term is saved as a new row in the zero_result_searches table in the SQLite database, along with a timestamp of when it happened. That raw data, accumulated over time, becomes useful information in the aggregation stage, where the GET /analytics/search-gaps endpoint groups all the stored searches, counts how many times each term repeats, and orders them from most to least frequent.  
 Finally, in the consumption stage, that aggregated result is the direct answer to the business question: it tells us exactly which food categories students search for without finding anything, revealing real gaps in the offerings the app currently has listed. That result can be queried as JSON straight from the API or exported as a CSV file for review outside the app.
+
+The business question "What percentage of users complete the food preferences survey during onboarding?" follows the same stages. Capture: the survey_screen registers when the onboarding is opened, when the user reaches each step and when the preferences are saved. Ingestion: OnboardingAnalytics.logEvent() sends each event, together with the session id, through POST /analytics/onboarding-event. Storage: each event becomes a row in the onboarding_events table with a timestamp. Aggregation: GET /analytics/onboarding-completion counts distinct started and completed sessions, computes the completion rate and calculates the furthest step reached by each session. Consumption: the completion percentage answers the question, and the reach per step shows where users abandon the survey; the same result can be exported as CSV.
 
 # Architectural design  
 
@@ -103,6 +109,34 @@ occupancy_service (and similarly search_analytics) acts as this service layer fo
 This pattern decouples the UI from the data layer, which is especially valuable where the underlying data source was expected to change as the app matured (starting local, moving to a backend). By giving the UI a single, simple contract to depend on, any team member could build and test screens against occupancy_service without needing the backend to exist yet, and without needing to rewrite UI code once it did.
 
 
+#### Architectural contribution: MVC in survey_screen - Camilo Tellez
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant V as SurveyScreen build() (View)
+    participant C as _SurveyScreenState (Controller)
+    participant M as userProfile (Model)
+    participant G as OnboardingAnalytics (Gateway)
+    participant B as FastAPI backend
+    C--)G: initState: logEvent(session, 'started', 1)
+    U->>V: taps "Continue"
+    V->>C: _next()
+    C->>C: setState(_step++)
+    C--)G: logEvent(session, 'step', n)
+    U->>V: taps "Save Preferences"
+    V->>C: _next() on last step
+    C->>M: userProfile.value = answers
+    C--)G: logEvent(session, 'completed', 5)
+    G--)B: POST /analytics/onboarding-event
+```
+The diagram shows how the survey follows MVC. The View (build()) only draws the current step and the buttons. The Controller (_SurveyScreenState) owns the step counter, decides what "Continue" means (next step or save), writes the answers into the Model (userProfile, a ValueNotifier that Home and Profile listen to) and reports each event to the analytics gateway. The analytics calls (dashed arrows) are not awaited, so the survey moves to the next step immediately even if the backend is slow or offline. Keeping this logic in the Controller allowed the tracking to be added without changing how the steps are rendered.
+
+#### Design Pattern: Gateway - Camilo Tellez
+OnboardingAnalytics is a Gateway: a single class that wraps the access to an external system, the analytics backend. The survey only calls OnboardingAnalytics.logEvent(sessionId, event, step) and never builds URLs, JSON bodies or HTTP requests itself; the class also generates the session id that links the events of one run of the survey. If the endpoint, the base URL or the way events are sent changes, only this class has to be modified, and the screen stays the same.
+
+#### Architectural Tactic: Fire-and-forget asynchronous logging (Availability / Performance) - Camilo Tellez
+Analytics events are sent asynchronously and any error is caught inside the gateway. A failed or slow request never blocks the onboarding or crashes the app, so new users can always finish the survey even without a connection; in that case only the analytics event is lost, not the user's preferences.
+
 # Implemented Features
 
 ## Kotlin
@@ -121,3 +155,7 @@ As mentioned before during the Sprint 1, to help students avoid arriving at a fu
 What makes this a smart feature is that the app doesn't just display raw reports, it aggregates and interprets them into a single, actionable conclusion. The app calculates the average of the stored reports for a given restaurant and classifies that average into a clear label and color (green "Not crowded," orange "Moderate," or gray "Busy"), rather than forcing the user to interpret individual data points themselves. This same aggregated value also drives a five-bar visual indicator, giving students an immediate sense of how full a place is at a glance.
 
 The feature is not yet connected to the backend, meaning reports are currently only visible on the device that submitted them rather than shared across all app users.
+
+
+#### Functionality that answers type 2 business questions - Camilo Tellez
+The onboarding survey completion tracking answers the Type 2 business question described in the BQ section. While a new user goes through the food preferences survey, the app reports when it was started, each step reached and when it was completed, and the backend turns these events into a completion rate and a drop-off per step. This directly improves the user experience: it shows whether the onboarding is too long and which question makes users quit, so the team can shorten or simplify that step.
