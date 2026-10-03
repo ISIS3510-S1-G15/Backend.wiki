@@ -97,6 +97,10 @@ MVC keeps each piece of the screen responsible for a single concern, which made 
 
 ### Design patterns and architectural tactics  
 
+#### Architectural style: Client-Server - Sofia Alcalá 
+Client-Server is an architectural style that divides a system into two distinct roles: a client, which requests information or services, and a server, which provides them, with both communicating over a network. The Flutter app acts as the client, running on the user's phone or emulator. The FastAPI backend acts as the server, running as an independent process that listens for requests. The two communicate exclusively through HTTP requests, specifically `POST` and `GET` calls made from Flutter using the `http` package, implemented in the service classes occupancy_service and search_analytics.
+This style lets the client stay lightweight and focused purely on presentation and interaction, while all persistent data and business logic live on the server. Specifically, when a user reports how crowded a restaurant is, the client does not store or process that information itself as it sends it to the server via POST /occupancy/report, and later retrieves it via GET /occupancy/{restaurant_id}. Because the client and server are two fully separate programs communicating only through well-defined HTTP endpoints, they can be developed and tested independently of each other.
+
 #### Design Pattern: Service Layer/Facade - Sofia Alcalá
 A Service Layer pattern introduces an intermediate class that sits between the UI and the actual data source, exposing a small, stable set of methods while hiding the implementation details of where or how the data is actually stored or retrieved.  
 
