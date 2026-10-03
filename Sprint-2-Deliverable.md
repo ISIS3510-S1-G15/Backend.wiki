@@ -331,9 +331,10 @@ The Discover screen adapts to the time of day without the user doing anything. T
 
 _Same Discover screen at 12:30 pm (lunch: greeting, open-now pick and the user's usual meal time) and at 11:00 pm (everything closed). The user did nothing different: only the time changed._
 
-## Release
-
-### Kotlin
-https://github.com/ISIS3510-S1-G15/App_Kotlin/releases/tag/2.0.0 
+## Implementation
+ 
+The release containing the _**Kotlin**_ implementation of all six views for Sprint 2 can be found here:
+ 
+🔗 [Release v2.0.0 — Sprint 2](https://github.com/ISIS3510-S1-G15/App_Kotlin/releases/tag/2.0.0) 
 
 ### Flutter
