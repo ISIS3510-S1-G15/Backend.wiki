@@ -89,7 +89,7 @@ Rationale: Centralized coordination through CampusEatsMainScreen, which maintain
 ### Restaurant Detail and Review Flow
 Rationale: The restaurant flow uses CampusEatsMainScreen as the coordinator between screens and persistent data. When a restaurant is selected, the application first allows the user to report its crowding level and then opens its details. Reviews are created in WriteReviewView and passed back to MainActivity, which updates the application state and persists the reviews through AppDataStore. This keeps the screens focused on presentation and user interaction while persistence remains centralized.
 
-<img width="3429" height="2006" alt="33" src="https://github.com/user-attachments/assets/0f5348f3-4eec-4480-8121-2ffdb24664ed" />
+<img width="2000" height="900" alt="33" src="https://github.com/user-attachments/assets/0f5348f3-4eec-4480-8121-2ffdb24664ed" />
 
 
 ### Design Patterns
