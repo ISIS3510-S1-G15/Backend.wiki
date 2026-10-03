@@ -102,10 +102,9 @@ MVC keeps each piece of the screen responsible for a single concern, which made 
 
 #### Architectural tactic: Encapsulate (Modifiability) - Sofia Alcalá
 
-Architectural Tactic: Encapsulate (Modifiability)
 Encapsulate is a modifiability tactic that reduces the cost of change by hiding a part of the system likely to change behind a stable interface, so that when that part changes, the modification stays contained instead of rippling through the rest of the codebase.
 
-The data source behind Occupancy_service was deliberately treated as the "volatile" part of the system. Right now, submitReport() and getReports() persist data locally on the device using SharedPreferences. Migrating this feature to the backend, so reports are shared across all users instead of staying on a single device, is planned as a near-term next step, and the service was intentionally designed so that migration only requires changing the implementation inside occupancy_service, without needing to touch detail_screen.dart, occupancy_survey.dart, or crowding_badge.dart.
+The data source behind Occupancy_service was deliberately treated as the "volatile" part of the system. Right now, submitReport() and getReports() persist data locally on the device using shared_preferences. Migrating this feature to the backend, so reports are shared across all users instead of staying on a single device, is planned as a near-term next step, and the service was intentionally designed so that migration only requires changing the implementation inside occupancy_service, without needing to touch detail_screen.dart, occupancy_survey.dart, or crowding_badge.dart.
 
 Because the UI depends only on the stable interface exposed by occupancy_service, that means none of the method names, parameters, and return types reference shared_preferences or any storage detail directly. This means that when the migration to the backend happens, it should require touching exactly one file, which is the core promise of the Encapsulate tactic: isolating a likely source of change so the rest of the system remains stable even before that change is made.
 
