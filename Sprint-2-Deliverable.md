@@ -44,7 +44,14 @@ This pattern decouples the UI from the data layer, which is especially valuable 
 
 
 # Implemented Features
+
+## Kotlin
+
+### Real-Time Occupancy Indicators in Restaurant Cards - Alejandro Franco
+To fulfill the requirement for a feature that addresses direct user experience and decision-making, the application implements real-time occupancy indicators and crowding status badges explicitly integrated into the restaurant cards across the Home, Map, and Saved screens. Rather than requiring complex code structures, this feature makes crowding data instantly visible to students right when they are browsing options between classes. By displaying active crowd counts and open/closed status tags directly next to each restaurant name, the interface allows users to check occupancy levels seamlessly before deciding where to go, providing the core visual touchpoint through which user engagement with live capacity data can be observed and evaluated.
+
 ## Flutter
+
 ### Functionality that uses external services - Sofia
 The zero-result search tracking functionality mentioned before at the BQ part satisfies this requirement because it connects the Flutter app to an external service, a FastAPI backend running independently from the app itself, communicating over HTTP. When a user's search yields no results, the app sends an HTTP POST request to the /analytics/zero-result-search endpoint, which persists the data in a SQLite database hosted by the backend rather than storing it locally on the device. This is distinct from the authentication requirement, since it doesn't involve logging in a user, it's a data-driven feature that depends entirely on a live network connection to a server the team built and controls, fulfilling the requirement that at least one non-authentication feature be connected to the backend.
 
