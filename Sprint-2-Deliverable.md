@@ -24,6 +24,19 @@ An example of unsuccessful searches and what they would look like:
 
 # Architectural design  
 
+# Kotlin 
+
+### 3.3 Design Patterns
+
+| Category | Pattern | Where | Responsible | Why |
+| :--- | :--- | :--- | :--- | :--- |
+| Behavioral | Observer (Compose observable state) | Shared state is held in `CampusEatsMainScreen` using `mutableStateOf`, `mutableStateListOf`, and `mutableStateMapOf`. Compose observes these values and recomposes the screens that read them. `MainActivity.kt` | Alejandro Franco | It reflects changes—such as saving a restaurant or adding a review—in the UI without requiring manual view updates. |
+| Behavioral / UI | Unidirectional data flow and state hoisting | The root coordinator passes data and callbacks to the screens; screens report actions such as selecting a restaurant or submitting a review. `MainActivity.kt`, `HomeView.kt`, `WriteReviewView.kt` | Kevin  | It centralizes state changes that affect multiple screens and lets UI components focus on rendering and collecting user input. |
+| Structural | Local store / persistence adapter | `AppDataStore` saves and loads reviews, crowding reports, and saved restaurant IDs; `ProfileStore` handles the profile and onboarding status using `SharedPreferences`. `AppDataStore.kt`, `ProfileStore.kt` | Jeronimo | It encapsulates preference access and serialization, so screens do not need to know storage keys or JSON formats. This is a local persistence abstraction; it is **not a Repository with remote or interchangeable data sources.** | 
+
+
+# Flutter
+
 ## Architectural pattern
 MVC is an architectural pattern that separates an application into three interconnected components: the Model, which manages data and business logic, the View, which defines what the user sees, and the Controller, which handles user input and coordinates between the Model and the View.
 Flutter's own widget structure naturally maps onto MVC, and our codebase follows that separation consistently. Taking detail_screen as a representative example:
