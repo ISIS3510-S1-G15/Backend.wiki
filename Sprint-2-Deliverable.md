@@ -243,8 +243,7 @@ To fulfill the requirement for a feature that addresses direct user experience a
 #### Functionality that uses a sensor (GPS) -  Jeronimo Vasquez
 To fulfill the requirement of using a device sensor, the Map View implements GPS-based location tracking to calculate distances between the student and the restaurants. This feature accesses the phone's location services to determine the user's current coordinates. Once the location is obtained, the app computes the real-time distance to each pinned restaurant on the OpenStreetMap interface. This directly enhances the user experience by allowing students to see exactly how far they are from food spots on campus, answering the practical need of minimizing walking time between classes.
 
-<img width="457" height="947" alt="image" src="https://github.com/user-attachments/assets/23c9b23e-58af-4a66-89a5-d34c17b13085" />
-
+<img width="460" height="952" alt="image" src="https://github.com/user-attachments/assets/350e1886-2a57-498c-9def-4aadf68277cc" />
 
 #### Context-aware functionality - Kevin Hernandez
 To fulfill the context-aware requirement, the Search View implements an adaptive filtering mechanism based on the restaurants' real-time operational status. The app uses the current time to evaluate the opening hours of each location, determining whether a spot is currently "Open" or "Closed." This context is then used to enable dynamic filtering options, allowing students to filter search results to display only places that are "Open Now". This functionality adapts seamlessly to the time of day, ensuring that users only receive actionable recommendations relevant to their immediate context.
