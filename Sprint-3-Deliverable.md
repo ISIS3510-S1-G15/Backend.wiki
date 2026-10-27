@@ -18,4 +18,5 @@
 - Sofía Alcalá: What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? - Type 3
 
 ## Business questions implemented on Sprint 3
-### Sofia Alcalá: What places are saved as favorites but rarely viewed in detail again? - Type 3
+### Sofia Alcalá
+#### What places are saved as favorites but rarely viewed in detail again? - Type 3
