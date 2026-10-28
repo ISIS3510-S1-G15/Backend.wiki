@@ -5,6 +5,7 @@
 - [Local Storage Strategies](#local-storage-strategies)
 - [Multi-threading Strategies](#multi---threading-strategies)
 - [Caching Strategies](#caching-strategies)
+- [Sprint 2 Corrections](#sprint-2-corrections)
 
 # Implemented Features
 
@@ -78,4 +79,7 @@ Here’s what happens behind the scenes, step by step:
 - If there’s no internet connection or the server doesn’t respond within 10 seconds → .catchError → it prints “Could not log…”, and the app doesn’t crash.
 
 # Caching Strategies
+
+# Sprint 2 Corrections
+## Sofia Alcalá
 
