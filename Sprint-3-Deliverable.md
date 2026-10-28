@@ -37,3 +37,45 @@ Per restaurant (places), ordered from most to least forgotten:
 - La Puerta (id 4) and Cosechas (id 3) were each saved by one user and never opened again after saving (avg_views_after_saving: 0), so 100 % of their saves are “rarely viewed”. These are the places users save and then forget.
 - Starbucks (id 1) was saved by one user who opened it 3 more times afterwards, so 0 % of its saves are “rarely viewed”. This is a favorite that is actually used.
 
+# Eventual Connectivity Strategies
+
+# Local Storage Strategies
+
+# Multi-threading Strategies
+## Flutter
+### Search screen (Sofía Alcalá)
+In Flutter, everything runs by default on a single thread (the main isolate) which also renders the user interface. If that thread is busy computing or waiting, the app freezes. In my search functionality, I separated two types of work: the CPU-intensive work, which is comparing the text against all the restaurants, I moved to another isolate and the waiting work, which is sending the search without results to the backend, I handled using Futures, async/await, and handlers, so that the main thread never blocks.
+
+#### Strategy 1: Isolate in the search
+When the user types in the Search field, _onQueryChanged waits 250 ms without any keystrokes (debounce) before performing a search, to avoid triggering a search for every letter. Then _runSearch calls _searchInIsolate, which uses Isolate.run to create a second thread with its own memory. That thread receives a copy of the restaurants and the text searched, executes filterRestaurants, and returns the matching results. Meanwhile, the main thread continues to render the screen. Upon receiving the result, the app discards the old searches (_searchId) and displays the most recent one. This way, the filtering—which consumes CPU resources—never locks up the interface, even as the catalog grows.  
+Comparing text is CPU-intensive, which is why it needs an isolate, the calculation runs in parallel on another thread, while the main thread continues to handle the interface. 
+##### Example
+The user types “sushi” into the search bar, and a moment later, “Yamato Sushi Wok” appears. Meanwhile, the keyboard and screen never freeze.
+Here’s what happens behind the scenes, step by step:
+- The user types “s,” “u,” “s,” “h,” “i.”
+- The app waits a quarter of a second after the user stops typing, so it doesn’t have to search after every letter.
+- The app creates a second thread (the “isolate”) and passes it two things: the list of restaurants and the word “sushi.”
+- That second thread checks restaurant by restaurant: Does the name contain “sushi”? What about the category? Any tags? And it compiles a list of the ones that match.
+- Meanwhile, the main thread remains free: it can render the screen and receive more letters.
+- The second thread finishes, returns the list to the main thread, and exits.
+- The main thread displays the results on the screen.
+
+#### Strategy 2: Future con handlers en las búsquedas sin resultados
+When you press Enter without any results, _onSearchSubmitted calls logZeroResultSearch without `await`, so the request to the backend runs in the background and the screen remains responsive. Inside that function, `await http.post(...)` suspends the function while the request is in progress—with a 10-second timeout—without blocking the main thread. When it finishes, `.then` confirms that the data was saved, and `.catchError` handles errors (such as no internet connection or a server outage) without crashing the app. Since this involves a network wait rather than a computation, a `Future` is sufficient; an `isolate` would only add overhead.  
+The user doesn't need to wait for the server to save the search to continue using the app. That's why we don't use `await`: the request runs in the background.
+Since no one is waiting for it, we need handlers to respond when it finishes:
+.then → the server saved it.
+.catchError → it failed (no internet, server down, timeout), and it's handled without disrupting the screen.
+##### Example
+The user types “mexican,” presses Enter, and “No results” appears. The user can continue using the app normally right away. The user doesn’t see anything else, since the request to the server happens “behind the scenes.”
+Here’s what happens behind the scenes, step by step:
+- The user presses Enter after typing “mexican.”
+- The app sees that there are no results.
+- The app sends a message to the server: “Someone searched for ‘mexican’ and found nothing.”
+- It doesn’t wait for the response: the screen continues to function normally. This is achieved using Future + async/await.
+- A moment later, the response from the server arrives, and that’s when the handlers kick in:
+- If the server said “saved” → .then → it prints “Logged zero-result search.”
+- If there’s no internet connection or the server doesn’t respond within 10 seconds → .catchError → it prints “Could not log…”, and the app doesn’t crash.
+
+# Caching Strategies
+
