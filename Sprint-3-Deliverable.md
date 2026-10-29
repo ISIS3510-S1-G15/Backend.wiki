@@ -154,9 +154,7 @@ For example, a user who previously loaded CampusEats with internet can reopen th
 
 I chose Room because these features require structured, persistent records, typed DAOs and transactions. Restaurant and catalog payloads are stored as JSON documents to reuse the existing parsers rather than unnecessarily normalizing menus and configuration into numerous local tables. Room also provides the foundation used by the caching and eventual-connectivity strategies.
 
-**[IMAGE HERE — Android Studio Database Inspector showing `campus_eats_local.db` and its tables.]**
 
-**[IMAGE HERE — Saved and restaurant screens reopened in airplane mode after initial data download.]**
 
 ## Flutter
 #### Saved and Search screens (Sofía Alcalá)
@@ -217,9 +215,7 @@ Concurrency also requires controlling shared state and cancellation. The analyti
 
 For example, when a user opens CampusEats, restaurant and catalog data can be loaded at the same time instead of waiting for one another. Later, several sets of reviews can be downloaded at once while the interface remains interactive. We chose structured coroutines and bounded parallelism rather than manually creating threads, so work can be cancelled and its concurrency is controlled.
 
-**[IMAGE HERE — Diagram of parallel startup tasks and the second dependency-aware phase for reviews/occupancy.]**
 
-**[IMAGE HERE — Logcat or Railway request logs showing overlapping review requests, without exposing secrets.]**
 
 ## Flutter
 ### Search screen (Sofía Alcalá)
@@ -279,9 +275,7 @@ For example, if the user returns to the app after five minutes, the restaurant c
 
 This policy reduces unnecessary network requests and makes the application responsive even under poor connectivity. It also has limitations: the backend does not currently provide ETag-based conditional responses, so an expired resource is downloaded in full, and the TTL values are constants in the client. The caching report also identifies a possible timing window where a review's freshness marker may be updated before its data has finished being stored in Room; this should be tested and improved if needed.
 
-**[IMAGE HERE — Room `cache_documents` entries and `fetchedAt` timestamps.]**
 
-**[IMAGE HERE — Network logs comparing requests within TTL and after TTL expiration.]**
 
 
 # Sprint 2 Corrections
@@ -292,19 +286,17 @@ This policy reduces unnecessary network requests and makes the application respo
 
 I implemented the Android analytics layer using `AnalyticsGateway`, `AnalyticsRepository`, `AnalyticsTransport`, `AnalyticsViewModel`, installation/session identifiers and UI instrumentation across search, filters, map and app navigation. The design sends user interactions to FastAPI without blocking the main interface. The server accepts and persists the relevant events, allowing analytics queries and supporting the type-2 question about occupancy checks and the Sprint 2 type-3 question about changes to dietary preferences. The original Sprint 2 BQ assigned to me is **“How often do users go back and edit their saved dietary preferences after their first use?”** Its coverage should be demonstrated with the profile-edit event endpoint and the corresponding analytics report; this is separate from my new Sprint 3 section-usage BQ.
 
-**[IMAGE HERE — Diagram or screenshot of Sprint 2 analytics event flow and the profile-edits analytics endpoint/report; use a verified response.]**
 
 ### 2. Authentication and persistent session
 
 I integrated user registration, login and session restoration in Kotlin using `AuthRepository`, `AuthViewModel`, validation helpers and `SessionStore`. The HTTP client attaches the JWT as a Bearer token when authentication is required. The login view provides user-facing feedback, and profile/favorites repositories use authenticated endpoints. The backend remains responsible for real authentication decisions; client-side validation only provides earlier feedback, not authorization.
 
-**[IMAGE HERE — Login and registration screens, followed by a successful authenticated call shown without credentials.]**
+
 
 ### 3. Sensor, smart feature and context-awareness
 
 The app accesses device location using the Android location API with permission handling and lifecycle-aware updates in `sensor/UserLocation.kt`. That location can be compared against restaurant coordinates to estimate distance. `data/Recommender.kt` evaluates candidates using food preferences, review scores, occupancy, distance and time to provide personalized recommendations. `data/OpeningHours.kt` and `data/MealContext.kt` support open/closed badges and meal-time-aware suggestions. These components cover distinct educational requirements: sensor input, a smart decision-making feature and contextual adaptation.
 
-**[IMAGE HERE — Map screenshot showing location and distance; recommendation card; open/closed state at different times.]**
 
 ### 4. Migration from SQLite to PostgreSQL and Supabase
 
@@ -312,9 +304,8 @@ The previous FastAPI backend used a SQLite database file on a development machin
 
 Alembic manages versioned schema changes: `0001` created the original 13 tables; `0002` enabled PostgreSQL row-level security; `0003` added the section-event table; `0004` introduced restaurants; `0005` introduced catalog data/options. The commit review also mentions `0006_tag_click_counters.py`; its owner, application status and precise purpose should be verified in the current repository. The import utility reads the old SQLite database in read-only mode, preserves IDs, password hashes and timestamps, compares records against the destination and uses a single transaction so failures can trigger rollback. The original migration report documented 70/70 rows imported correctly into PostgreSQL/Supabase; that historical import does not by itself prove the newest schema has been applied in production.
 
-**[IMAGE HERE — Alembic revision chain and ER diagram, including section_events, restaurants and catalog-related tables as verified in the current schema.]**
+<img width="310" height="667" alt="image" src="https://github.com/user-attachments/assets/cec9f3db-32ed-4911-84ac-be846122889e" />
 
-**[IMAGE HERE — Supabase table editor showing the created tables and alembic_version, with credentials and personal data hidden.]**
 
 ### 5. Moving hardcoded content to server-managed data
 
@@ -322,25 +313,15 @@ Restaurant names, descriptions, coordinates, hours, menus, categories and other 
 
 Purely presentational items remain in Kotlin, such as interface text, theme and color definitions, time-of-day greetings and certain bundled restaurant images selected by identifiers provided by the server. There are also deliberately fixed UI controls, including the Open and Closed search options.
 
-**[IMAGE HERE — Side-by-side: old hardcoded Restaurant model versus GET /restaurants response and the resulting Android screen.]**
+<img width="1438" height="681" alt="image" src="https://github.com/user-attachments/assets/86fc8488-c734-4851-bc5a-69d40e03181b" />
+
 
 ### 6. Backend deployment on Railway
 
 The deployment design runs FastAPI in Railway while PostgreSQL stays hosted by Supabase. The API is reachable over HTTPS at the configured service URL, and Kotlin's default `apiBaseUrl` was changed in `app/build.gradle.kts` to target the deployed backend. The backend Dockerfile is configured to run Alembic and start Uvicorn using Railway's runtime port. Environment variables include `DATABASE_URL`, `JWT_SECRET` and `ANALYTICS_ADMIN_EMAILS`. This avoids the requirement for every student or evaluator to start FastAPI manually on a laptop. The provided Git history and README show that deployment configuration was committed; actual live availability, variables and migrations must still be checked in Railway and Supabase before reporting a successful production demo.
 
-**[IMAGE HERE — Railway service/deployment status and public HTTPS health response, captured from a verified running deployment; never show environment-variable values.]**
+<img width="1802" height="848" alt="image" src="https://github.com/user-attachments/assets/54708092-523b-4766-9a72-e5b3bb9fb42a" />
 
-### 7. Evidence of individual participation
-
-The Git review attributed **8 Kotlin commits and 9 backend commits** to `jeronimov10` as of October 29, 2026. Relevant work includes Kotlin analytics (`961f020`), authentication and synchronization (`fd989f4`, `ddd5a79`, `2ba80a0`), the first version of section tracking (`409e517`), server-driven content (`6dc3d12`), PostgreSQL migration (`6946365`), section analytics (`cf191b7`), restaurant/catalog migration (`8383dbc`) and Railway (`9da5f86` backend; `5014c03` Kotlin). The contribution audit lists related merged pull requests, including Backend #13, #20 and #22 and Kotlin #10 and #17. These are historical references; verify the current merged state and do not infer PR authorship from a merge commit alone.
-
-**[IMAGE HERE — GitHub commits filtered by the contributor and relevant merged PRs/issues, showing dates, descriptions and links.]**
-
-### 8. Verification and known limitations
-
-As of the attached implementation reports, the Android local-storage, caching, concurrency and eventual-connectivity stages reported 77+, 98, 109 and **122 passing unit tests** in successive iterations, and `assembleDebug` successfully produced an APK after the eventual-connectivity changes. These are historical stage-specific results rather than one freshly reproduced run. The reports explicitly state that the most recent offline synchronization flow was **not tested on a physical device or emulator**. Remaining verification includes real-device behavior, Room migration 1→2, live network reconnection, actual Supabase schema version, authenticated section-usage queries and monitoring of Railway's deployment health. Failure modes to document include an empty offline first launch, queued requests lost on offline logout, possible duplicate non-idempotent operations and analytics or reviews awaiting sync.
-
-**[IMAGE HERE — Gradle unit test summary and assembleDebug result, plus a separate real-device test checklist with pass/fail evidence after testing.]**
 
 ## Sofia Alcalá
 ### 1. Contribution to context-aware functionality ([#23](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/23))
