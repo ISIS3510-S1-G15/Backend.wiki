@@ -82,4 +82,22 @@ Here’s what happens behind the scenes, step by step:
 
 # Sprint 2 Corrections
 ## Sofia Alcalá
+### 1. Contribution to context-aware functionality ([#23](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/23))
+In Sprint 2, the "Open" and "Closed" badges of the restaurants were hardcoded with a fixed value, so they never changed during the day. To fix it, I added an `isOpenNow` property to the restaurant model that reads each restaurant's opening hours (for example, "6:30am - 8:00pm") and compares them with the phone's current time, including schedules that go past midnight. I replaced the fixed value with this property in every screen that shows the status (Home, Map, Saved, Search and Detail), so the badges, the map pins and the "Open" filters now reflect whether each place is actually open at that moment. The fixed value is only used as a fallback when the hours cannot be read.
+
+### 2. Contribution to functionality that uses a sensor ([#24](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/24))
+The map screen always showed "Could not get your location" and never asked the user for permission. The cause was that the Android manifest did not declare the location permissions, so the GPS plugin failed before showing the permission dialog. I added the `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` permissions to the manifest. Now the app asks for permission the first time the map is opened, reads the user's real position and uses it to show the distance to each restaurant.
+
+### 3. Contribution to BQ type 2 functionality ([#25](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/25))
+I implemented the BQ "How often do users check or inquire about a restaurant's occupancy level before deciding to go?". I added a "Get directions" button to the restaurant detail screen, which opens Google Maps with a walking route and represents the user's decision to go. The app sends two events to the backend: one when the occupancy card is shown in the detail screen and another when the user taps "Get directions". Both are stored in a new `occupancy_events` table together with the user, taken from the session token. A new endpoint, `GET /analytics/occupancy-check-rate`, checks for every decision whether the same user looked at that restaurant's occupancy in the previous 30 minutes, and returns the percentage of decisions made after checking, along with a breakdown by restaurant and a CSV export. The results are shown in a Power BI page connected to the team's database.
+
+### 4. Contribution to functionality that allows user authentication ([#26](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/26))
+Before this correction, passwords only needed at least 8 characters. Now, when creating an account, the password must also include at least one letter, one number and one special character. The rule is validated in the app, to show the error immediately, and in the backend, so it cannot be skipped by calling the API directly. Login was not changed, so users who created their accounts with the previous rules can still sign in.
+
+### Analytics dashboard for my Sprint 2 BQ
+**BQ:** What categories of food or restaurants do users search for without getting any results? (Type 3)
+
+The dashboard was built in Power BI and connects directly to the team's shared PostgreSQL database in Supabase, reading the zero-result searches with a SQL query that groups and counts the searched terms. It updates on demand: after a user searches for something with no results in the app, refreshing the report shows the new term immediately. The cards show the most searched term, the number of different terms and the total of searches with no results, and the chart orders the terms from the most to the least searched, so the strongest unmet demand appears at the top.  
+
+<img width="3075" height="1763" alt="Analytics Dashboard_pages-to-jpg-0006" src="https://github.com/user-attachments/assets/993435c7-11f6-46cd-aee5-f88bfd97c8e5" />
 
