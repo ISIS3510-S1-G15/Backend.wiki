@@ -21,9 +21,7 @@ On the server side, I contributed to moving the application from a local SQLite 
 
 For Sprint 3, my Android work includes Room local storage, a time-based caching strategy, structured concurrency and an outbox for eventual connectivity. The next sections describe these strategies separately, including their behavior, rationale and current limitations.
 
-**[IMAGE HERE — Kotlin screens: Detail, Filters, Survey, Reviews and Login. Capture from the running Android application.]**
 
-**[IMAGE HERE — Architecture diagram: Kotlin/Compose → repositories/HTTP → FastAPI on Railway → PostgreSQL on Supabase, with Room and the outbox on the device.]**
 
 
 # Business Questions
