@@ -41,6 +41,49 @@ Per restaurant (places), ordered from most to least forgotten:
 # Eventual Connectivity Strategies
 
 # Local Storage Strategies
+## Flutter
+#### Saved and Search screens (Sofía Alcalá)
+Before this sprint, my features depended entirely on the backend: if there was no internet, the Saved screen appeared empty, and the searches without results that should be counted for my BQ were simply lost. To fix this, I store data on the phone using three different tools, choosing each one according to the type of data it keeps: a relational database for the saved restaurants, a key-value preference for a single small value, and a key-value database for the events that could not be sent.
+
+##### Strategy 1: sqflite (relational database) for saved restaurants
+
+The class `LocalDb` creates a SQLite database inside the phone with a table called `saved_restaurants`, where `restaurant_id` is the primary key and `saved_at` stores when it was saved. When the app opens, `SavedService.load()` first reads this table and shows the saved restaurants immediately, even without internet, and then asks the backend for the updated list: if the backend answers, both the screen and the table are refreshed. When the user saves or removes a restaurant, the change is written to the table only after the backend accepts it, so the local copy never differs from the server. When replacing the whole list, the delete and the inserts run inside a transaction, so the table is never left half updated, and the table is cleared on logout so the next user does not see someone else's saved places.
+
+I chose a relational database because saved restaurants are structured records that are inserted and deleted one by one.
+
+An example would be:
+
+The user saves Cosechas and Starbucks and later opens the app without internet:
+
+- The app opens the local database and reads the `saved_restaurants` table.
+- The Saved screen shows Cosechas and Starbucks right away.
+- The app tries to ask the backend for the updated list, but there is no connection, so it keeps showing the local copy.
+- When the app is opened again with internet, the backend answers, and the table is replaced with the updated list inside a single transaction.
+
+##### Strategy 2: SharedPreferences for the last sync time
+
+Every time the saved restaurants are successfully synchronized with the backend, `SavedService` stores the current date and time in SharedPreferences under the key `saved_last_synced_at`. The Saved screen reads this value and shows "Synced at hh:mm" under the number of saved places. Because the value is stored on the phone, it is still shown after closing the app and when there is no internet, so the user knows how up to date the list they are seeing is.
+I chose SharedPreferences because it is a single small value and using a database for it would be unnecessary.
+
+An example would be:
+
+- The user opens Saved with internet, and it shows "Synced at 10:32".
+- Later, the user opens the app without internet.
+- The list comes from sqflite, and the text still says "Synced at 10:32", which tells the user that the list was last updated at that time.
+
+##### Strategy 3: Hive (key-value database) for pending analytics events
+
+The class `PendingEvents` opens a Hive box called `pending_events`. When sending an event of my BQs fails (a search without results, an occupancy check or a "Get directions" decision), instead of losing it, the app stores in the box the backend path, the data and the time it happened. When the app opens, `sendAll()` goes through the box in order and sends each event, deleting it only after the backend confirms it was received; if one fails, it stops and keeps the rest for the next attempt. A flag prevents sending the same events twice at the same time.
+
+I chose Hive because each event is a simple map with no relations, and Hive stores maps directly without defining tables. Using one generic queue (path + data) also lets every BQ use the same mechanism.
+
+An exmaple of this would be:
+
+- The user searches for "ramen" without internet and presses Enter.
+- The request to the backend fails, so `.catchError` stores the event in the Hive box.
+- The user closes the app.
+- The next time the app is opened with internet, `sendAll()` sends "ramen" to the backend and deletes it from the box.
+- "ramen" now appears in the search gaps report.
 
 # Multi-threading Strategies
 ## Flutter
