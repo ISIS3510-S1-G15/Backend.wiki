@@ -72,7 +72,7 @@ Per restaurant (places), ordered from most to least forgotten:
 
 The tracker avoids counting an interaction without an active section visit. For `favorite_added` and `favorite_removed`, the action is confirmed by the server but can occur while the Details screen is visible. As a result, these events contribute to the count of favorites interactions but may not contribute to the favorites **interaction rate**, which requires a matching visit for that same section. This is an acknowledged measurement limitation.
 
-**[IMAGE HERE — Screenshot of map markers, filter panel, restaurant details and saved tab, annotated with the events each interaction triggers.]**
+<img width="1250" height="432" alt="image" src="https://github.com/user-attachments/assets/4b8fcf35-78f8-40bc-a277-d456e88c97bf" />
 
 **Analytics pipeline.**
 
@@ -84,11 +84,11 @@ The tracker avoids counting an interaction without an active section visit. For 
 6. SQLAlchemy persists the records to the PostgreSQL `section_events` table. `ON CONFLICT (event_id) DO NOTHING` prevents duplicate inserts when an identical event is delivered again.
 7. An authorized administrator queries `GET /analytics/sections/usage` or `GET /analytics/sections/least-used` to evaluate the usage of the four sections.
 
-**[IMAGE HERE — BQ analytics pipeline diagram with Android tracker, HTTP event batch, FastAPI validation, section_events and reporting endpoints.]**
+<img width="1748" height="603" alt="image" src="https://github.com/user-attachments/assets/166df639-0f82-4d0d-984d-e320796ed683" />
 
 **Database design.** The `section_events` table was introduced by Alembic migration `0003_section_events`. Its primary key is `event_id` (UUID). It also stores `event_type`, `section`, optional `action`, `visit_id` (UUID), `user_id` (foreign key), `client_timestamp`, `received_at` and optional JSON `extra`. Indexed access supports lookups by visit, user and `(section, event_type, client_timestamp)`.
 
-**[IMAGE HERE — Database Inspector / Supabase table structure for section_events, with identifying values and secrets obscured.]**
+<img width="1458" height="652" alt="image" src="https://github.com/user-attachments/assets/04950531-4df5-4571-9dde-f7589c6d33d4" />
 
 **Metrics and interpretation.** The reporting endpoints calculate:
 
@@ -118,9 +118,7 @@ The ratios return `null` rather than zero when no visits exist, because no rate 
 
 **Tests and status.** The original change introduced 10 Kotlin tracker tests and 18 backend section-usage tests, plus a local end-to-end test that checked acceptance, duplicate submissions, authorization errors and persisted data. The test events were synthetic and do not constitute evidence of real user behavior. Subsequent Kotlin test totals increased as other Sprint 3 blocks were added. Before publishing results, verify migration deployment, admin configuration, use in a physical device and enough real visits. Do not label a hypothetical screenshot as empirical data.
 
-**[IMAGE HERE — Screenshot of /docs containing the three analytics endpoints.]**
-
-**[IMAGE HERE — Screenshot of a real authorized /analytics/sections/least-used response (only after collection and verification). If only synthetic data is available, label it TEST DATA.]**
+<img width="1392" height="686" alt="image" src="https://github.com/user-attachments/assets/10c1ef15-b706-44d9-9048-6241d64b3e4f" />
 
 **Why it matters.** This BQ creates evidence for product decisions by joining navigation exposure with meaningful action signals. Its main technical contributions are stable event identity, visit-level grouping, asynchronous transmission, backend validation, duplicate protection, and an explicit minimum-data threshold that reduces overconfident conclusions.
 
