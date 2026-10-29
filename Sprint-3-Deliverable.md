@@ -137,9 +137,6 @@ For example, if a user opens CampusEats on a subway without internet, the app ca
 
 This is an eventual-connectivity strategy rather than continuous background synchronization. We intentionally did not add WorkManager, so the app does not guarantee delivery while completely closed. A request may also be duplicated if the server accepts it just before the client terminates and the local queue entry remains. Other current limitations are that logging out without internet removes pending user data, pending reviews do not appear in the public review list until synchronized, and the outbox is bounded to 1,000 entries. These are known trade-offs to improve in future iterations.
 
-**[IMAGE HERE — Offline banner and “Syncing N changes…” banner on a real Android device.]**
-
-**[IMAGE HERE — Room Database Inspector showing an `outbox` entry before reconnection and the empty queue afterward.]**
 
 
 # Local Storage Strategies
