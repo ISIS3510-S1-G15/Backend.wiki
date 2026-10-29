@@ -9,36 +9,21 @@
 
 # Implemented Features
 
-## Jeronimo Vasquez — Kotlin / Backend contributions
+## Kotlin — Jeronimo Vasquez
 
-CampusEats is an Android application for exploring food options around campus. My work spans the Kotlin client and the FastAPI backend. This includes the section-usage Business Question, analytics instrumentation, the migration to a shared PostgreSQL database, data-driven restaurants and configuration, authentication and API integration, and contributions to the sensor, smart-feature and context-aware functionalities. For Sprint 3, I also worked on the client's persistence, caching, concurrency and eventual-connectivity strategies.
+For the Kotlin application, I contributed to the implementation of the main restaurant detail experience and its supporting screens, including filters, the crowding interface, the food preferences survey, the reviews list, the write-review screen and the login interface. These screens are connected to the application state and, where required, to the FastAPI backend through repositories and an HTTP client. My contributions also cover authentication, analytics instrumentation, use of location, personalized recommendations and adapting restaurant information to the current time of day.
 
-The current intended architecture separates presentation, application services and data persistence:
+For authentication, I worked with `AuthRepository`, `AuthViewModel`, `AuthValidation`, `SessionStore` and `LoginView`. Users can register, sign in and restore a stored session; authenticated requests include a JWT Bearer token. In addition, the application uses `sensor/UserLocation.kt` to request location access and obtain device location, `data/Recommender.kt` to score restaurants using preferences, ratings, occupancy, distance and time, and `data/OpeningHours.kt` and `data/MealContext.kt` to adapt recommendations and open/closed information to context. These components provide evidence for the Sprint 2 requirements concerning sensors, smart features, context awareness, authentication and an external backend service.
 
-**[IMAGE HERE — Overall architecture: Kotlin / Jetpack Compose → repositories and HTTP client → HTTPS FastAPI on Railway → PostgreSQL on Supabase; Room as a local database; outbox for pending requests.]**
+Another contribution was replacing previously hardcoded restaurant and configuration information with data fetched from FastAPI. The Kotlin repositories now request restaurants, catalog options, reviews, ratings and occupancy through backend endpoints such as `GET /restaurants`, `GET /catalog`, `GET /reviews/summary` and `GET /occupancy`. Purely visual UI content, such as colors, labels and certain bundled image resources, remains in Android. This separates shared business data from the way it is displayed on the phone.
 
-### Features and implementation evidence
+On the server side, I contributed to moving the application from a local SQLite database to PostgreSQL on Supabase. The FastAPI server is responsible for accessing that shared database: Kotlin does not receive database credentials or connect directly to Supabase. The server uses SQLAlchemy and psycopg for persistence and Alembic for versioned schema changes. We also configured the backend for a public Railway deployment, allowing the Android application to use an HTTPS API instead of depending on a developer running the server manually. The final deployment status and actual database migration version should be checked in Railway and Supabase before the demonstration.
 
-| Functionality | My contribution | Main implementation evidence |
-|---|---|---|
-| Android views | Restaurant details, filters, crowding UI, onboarding survey, write/read reviews and login | `ui/DetailView.kt`, `ui/FilterSheet.kt`, `ui/CrowdingModal.kt`, `ui/CrowdingBadge.kt`, `ui/SurveyView.kt`, `ui/WriteReviewView.kt`, `ui/ReviewsListView.kt`, `ui/LoginView.kt` (verify exact path in current tree) |
-| Authentication | Registration, login, session restoration, logout, client validation and Bearer token requests | `AuthRepository`, `AuthViewModel`, `AuthValidation`, `SessionStore`, `LoginView`, `net/ApiClient.kt` |
-| External backend service | API client and repositories for profile, saved restaurants, restaurants, catalog, reviews and occupancy | `AppServices.kt`, `net/ApiClient.kt`, `data/remote/*Repository.kt` |
-| Sensor | Device location permission and GPS updates, distance to restaurants, lifecycle-aware location handling | `sensor/UserLocation.kt` |
-| Smart feature | Restaurant recommendation scoring using preferences, ratings, occupancy, distance and time | `data/Recommender.kt` |
-| Context-aware | Meal-related suggestions according to time; opening/closing status derived from schedules | `data/MealContext.kt`, `data/OpeningHours.kt` |
-| Analytics | Nonblocking event collection, HTTP transport, section-usage tracking and backend analytics endpoints | Kotlin `analytics/`; Backend `app/routers/section_usage.py` |
-| Shared database | Replaced local server-side SQLite with PostgreSQL; schema migrations, import and connection settings | Backend `app/database.py`, `alembic/versions/`, `scripts/import_sqlite.py` |
-| Server-driven content | Restaurant/catalog information, menus, filters, survey options, reviews and occupancy from the API rather than hardcoded records | Backend `GET /restaurants`, `GET /catalog`; Kotlin repositories and UI consumers |
-| Deployment integration | Public backend URL configured in Kotlin for Railway; production launch configured in Backend | `app/build.gradle.kts`, Backend `Dockerfile` and README |
+For Sprint 3, my Android work includes Room local storage, a time-based caching strategy, structured concurrency and an outbox for eventual connectivity. The next sections describe these strategies separately, including their behavior, rationale and current limitations.
 
-**[IMAGE HERE — Screenshots from Kotlin: home, map with location, restaurant details, survey, filters, reviews, saved restaurants, login.]**
+**[IMAGE HERE — Kotlin screens: Detail, Filters, Survey, Reviews and Login. Capture from the running Android application.]**
 
-### Architecture rationale
-
-The Kotlin client handles user interaction, device APIs and immediate presentation. The backend validates requests, applies authentication and business rules, and accesses PostgreSQL through SQLAlchemy and psycopg. Clients never receive database credentials. Room is a separate SQLite database on the Android device: it is not a replacement for Supabase, but a persistent local read copy plus an outbox used when connectivity is interrupted. Keeping the HTTP contract between mobile and server also allows server-side data to change without embedding restaurant records and configuration choices in the APK.
-
-**[IMAGE HERE — Architecture/sequence diagram showing a user action in Compose, ViewModel/repository, HTTP request, FastAPI, PostgreSQL, and local Room fallback.]**
+**[IMAGE HERE — Architecture diagram: Kotlin/Compose → repositories/HTTP → FastAPI on Railway → PostgreSQL on Supabase, with Room and the outbox on the device.]**
 
 
 # Business Questions
@@ -51,6 +36,24 @@ The Kotlin client handles user interaction, device APIs and immediate presentati
 - Sofía Alcalá: What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? - Type 3
 
 ## Business questions implemented on Sprint 3
+### Sofia Alcalá
+#### What places are saved as favorites but rarely viewed in detail again? - Type 3
+To answer the Type 3 business question “What places are saved as favorites but rarely viewed in detail again?”, I implemented an analytics pipeline that connects the app to the FastAPI backend and combines two sources of data. The first is the list of saved restaurants: when a user taps the bookmark icon on a restaurant’s detail screen, the app now stores it in the backend (PUT /me/saved/{restaurant_id}) instead of keeping it only on the phone, so each saved place is recorded together with the user, taken from the session token, and the moment it was saved. The second is the detail views: every time a user opens a restaurant’s detail screen, the app sends an event to a new endpoint (POST /analytics/restaurant-view), which stores the user, the restaurant and a timestamp in the SQLite database. A third endpoint (GET /analytics/saved-rarely-viewed) crosses both tables: for every saved place, it counts how many times that same user opened its detail after saving it, and marks the save as “rarely viewed” when that number is at or below a threshold (by default, once or less). It then groups the results by restaurant and returns the places ordered from most to least forgotten, together with the overall percentage of saved places that are rarely revisited. The threshold can be adjusted with the max_views parameter, and the min_days_saved parameter excludes very recent saves, which naturally have not had time to be revisited yet. This answers the business question by showing which restaurants users save “just in case” but then ignore. For example, if many users save a place but almost none open it again, the team could remind users about it on the Home screen when it is open, or review whether its information in the app is useful enough. The results can also be exported as a CSV report (GET /analytics/saved-rarely-viewed/export), with one row per saved place and the number of times it was viewed afterwards.
+
+An example of the response and how to read it:  
+
+<img width="500" height="320" alt="image" src="https://github.com/user-attachments/assets/c4638d3c-4fef-4a87-aaee-99d4bcc1b1eb" />
+
+Overall summary (top of the response):
+- max_views: 1 is the rule used: a saved place counts as “rarely viewed” if its detail was opened once or less after saving it.
+- min_days_saved: 0 means all saves are included, even the ones made today.
+- saves_analyzed: 3 means there are 3 saved places in total, across all users.
+- rarely_viewed: 2 means 2 of those 3 saved places were barely revisited.
+- rarely_viewed_pct: 66.7 is the overall answer: 66.7 % of saved places end up forgotten.
+
+Per restaurant (places), ordered from most to least forgotten:
+- La Puerta (id 4) and Cosechas (id 3) were each saved by one user and never opened again after saving (avg_views_after_saving: 0), so 100 % of their saves are “rarely viewed”. These are the places users save and then forget.
+- Starbucks (id 1) was saved by one user who opened it 3 more times afterwards, so 0 % of its saves are “rarely viewed”. This is a favorite that is actually used.
 
 ### Jeronimo Vasquez
 
@@ -123,89 +126,44 @@ The ratios return `null` rather than zero when no visits exist, because no rate 
 
 **Why it matters.** This BQ creates evidence for product decisions by joining navigation exposure with meaningful action signals. Its main technical contributions are stable event identity, visit-level grouping, asynchronous transmission, backend validation, duplicate protection, and an explicit minimum-data threshold that reduces overconfident conclusions.
 
-### Sofia Alcalá
-#### What places are saved as favorites but rarely viewed in detail again? - Type 3
-To answer the Type 3 business question “What places are saved as favorites but rarely viewed in detail again?”, I implemented an analytics pipeline that connects the app to the FastAPI backend and combines two sources of data. The first is the list of saved restaurants: when a user taps the bookmark icon on a restaurant’s detail screen, the app now stores it in the backend (PUT /me/saved/{restaurant_id}) instead of keeping it only on the phone, so each saved place is recorded together with the user, taken from the session token, and the moment it was saved. The second is the detail views: every time a user opens a restaurant’s detail screen, the app sends an event to a new endpoint (POST /analytics/restaurant-view), which stores the user, the restaurant and a timestamp in the SQLite database. A third endpoint (GET /analytics/saved-rarely-viewed) crosses both tables: for every saved place, it counts how many times that same user opened its detail after saving it, and marks the save as “rarely viewed” when that number is at or below a threshold (by default, once or less). It then groups the results by restaurant and returns the places ordered from most to least forgotten, together with the overall percentage of saved places that are rarely revisited. The threshold can be adjusted with the max_views parameter, and the min_days_saved parameter excludes very recent saves, which naturally have not had time to be revisited yet. This answers the business question by showing which restaurants users save “just in case” but then ignore. For example, if many users save a place but almost none open it again, the team could remind users about it on the Home screen when it is open, or review whether its information in the app is useful enough. The results can also be exported as a CSV report (GET /analytics/saved-rarely-viewed/export), with one row per saved place and the number of times it was viewed afterwards.
-
-An example of the response and how to read it:  
-
-<img width="500" height="320" alt="image" src="https://github.com/user-attachments/assets/c4638d3c-4fef-4a87-aaee-99d4bcc1b1eb" />
-
-Overall summary (top of the response):
-- max_views: 1 is the rule used: a saved place counts as “rarely viewed” if its detail was opened once or less after saving it.
-- min_days_saved: 0 means all saves are included, even the ones made today.
-- saves_analyzed: 3 means there are 3 saved places in total, across all users.
-- rarely_viewed: 2 means 2 of those 3 saved places were barely revisited.
-- rarely_viewed_pct: 66.7 is the overall answer: 66.7 % of saved places end up forgotten.
-
-Per restaurant (places), ordered from most to least forgotten:
-- La Puerta (id 4) and Cosechas (id 3) were each saved by one user and never opened again after saving (avg_views_after_saving: 0), so 100 % of their saves are “rarely viewed”. These are the places users save and then forget.
-- Starbucks (id 1) was saved by one user who opened it 3 more times afterwards, so 0 % of its saves are “rarely viewed”. This is a favorite that is actually used.
-
 # Eventual Connectivity Strategies
 
-## Kotlin — Jeronimo Vasquez
+## Kotlin
+### Offline reads and pending operations (Jeronimo Vasquez)
 
-### Eventual connectivity strategy: persistent outbox and offline-first feedback
+For eventual connectivity, I implemented a persistent outbox in Room so that a user's actions are not immediately lost when there is no internet connection. Before this change, actions such as saving a restaurant, posting a review or reporting occupancy could fail or be reverted if the server was unavailable. Now, when the user performs one of these actions, the application first updates the local state and stores the corresponding HTTP request in an `outbox` table. This is an optimistic UI approach: the user sees an immediate response while the actual server update may occur later. The queue stores the request type, method, path, JSON body, creation time and retry count, and it survives closing and reopening the application.
 
-The Android app uses **Room as durable local storage** and a **persistent outbox** for requests that cannot reach the server. It distinguishes two needs: (1) previously downloaded information should remain readable without network access, and (2) user actions should not be silently lost during a disconnection. The implementation also uses `ConnectivityObserver`, backed by Android's `ConnectivityManager.NetworkCallback`, to expose network availability as a `StateFlow`.
+The implementation is organized around `data/outbox/Outbox.kt` and `data/outbox/OutboxFlusher.kt`. The flusher sends queued operations in creation order and uses a `Mutex` to prevent two synchronization processes from running at the same time. A successful operation is removed; a network failure or timeout stops the current flush without losing the pending requests. An expired session (401) also preserves the queue. Other permanent 4xx errors are discarded, while server errors, 408 and 429 are retried up to five times. This preserves the order of operations, which matters if a user saves a restaurant and then removes it before reconnecting.
 
-| Scenario | App behavior |
-|---|---|
-| Offline with previously downloaded data | Displays restaurants, filters, details and other cached information; shows an offline banner |
-| First launch offline without saved content | Shows a connection error view and **Try again** rather than an unexplained blank screen |
-| Save or remove a favorite offline | Updates the local UI optimistically, writes the request to the outbox and syncs later |
-| Submit an occupancy report offline | Reflects the action locally and queues the request |
-| Submit a review offline | Queues the review and informs the user it will be published after reconnecting; pending review is not yet in the public list |
-| Edit the profile offline | Saves the profile in Room with `pendingSync = true` |
-| Send analytics events without connectivity | Failed submissions are persisted for later delivery |
-| Network returns / app resumes | Flushes pending requests in creation order, then refreshes affected stale data |
-| Close and reopen app | Pending requests survive because the queue is stored in Room |
+To detect network availability, `net/ConnectivityObserver.kt` registers an Android `NetworkCallback` and exposes an `online` state through `StateFlow`. The application displays a **“You're offline”** banner when disconnected and **“Syncing N changes…”** when it has pending work. It tries to flush the outbox when connectivity returns, when the app starts, when it resumes and when a new action is created while online. After successful synchronization, it refreshes the affected favorites, reviews or occupancy data. Analytics also uses the outbox: events that cannot be delivered are stored locally and resent later, rather than being immediately lost.
 
-**Implementation.** `data/outbox/Outbox.kt` defines request types, serializable HTTP method/path/body, records and store interfaces. `OutboxFlusher.kt` sends requests in insertion order and protects the operation with a `Mutex` so simultaneous reconnection and resume callbacks do not start duplicate flushes. `net/ConnectivityObserver.kt` reports connectivity, and `ui/OfflineBanner.kt` provides visible user feedback. The Room database moved from version 1 to version 2 with migration `Migration(1, 2)` to add the outbox table; it stores at most 1,000 entries.
+For example, if a user opens CampusEats on a subway without internet, the app can still show previously downloaded restaurants from Room. If they save a restaurant, the Saved interface updates and the operation enters the local outbox. After the phone reconnects, the request is sent to FastAPI, which persists the change in PostgreSQL. If the user closed the app before reconnecting, the operation remains available for the next launch.
 
-| Outcome | Queue behavior |
-|---|---|
-| Success | Removes entry and proceeds |
-| No network / timeout | Stops and preserves queue; does not treat connectivity loss as a bad payload |
-| HTTP 401 | Preserves queue and stops because reauthentication may be necessary |
-| Other HTTP 4xx except 408/429 | Drops the rejected entry to prevent permanently blocking later entries |
-| HTTP 5xx, 408 or 429 | Stops and increments retry count; drops after five failed attempts |
+This is an eventual-connectivity strategy rather than continuous background synchronization. We intentionally did not add WorkManager, so the app does not guarantee delivery while completely closed. A request may also be duplicated if the server accepts it just before the client terminates and the local queue entry remains. Other current limitations are that logging out without internet removes pending user data, pending reviews do not appear in the public review list until synchronized, and the outbox is bounded to 1,000 entries. These are known trade-offs to improve in future iterations.
 
-`MainActivity` schedules flushing at startup, when a new queued action occurs and connectivity exists, after reconnection, on resume and before logout when online. The client delays remote favorites refresh until the outbox is empty so that older remote data does not overwrite an unsynchronized local favorite. A successful flush leads to refresh of the relevant saved restaurants, occupancy or review/rating information.
+**[IMAGE HERE — Offline banner and “Syncing N changes…” banner on a real Android device.]**
 
-**[IMAGE HERE — Eventual connectivity sequence: offline user action → optimistic UI → Room outbox → reconnect → OutboxFlusher → FastAPI → Supabase → refresh.]**
-
-**[IMAGE HERE — Android screenshots of "You're offline", pending-change banner and the updated UI after reconnection.]**
-
-**Limitations.** The current solution does not run background transfers while the app is terminated because WorkManager was intentionally excluded. The server does not provide general idempotency keys for all queued writes; after a server-side success followed by an app crash, some operations could be resent. If the user logs out while offline, the local pending requests are cleared. A network callback indicating connectivity is not proof that the internet/backend can actually be reached. The implementation includes unit tests but must still be tested on a physical Android device, including Room's version 1→2 migration.
+**[IMAGE HERE — Room Database Inspector showing an `outbox` entry before reconnection and the empty queue afterward.]**
 
 
 # Local Storage Strategies
 
-## Kotlin — Jeronimo Vasquez
+## Kotlin
+### Room local database for offline persistence (Jeronimo Vasquez)
 
-### Local storage strategy: Room and migration from SharedPreferences
+I replaced the application's previous SharedPreferences-based storage for structured content with **Room**, which uses a SQLite database on the Android device. This local database is not the same as our shared PostgreSQL database in Supabase. PostgreSQL is the central source of truth accessed through FastAPI, while Room keeps a persistent copy of data that the application can read without an internet connection. The local file is `campus_eats_local.db`.
 
-Our local-storage layer uses **Room (SQLite on the Android device)** as a persistent database. PostgreSQL on Supabase remains the system's shared source of truth. Room allows the app to start from saved data, makes offline reads possible, and provides durable storage for subsequent caching and synchronization strategies. `LocalStore` is a facade over the Room DAOs, reducing direct database coupling in screens and repositories. The authenticated session is retained separately in `SessionStore` (SharedPreferences).
+The database includes `cache_documents` for restaurant and catalog JSON with a `fetchedAt` timestamp, `reviews` for downloaded restaurant reviews, `crowding_reports` for occupancy information, `saved_restaurants` for favorites, `recent_searches` for up to five recent searches, and `profile` for the survey preferences and a `pendingSync` indicator. The subsequent eventual-connectivity work added an `outbox` table and a Room schema migration from version 1 to version 2. The session token and user identification remain in `SessionStore` using SharedPreferences, because the session mechanism was intentionally kept separate.
 
-| Room table | Stored information | Purpose |
-|---|---|---|
-| `cache_documents` | JSON for restaurants/catalog and time of successful retrieval | Reuse network resources and track staleness |
-| `reviews` | Downloaded reviews in display order | Offline review reading |
-| `crowding_reports` | Occupancy reports | Last-known occupancy offline |
-| `saved_restaurants` | User favorites | Persistence across restarts |
-| `recent_searches` | Last five searches | Device-local convenience |
-| `profile` | User preferences and `pendingSync` | Offline profile and safe synchronization |
-| `outbox` | Pending HTTP requests, creation order and attempts | Durable eventual connectivity; added in Room version 2 |
+The implementation consists of `data/local/Entities.kt`, `AppDao.kt`, `AppDatabase.kt`, `LocalStore.kt`, `RoomDocumentCache.kt` and the migration helper `LegacyPreferencesMigration.kt`. Room DAOs provide `suspend` operations so the UI does not read structured data synchronously from a composable. `LocalStore` acts as a facade for the repositories and screens. List replacement operations run in transactions to avoid leaving partially replaced data in the database. At startup, old data from the previous preferences implementation is imported into Room only once, allowing existing users to keep survey and saved data when updating the app.
 
-Room DAOs expose `suspend` functions and writes of complete lists use transactions to avoid half-updated datasets. Restaurant and catalog documents are stored as JSON rather than fully normalized device tables so the app can reuse the parsers it already uses for server responses. Other data is represented in relational entities. `LegacyPreferencesMigration` imports previous SharedPreferences records once, then removes superseded values. Existing restaurant/catalog entries imported from legacy storage receive `fetchedAt = 0` so the subsequent caching layer treats them as expired.
+For example, a user who previously loaded CampusEats with internet can reopen the app in airplane mode and still see cached restaurants, saved places and their profile. If there is no local content at all and the first launch has no network access, the app shows a connection error and offers a **Try again** action rather than displaying unexplained empty content. On logout, the user's profile and saved entries are cleared while shared restaurant and catalog data may remain cached on the device.
 
-**[IMAGE HERE — Room Database Inspector showing the local tables, including cache_documents, profile and outbox, with no personal data exposed.]**
+I chose Room because these features require structured, persistent records, typed DAOs and transactions. Restaurant and catalog payloads are stored as JSON documents to reuse the existing parsers rather than unnecessarily normalizing menus and configuration into numerous local tables. Room also provides the foundation used by the caching and eventual-connectivity strategies.
 
-**Example.** After an initial connected session, a user may reopen CampusEats in airplane mode and see previously saved restaurants, favorites and profile preferences. If the phone has never loaded any data and is offline, the app displays a retryable connection error instead of inventing or bundling live restaurant data.
+**[IMAGE HERE — Android Studio Database Inspector showing `campus_eats_local.db` and its tables.]**
 
-**Testing and limitations.** The local storage implementation was unit-tested as part of the Kotlin suite; testing on a phone is required to verify app restart, offline access, logout isolation, one-time legacy migration and database version 1→2 migration. Local Room data is not encrypted, so it should not be described as encrypted-at-rest.
+**[IMAGE HERE — Saved and restaurant screens reopened in airplane mode after initial data download.]**
 
 ## Flutter
 #### Saved and Search screens (Sofía Alcalá)
@@ -253,21 +211,22 @@ An exmaple of this would be:
 
 # Multi-threading Strategies
 
-## Kotlin — Jeronimo Vasquez
+## Kotlin
+### Parallel startup and bounded review requests (Jeronimo Vasquez)
 
-### Multithreading/concurrency strategy: structured Kotlin coroutines
+In Kotlin, I use coroutines to keep network and database work away from UI rendering. `HttpRemoteApi.request` performs HTTP operations in `withContext(Dispatchers.IO)`, while Room exposes suspending DAO operations. UI state is updated from lifecycle-aware coroutine scopes such as Compose scopes and `viewModelScope`, rather than changing Compose state directly from a background worker.
 
-We use Kotlin coroutines rather than manually managing raw threads. HTTP work runs in `withContext(Dispatchers.IO)` inside `HttpRemoteApi.request`; Room DAO functions are suspending and do not require synchronous UI-thread disk access. Compose and ViewModel scopes coordinate lifecycle-aware UI state updates, and cancellation is propagated rather than swallowed.
+Previously, startup could wait for profile, restaurant and catalog requests one after another. In `MainActivity.kt`, `loadRemote()` now launches independent tasks concurrently: profile synchronization, restaurants with rating summaries, catalog options and saved restaurants. Once restaurant identifiers are available, review refresh and occupancy refresh can also run concurrently. This reflects a dependency-aware strategy: independent requests run in parallel, but work that depends on restaurant IDs waits until those IDs exist. If local Room data is available, the app can display it before these remote operations finish.
 
-**Startup.** When cached data exists, the screen can render it immediately while remote requests happen in parallel. Independent startup work (profile synchronization, restaurant/rating refresh, catalog and favorites) runs concurrently in a `coroutineScope`. After restaurant IDs become available, reviews and occupancy refresh concurrently. This preserves dependencies without forcing all unrelated requests to complete sequentially.
+For review refresh, `ReviewRepository.revalidateAll()` uses `async` with a `Semaphore(4)`, limiting the application to four simultaneous requests instead of requesting every restaurant's reviews sequentially. It only fetches reviews whose TTL has expired. A failure for one restaurant does not force all other review responses to be discarded. This improves perceived performance without launching an unbounded number of HTTP requests.
 
-**Bounded parallelism.** `ReviewRepository.revalidateAll(ids, force, parallelism = 4)` uses `async` with a `Semaphore(4)`. It requests only expired restaurant reviews, permits at most four concurrent requests and isolates a failed restaurant fetch so previous locally stored reviews remain usable. Compared with sequential retrieval, ten restaurant calls can run in about three batches rather than ten sequential waits, although actual wall time depends on the network and server.
+Concurrency also requires controlling shared state and cancellation. The analytics tracker protects its in-memory queue with `synchronized`; the outbox flusher uses a `Mutex` to prevent duplicate simultaneous flushes. An existing refresh guard prevents multiple stale refresh operations from overlapping when the app resumes. `CancellationException` is rethrown instead of being absorbed by general error handling, and the analytics ViewModel cancels its scope in `onCleared`.
 
-**Coordination and cancellation.** The analytics tracker uses synchronization to protect its queue shared between UI callbacks and IO delivery. A refresh guard prevents overlapping `refreshStale()` executions when lifecycle callbacks occur close together. `AnalyticsViewModel` cancels its supervised IO scope in `onCleared`; propagation of `CancellationException` avoids continuing work after a screen is destroyed.
+For example, when a user opens CampusEats, restaurant and catalog data can be loaded at the same time instead of waiting for one another. Later, several sets of reviews can be downloaded at once while the interface remains interactive. We chose structured coroutines and bounded parallelism rather than manually creating threads, so work can be cancelled and its concurrency is controlled.
 
-**[IMAGE HERE — Concurrency timeline showing independent requests in parallel and review requests limited to four simultaneous operations.]**
+**[IMAGE HERE — Diagram of parallel startup tasks and the second dependency-aware phase for reviews/occupancy.]**
 
-The initial concurrency and technical-fix stage reported 109 passing unit tests. Later stages brought the documented suite to 122 passing tests. These results demonstrate build/unit-test success, not measured speedup in production. For the final demo, verify network request overlap in Logcat or Railway logs, normal UI responsiveness and no duplicate refreshes.
+**[IMAGE HERE — Logcat or Railway request logs showing overlapping review requests, without exposing secrets.]**
 
 ## Flutter
 ### Search screen (Sofía Alcalá)
@@ -306,27 +265,30 @@ Here’s what happens behind the scenes, step by step:
 
 # Caching Strategies
 
-## Kotlin — Jeronimo Vasquez
+## Kotlin
+### Stale-while-revalidate caching with TTL (Jeronimo Vasquez)
 
-### Caching strategy: stale-while-revalidate with resource-specific TTLs
+For caching, I implemented a **stale-while-revalidate** strategy backed by Room. When the app starts or comes back to the foreground, it first displays any locally stored data and then checks whether each resource is still fresh. A resource is fresh if the elapsed time since its last successful download (`fetchedAt`) is lower than its assigned **TTL (time to live)**. If it has expired, the app attempts to refresh it from FastAPI. If the network fails, it keeps displaying the previous cached value even though it is stale, instead of clearing the screen.
 
-The app implements **stale-while-revalidate (SWR)** over Room. It displays the latest locally saved copy immediately and requests fresh data only when the cache policy considers it expired. When a request fails, it retains the previously available response (even if stale) instead of replacing it with an empty screen. The caching strategy is client-side; it does not rely on ETag or conditional HTTP requests from the Backend.
+The implementation uses `data/cache/CachePolicy.kt`, a shared `DocumentCache` abstraction, and `data/local/RoomDocumentCache.kt`. The cache uses versioned keys such as `restaurants.v1`, `catalog.v1` and `reviews.v1.<restaurantId>`, allowing a future payload format change to invalidate incompatible old entries. `CachePolicy` accepts an injectable clock, which lets unit tests simulate time passing without actually waiting. Invalidating a cache entry changes its freshness status; it does not immediately delete the visible information.
 
-| Cached resource | API | TTL | Why |
-|---|---|---|---|
-| Catalog | `GET /catalog` | 24 hours | Configuration and options change infrequently |
-| Restaurants | `GET /restaurants` | 1 hour | Menus, prices and schedules change less often than live activity |
-| Rating summaries | `GET /reviews/summary` | 10 minutes | May change after reviews |
-| Reviews by restaurant | `GET /restaurants/{id}/reviews` | 10 minutes | Update only specific expired restaurant data |
-| Occupancy | `GET /occupancy` | 2 minutes | Operational information is more time-sensitive |
+Different resources have different TTLs according to how quickly they change:
 
-`data/cache/CachePolicy.kt` defines a common `DocumentCache`, versioned resource keys (`restaurants.v1`, `catalog.v1` etc.), TTL values and freshness calculations. `RoomDocumentCache` persists cache documents and retrieval times. The policy uses an injectable clock, making expiration tests deterministic. A missing timestamp, a value of zero or a timestamp in the device's future makes data stale. `MainActivity.refreshStale()` runs at startup and on `ON_RESUME`, using a guard against concurrent refreshes. Cache invalidation on successful review or occupancy submission marks related content as expired without deleting the last usable content. Corrupted cached JSON is discarded and fetched anew when possible.
+| Resource | TTL | Reason |
+|---|---|---|
+| Catalog | 24 hours | Options and campus configuration rarely change |
+| Restaurants | 1 hour | Menus, prices and schedules change relatively slowly |
+| Review summaries | 10 minutes | Scores can change when reviews are submitted |
+| Reviews for an individual restaurant | 10 minutes | Only expired restaurant reviews need refreshing |
+| Occupancy | 2 minutes | Crowding information changes frequently |
 
-**[IMAGE HERE — SWR diagram: read Room → check now - fetchedAt against TTL → if stale request FastAPI → update Room; if offline keep stale data.]**
+For example, if the user returns to the app after five minutes, the restaurant catalog can still be considered fresh, but occupancy will be expired and should be fetched again. When a user posts a review, the application invalidates the review list for that restaurant and the rating summary; when the user reports occupancy, it invalidates occupancy. The `refreshStale()` mechanism runs when the app returns to the foreground and avoids overlapping refreshes, so TTLs continue to matter after the initial launch.
 
-**[IMAGE HERE — Database Inspector cache_documents with example keys and fetchedAt values, plus log/network evidence that fresh data does not cause redundant calls.]**
+This policy reduces unnecessary network requests and makes the application responsive even under poor connectivity. It also has limitations: the backend does not currently provide ETag-based conditional responses, so an expired resource is downloaded in full, and the TTL values are constants in the client. The caching report also identifies a possible timing window where a review's freshness marker may be updated before its data has finished being stored in Room; this should be tested and improved if needed.
 
-The caching stage reported **98 passing unit tests**. Known limitations include fixed TTL values, full downloads for stale resources without ETags, and a possible short inconsistency where review freshness may be recorded before the downloaded review list is saved to Room. These should be described transparently and validated on an Android device.
+**[IMAGE HERE — Room `cache_documents` entries and `fetchedAt` timestamps.]**
+
+**[IMAGE HERE — Network logs comparing requests within TTL and after TTL expiration.]**
 
 
 # Sprint 2 Corrections
@@ -406,4 +368,3 @@ Before this correction, passwords only needed at least 8 characters. Now, when c
 The dashboard was built in Power BI and connects directly to the team's shared PostgreSQL database in Supabase, reading the zero-result searches with a SQL query that groups and counts the searched terms. It updates on demand: after a user searches for something with no results in the app, refreshing the report shows the new term immediately. The cards show the most searched term, the number of different terms and the total of searches with no results, and the chart orders the terms from the most to the least searched, so the strongest unmet demand appears at the top.  
 
 <img width="800" height="450" alt="Analytics Dashboard_pages-to-jpg-0006" src="https://github.com/user-attachments/assets/993435c7-11f6-46cd-aee5-f88bfd97c8e5" />
-
