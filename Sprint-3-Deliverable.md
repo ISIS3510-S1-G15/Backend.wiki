@@ -157,7 +157,8 @@ I chose Room because these features require structured, persistent records, type
 
 
 ## Flutter
-#### Saved and Search screens (Sofía Alcalá)
+#### Saved and Search screens (Sofía Alcalá)  
+
 Before this sprint, my features depended entirely on the backend: if there was no internet, the Saved screen appeared empty, and the searches without results that should be counted for my BQ were simply lost. To fix this, I store data on the phone using three different tools, choosing each one according to the type of data it keeps: a relational database for the saved restaurants, a key-value preference for a single small value, and a key-value database for the events that could not be sent.
 
 ##### Strategy 1: sqflite (relational database) for saved restaurants
@@ -173,7 +174,7 @@ The user saves Cosechas and Starbucks and later opens the app without internet:
 - The app opens the local database and reads the `saved_restaurants` table.
 - The Saved screen shows Cosechas and Starbucks right away.
 - The app tries to ask the backend for the updated list, but there is no connection, so it keeps showing the local copy.
-- When the app is opened again with internet, the backend answers, and the table is replaced with the updated list inside a single transaction.
+- When the app is opened again with internet, the backend answers, and the table is replaced with the updated list inside a single transaction.  
 
 ##### Strategy 2: SharedPreferences for the last sync time
 
@@ -184,7 +185,9 @@ An example would be:
 
 - The user opens Saved with internet, and it shows "Synced at 10:32".
 - Later, the user opens the app without internet.
-- The list comes from sqflite, and the text still says "Synced at 10:32", which tells the user that the list was last updated at that time.
+- The list comes from sqflite, and the text still says "Synced at 10:32", which tells the user that the list was last updated at that time.  
+
+<img width="327" height="750" alt="image" src="https://github.com/user-attachments/assets/689d3af8-5bb7-4e35-b978-99be358daa9f" />  
 
 ##### Strategy 3: Hive (key-value database) for pending analytics events
 
@@ -218,7 +221,8 @@ For example, when a user opens CampusEats, restaurant and catalog data can be lo
 
 
 ## Flutter
-### Search screen (Sofía Alcalá)
+### Search screen (Sofía Alcalá)  
+
 In Flutter, everything runs by default on a single thread (the main isolate) which also renders the user interface. If that thread is busy computing or waiting, the app freezes. In my search functionality, I separated two types of work: the CPU-intensive work, which is comparing the text against all the restaurants, I moved to another isolate and the waiting work, which is sending the search without results to the backend, I handled using Futures, async/await, and handlers, so that the main thread never blocks.
 
 #### Strategy 1: Isolate in the search
@@ -242,7 +246,7 @@ Since no one is waiting for it, we need handlers to respond when it finishes:
 .then → the server saved it.
 .catchError → it failed (no internet, server down, timeout), and it's handled without disrupting the screen.
 ##### Example
-The user types “mexican,” presses Enter, and “No results” appears. The user can continue using the app normally right away. The user doesn’t see anything else, since the request to the server happens “behind the scenes.”
+The user types “ensaladas,” presses Enter, and “No results” appears. The user can continue using the app normally right away. The user doesn’t see anything else, since the request to the server happens “behind the scenes.”
 Here’s what happens behind the scenes, step by step:
 - The user presses Enter after typing “ensaladas”
 - The app sees that there are no results.
