@@ -251,11 +251,11 @@ Here’s what happens behind the scenes, step by step:
 - A moment later, the response from the server arrives, and that’s when the handlers kick in:
 - If the server said “saved” → .then → it prints “Logged zero-result search.”
 - If there’s no internet connection or the server doesn’t respond within 10 seconds → .catchError → it prints “Could not log…”, and the app doesn’t crash.  
-<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/56ec825b-1a16-44d3-883a-a6a151788178" />  
+<img width="327" height="750" alt="image" src="https://github.com/user-attachments/assets/56ec825b-1a16-44d3-883a-a6a151788178" />  
 
 <img width="640" height="37" alt="image" src="https://github.com/user-attachments/assets/8068d9d3-5e23-424c-a832-7f1b7a2862dd" />  
 
-<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/23e18fcf-0d7c-453d-a7d9-863e5ebc4373" />
+<img width="327" height="750" alt="image" src="https://github.com/user-attachments/assets/23e18fcf-0d7c-453d-a7d9-863e5ebc4373" />
 
 <img width="1369" height="78" alt="image" src="https://github.com/user-attachments/assets/be3e5346-8e11-4755-880f-b011ff123c34" />
 
