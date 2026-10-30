@@ -346,9 +346,9 @@ I created a generic `LruCache<K, V>` class in `lib/utils/lru_cache.dart`, built 
 ### How it is used in Search
 Before starting the isolate, the Search screen checks whether the same search is already in the cache. The search text is normalized first (trimmed and in lowercase), so "Sushi", "sushi " and "SUSHI" count as the same search. If the results are in the cache (a cache hit), they are shown right away. If they are not (a cache miss), the app searches in the isolate as before and stores the results in the cache for next time. The results are stored as unmodifiable lists, so they cannot be changed by mistake while they are in the cache. For example, if a student types "caf", the first time the console shows `Search cache miss: "caf", searching in the isolate`. If they erase it and type "caf" again, the console shows `Search cache hit: "caf" (1/20 cached)`, and the results appear without starting a new isolate.  
 
-<img width="1368" height="369" alt="image" src="https://github.com/user-attachments/assets/f885ec80-ab9b-4e2e-8fac-5d777a329cb2" />  
-<img width="1366" height="208" alt="image" src="https://github.com/user-attachments/assets/9ddee6d0-d206-44a9-a312-51b45ac1e7e0" />  
-<img width="1363" height="210" alt="image" src="https://github.com/user-attachments/assets/49d489c3-ccc5-425d-a4f4-06422b1e64f3" />
+<img width="1000" height="100" alt="image" src="https://github.com/user-attachments/assets/f885ec80-ab9b-4e2e-8fac-5d777a329cb2" />  
+<img width="1000" height="80" alt="image" src="https://github.com/user-attachments/assets/9ddee6d0-d206-44a9-a312-51b45ac1e7e0" />  
+<img width="1000" height="80" alt="image" src="https://github.com/user-attachments/assets/49d489c3-ccc5-425d-a4f4-06422b1e64f3" />
 
 
 The cache is static, so it is kept while the app is open, even if the user switches tabs and comes back to Search. It also works without internet, because it lives in memory, so it complements the offline behavior of Search. Searches with no results are cached too, and they are still sent to the backend for the zero-result search business question, since that happens separately when the user presses Enter.
