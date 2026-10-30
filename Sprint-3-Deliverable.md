@@ -334,7 +334,27 @@ For example, if the user returns to the app after five minutes, the restaurant c
 
 This policy reduces unnecessary network requests and makes the application responsive even under poor connectivity. It also has limitations: the backend does not currently provide ETag-based conditional responses, so an expired resource is downloaded in full, and the TTL values are constants in the client. The caching report also identifies a possible timing window where a review's freshness marker may be updated before its data has finished being stored in Room; this should be tested and improved if needed.
 
+## Flutter
+### LRU cache of search results to skip the isolate on repeated searches (Sofia Alcalá)
+## Caching – Sofía Alcalá
 
+For caching, I implemented an LRU (Least Recently Used) cache for the search results in the Search screen. Every search runs the filtering in a separate isolate so the screen never freezes, but starting an isolate has a cost: the app has to create a new thread and copy the list of restaurants into it. Users repeat the same searches very often, for example when they delete a letter and type it again, or when they leave Search and come back to look for the same thing. The cache keeps the results of recent searches in memory, so a repeated search is answered immediately without starting a new isolate.
+
+### How the LRU cache works
+I created a generic `LruCache<K, V>` class in `lib/utils/lru_cache.dart`, built on a `LinkedHashMap`, which remembers the order in which its entries were used. The cache has a maximum size of 20 searches. When a search is read from the cache, it is moved to the end as the most recently used one. When a new search is added and the cache is full, the entry that has gone the longest without being used is removed. This keeps the memory used by the cache limited, while keeping the searches the user repeats the most. For example, if a student often searches for "coffee" and once searched for "pasta", after many other searches "pasta" will be removed first, and "coffee" will stay in the cache because it keeps being used.
+
+### How it is used in Search
+Before starting the isolate, the Search screen checks whether the same search is already in the cache. The search text is normalized first (trimmed and in lowercase), so "Sushi", "sushi " and "SUSHI" count as the same search. If the results are in the cache (a cache hit), they are shown right away. If they are not (a cache miss), the app searches in the isolate as before and stores the results in the cache for next time. The results are stored as unmodifiable lists, so they cannot be changed by mistake while they are in the cache. For example, if a student types "caf", the first time the console shows `Search cache miss: "caf", searching in the isolate`. If they erase it and type "caf" again, the console shows `Search cache hit: "caf" (1/20 cached)`, and the results appear without starting a new isolate.  
+
+<img width="1368" height="369" alt="image" src="https://github.com/user-attachments/assets/f885ec80-ab9b-4e2e-8fac-5d777a329cb2" />  
+<img width="1366" height="208" alt="image" src="https://github.com/user-attachments/assets/9ddee6d0-d206-44a9-a312-51b45ac1e7e0" />  
+<img width="1363" height="210" alt="image" src="https://github.com/user-attachments/assets/49d489c3-ccc5-425d-a4f4-06422b1e64f3" />
+
+
+The cache is static, so it is kept while the app is open, even if the user switches tabs and comes back to Search. It also works without internet, because it lives in memory, so it complements the offline behavior of Search. Searches with no results are cached too, and they are still sent to the backend for the zero-result search business question, since that happens separately when the user presses Enter.
+
+### Why LRU and why search results
+I chose an LRU cache because the searches a user repeats are usually the most recent ones, so keeping the most recently used results gives the most hits with a small, fixed amount of memory. Search results were a good fit because they only depend on the search text and the restaurant catalog, so the same text always gives the same results. If the restaurant catalog is later loaded from the backend, the cache should be cleared when a new catalog arrives, so it never shows outdated results.
 
 
 # Sprint 2 Corrections
