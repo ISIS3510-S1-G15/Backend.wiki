@@ -63,7 +63,7 @@ In the analytics pipeline, this question reuses data the Flutter app already cap
 
 No new backend endpoint was created because the backend already collects and stores all the data this question needs, and the app never has to show this result to users. Only the dashboard needs it, so querying the database directly avoids duplicating logic in the backend and ensures the dashboard always shows the most recent data when it is refreshed.  
 
-<img width="1147" height="645" alt="image" src="https://github.com/user-attachments/assets/cf4faaa1-2efc-4177-84e6-cb0e33151fa4" />
+<img width="572" height="323" alt="image" src="https://github.com/user-attachments/assets/cf4faaa1-2efc-4177-84e6-cb0e33151fa4" />
 
 ### Jeronimo Vasquez
 
