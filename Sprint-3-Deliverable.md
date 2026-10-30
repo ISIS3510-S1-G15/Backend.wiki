@@ -9,7 +9,8 @@
 
 # Implemented Features
 
-## Kotlin — Jeronimo Vasquez
+## Kotlin
+### Jeronimo Vasquez
 
 For the Kotlin application, I contributed to the implementation of the main restaurant detail experience and its supporting screens, including filters, the crowding interface, the food preferences survey, the reviews list, the write-review screen and the login interface. These screens are connected to the application state and, where required, to the FastAPI backend through repositories and an HTTP client. My contributions also cover authentication, analytics instrumentation, use of location, personalized recommendations and adapting restaurant information to the current time of day.
 
@@ -21,7 +22,20 @@ On the server side, I contributed to moving the application from a local SQLite 
 
 For Sprint 3, my Android work includes Room local storage, a time-based caching strategy, structured concurrency and an outbox for eventual connectivity. The next sections describe these strategies separately, including their behavior, rationale and current limitations.
 
+## Flutter
+### Sofia Alcalá  
 
+Functionality that uses at least one sensor in the phone: I fixed the current location permission used by the map. The app now asks the user for the GPS permission correctly before reading the location, and it keeps working if the user denies it, instead of failing. With the permission granted, the map shows the user’s current position next to the campus restaurants.
+
+Functionality that answers type 2 business questions: I implemented the type 2 business question “How often do users check or inquire about a restaurant’s occupancy level before deciding to go?”. In the restaurant’s detail screen, the app registers when the user looks at the occupancy indicator, and the “Get directions” button counts as the decision to go, since it opens Google Maps with walking directions to the restaurant. Both events are sent to the backend, which returns the percentage of decisions to go that were preceded by an occupancy check. The result is shown in the analytics dashboard.
+
+Functionality that is context aware: The Open/Closed badge of each restaurant used to be fixed in the code. I changed it so it is calculated from the restaurant’s opening hours and the current time on the user’s phone. The badge always shows the real state of the restaurant at the moment the user is looking at it, and it changes on its own as the time passes.
+
+Functionality that can be considered a smart feature: I built a crowdsourced crowding indicator to help students avoid arriving at a full restaurant. From the restaurant’s detail screen, users can report how busy the place is (Not crowded, Moderate or Busy). The app does not just show the raw reports: it averages them and turns the result into a single label and color, plus a five-bar indicator, so students can understand at a glance how full a place is.
+
+Functionality that allows users authentication: I changed the password requirements in the registration form. The password must now include at least one letter, one number and one special character, and the user sees a clear message explaining which rule is not met, so accounts are created with safer passwords.
+
+Functionality that uses external services: I implemented the zero-result search tracking. When a user’s search returns no results, the app sends an HTTP POST request to the /analytics/zero-result-search endpoint of our FastAPI backend, which stores it in the team’s database. This feature does not involve logging in. It depends on a server the team built and controls, and it shows what students are looking for that the app does not offer yet.
 
 
 # Business Questions
