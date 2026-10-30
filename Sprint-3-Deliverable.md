@@ -42,18 +42,6 @@ An example of the response and how to read it:
 
 <img width="572" height="323" alt="image" src="https://github.com/user-attachments/assets/d77623ca-a1bd-45ae-89ed-c9c34d751070" />
 
-
-Overall summary (top of the response):
-- max_views: 1 is the rule used: a saved place counts as “rarely viewed” if its detail was opened once or less after saving it.
-- min_days_saved: 0 means all saves are included, even the ones made today.
-- saves_analyzed: 3 means there are 3 saved places in total, across all users.
-- rarely_viewed: 2 means 2 of those 3 saved places were barely revisited.
-- rarely_viewed_pct: 66.7 is the overall answer: 66.7 % of saved places end up forgotten.
-
-Per restaurant (places), ordered from most to least forgotten:
-- La Puerta (id 4) and Cosechas (id 3) were each saved by one user and never opened again after saving (avg_views_after_saving: 0), so 100 % of their saves are “rarely viewed”. These are the places users save and then forget.
-- Starbucks (id 1) was saved by one user who opened it 3 more times afterwards, so 0 % of its saves are “rarely viewed”. This is a favorite that is actually used.
-
 ### Jeronimo Vasquez
 
 #### Which sections of the prototype (map, filters, details, favorites) receive the least interaction and could be redesigned or removed? — Sprint 3 BQ
