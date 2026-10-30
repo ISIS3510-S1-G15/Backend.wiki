@@ -40,7 +40,9 @@ To answer the Type 3 business question “What places are saved as favorites but
 
 An example of the response and how to read it:  
 
-<img width="500" height="320" alt="image" src="https://github.com/user-attachments/assets/c4638d3c-4fef-4a87-aaee-99d4bcc1b1eb" />
+<img width="500" height="320" alt="image" src="https://github.com/user-attachments/assets/c4638d3c-4fef-4a87-aaee-99d4bcc1b1eb" />  
+<img width="572" height="323" alt="image" src="https://github.com/user-attachments/assets/d77623ca-a1bd-45ae-89ed-c9c34d751070" />
+
 
 Overall summary (top of the response):
 - max_views: 1 is the rule used: a saved place counts as “rarely viewed” if its detail was opened once or less after saving it.
