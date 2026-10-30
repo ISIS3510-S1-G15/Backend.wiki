@@ -56,6 +56,15 @@ An example of the response and how to read it:
 
 <img width="572" height="323" alt="image" src="https://github.com/user-attachments/assets/d77623ca-a1bd-45ae-89ed-c9c34d751070" />
 
+#### What patterns of traffic by time slot could be shared with partner restaurants to help them better manage their peak hours?  
+This question creates value for a third party: campus restaurants can use the busiest days and hours to plan staff, stock and promotions, so it could be offered to them as a service.  
+
+In the analytics pipeline, this question reuses data the Flutter app already captures. Each time a user opens a restaurant’s details, taps “Get directions” or reports how crowded a place is, the app sends the event to the existing FastAPI endpoints, which store it with its timestamp in the team’s PostgreSQL database. The aggregation and consumption happen in the Power BI dashboard. A SQL query groups the events by restaurant, day of the week and hour, converting the times from UTC to Colombia’s time zone, and the results are shown in a heatmap with the peak time slot, the busiest restaurant and the average crowd level. A restaurant filter shows only one restaurant’s data, which simulates what each partner would receive.
+
+No new backend endpoint was created because the backend already collects and stores all the data this question needs, and the app never has to show this result to users. Only the dashboard needs it, so querying the database directly avoids duplicating logic in the backend and ensures the dashboard always shows the most recent data when it is refreshed.  
+
+<img width="1147" height="645" alt="image" src="https://github.com/user-attachments/assets/cf4faaa1-2efc-4177-84e6-cb0e33151fa4" />
+
 ### Jeronimo Vasquez
 
 #### Which sections of the prototype (map, filters, details, favorites) receive the least interaction and could be redesigned or removed? — Sprint 3 BQ
