@@ -123,6 +123,9 @@ The ratios return `null` rather than zero when no visits exist, because no rate 
 
 <img width="1392" height="686" alt="image" src="https://github.com/user-attachments/assets/10c1ef15-b706-44d9-9048-6241d64b3e4f" />
 
+<img width="1473" height="841" alt="image" src="https://github.com/user-attachments/assets/ddd5f47b-3d3e-4bb8-ac10-1114ffdd102a" />
+
+
 **Why it matters.** This BQ creates evidence for product decisions by joining navigation exposure with meaningful action signals. Its main technical contributions are stable event identity, visit-level grouping, asynchronous transmission, backend validation, duplicate protection, and an explicit minimum-data threshold that reduces overconfident conclusions.
 
 # Eventual Connectivity Strategies
