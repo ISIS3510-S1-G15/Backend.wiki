@@ -37,6 +37,18 @@ Functionality that allows users authentication: I changed the password requireme
 
 Functionality that uses external services: I implemented the zero-result search tracking. When a user’s search returns no results, the app sends an HTTP POST request to the /analytics/zero-result-search endpoint of our FastAPI backend, which stores it in the team’s database. This feature does not involve logging in. It depends on a server the team built and controls, and it shows what students are looking for that the app does not offer yet.
 
+### Camilo Tellez
+
+Functionality that can be considered a smart feature: I added a personalized match score to the Map ([#48](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/48)). The app takes the answers of the food preferences survey (cuisines, dietary restrictions, budget, foods the user doesn't like and priorities) and gives every restaurant a score from 0 to 100%. It also uses the distance to the user, the rating and the wait time. The banner at the top of the Map now says something like "Lunch time · Best match for you: Cosechas · 82% match (Vegetarian, Fits your budget) · 188 m · 3 min walk", and each restaurant in the list shows its own percentage. If the user hasn't answered the survey, the Map works as before and recommends the closest open place.
+
+Functionality that answers a type 5 business question: building on that recommendation, when the recommended place is busy the Map suggests a different place instead ([#50](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/50)). This feeds my Sprint 3 BQ, which is explained in the Business Questions section.
+
+Functionality that is context aware: the Map recommendation changes with the time of day (meal moment), the user's GPS position and the crowding level of each place. I also fixed a bug where the "Retry" button on the Map did nothing when the location permission was permanently denied or the GPS was turned off ([#56](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/56)). Now the banner says what is wrong and shows an "Open settings" button that opens the right settings screen. When the user comes back to the app, the Map reads the location again on its own.
+
+Functionality that allows users authentication: the session token used to be saved in SharedPreferences as plain text, which we listed as a limitation in Sprint 2. Now it is saved encrypted with `flutter_secure_storage` ([#46](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/46)).
+
+Restaurants from the backend: the Flutter app had the restaurant list written in the code (`restaurants_data.dart`), while Kotlin was already getting it from `GET /restaurants`. I created `RestaurantService`, so now Home, Map, Search and Saved show the restaurants that come from the backend, and both apps use the same data and the same IDs ([PR #69](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/69)).
+
 
 # Business Questions
 ## Business questions implemented on Sprint 2
@@ -140,6 +152,21 @@ The ratios return `null` rather than zero when no visits exist, because no rate 
 
 **Why it matters.** This BQ creates evidence for product decisions by joining navigation exposure with meaningful action signals. Its main technical contributions are stable event identity, visit-level grouping, asynchronous transmission, backend validation, duplicate protection, and an explicit minimum-data threshold that reduces overconfident conclusions.
 
+### Camilo Tellez
+#### How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place? - Type 5
+
+This question is about the smart feature of the Map. The app recommends the place that best matches the user, but if that place is full, a student probably won't go. I wanted to know if showing an alternative really changes where people go, and if it depends on how crowded the recommended place is. It is a Type 5 question because the answer is used to improve the recommendation feature itself: if users almost never take the alternative, the suggestion is not helping and should change.
+
+How it works in the app: when the Map shows a recommendation, the app checks the crowding level of that place. If it is Busy, the banner changes to something like "Kai Sushi is busy right now · Try La Puerta instead · 48% match · 285 m", and the "Show" button takes the user to La Puerta. The banner listens to the crowding levels, so if someone reports that the place is busy, the suggestion appears without reloading the screen. Every new recommendation is sent once to the backend (`POST /analytics/recommendation-shown`) with the recommended place, its crowding level at that moment (0 not crowded, 1 moderate, 2 busy, or empty if there are no reports) and the alternative, if there was one. If there is no internet, the event is saved in the Hive queue and sent later. I didn't add a new button for the decision: I reused the "Get directions" event that Sofía's BQ already sends, because tapping it means the user decided to go.
+
+Analytics pipeline:
+1. The Flutter app sends the recommendation shown and, later, the "Get directions" decision.
+2. FastAPI takes the user from the session token and saves the recommendation in a new `recommendation_events` table (Alembic migration `0007`, which Railway applies on start).
+3. `GET /analytics/occupancy-alternatives` joins both tables: a decision counts for a recommendation if it is from the same user and happens in the next 30 minutes. Then it groups the results by crowding level (not_crowded, moderate, busy, no_data) and, for each one, counts how many users chose the recommended place, the suggested alternative or another place. It also returns the alternative rate.
+4. `GET /analytics/occupancy-alternatives/export` returns the same data as a CSV for the dashboard.
+
+For example, if for busy places most decisions go to the suggested alternative, but for not crowded places almost everybody goes to the recommended one, it means users really pay attention to crowding and the suggestion is useful. If the alternative rate stays low even when the place is busy, the suggestion is not convincing (maybe it is too far or has a lower match) and we should improve it. I added 4 backend tests in `tests/test_recommendations.py` and tested the whole flow on the emulator: I marked Kai Sushi as busy, the banner suggested La Puerta, I tapped "Get directions" on La Puerta and the endpoint returned 1 decision under busy, with 100% choosing the alternative.
+
 # Eventual Connectivity Strategies
 
 ## Kotlin
@@ -183,6 +210,18 @@ When the phone is online again, without the user doing anything:
 4. The saved list is downloaded from the backend, and "Synced at" shows the new time.
 
 The pending changes are stored on the phone, so they are not lost even if the user closes the app while offline. They are sent the next time the app opens with a connection. For example, if a student saves a restaurant in airplane mode, closes the app and opens it hours later with Wi-Fi, the change is sent as soon as the app starts. When the user logs out, the pending changes are deleted, so they are never sent with another person's account.
+
+#### Onboarding survey, Map and restaurant list (Camilo Tellez)
+
+My features had three cases where the connection could fail, and I handled each one with the strategy that made more sense for it.
+
+**Onboarding survey events. Strategy: save locally and send when the connection returns.** The survey sends an event when the user starts it, when they move to each step and when they finish it. These events are what my Sprint 2 BQ uses to calculate the completion rate. Before, if the student filled the survey without internet, those events were lost and the rate came out lower than it really was. Now, if sending an event fails because of the network, it is saved in the same Hive queue (`PendingEvents`) that Sofía created, and it is sent automatically when the connection comes back, using the same connectivity listener. If the server answers with an error (for example, a 400), the event is not queued, because sending it again would fail the same way and would block the events behind it.
+
+**Completion rate banner. Strategy: network falling back to cache.** The welcome step of the survey and the Profile screen show "X% of students complete this survey". Before, this banner simply disappeared without internet. Now, every time the rate is downloaded, it is saved on the phone, and without connection the app shows the last value with the text "Offline · last updated X ago", so the user knows it may not be the latest number.
+
+**Map and restaurant list.** The restaurants now come from the backend, so the app keeps the last list it downloaded and shows it when there is no internet (explained in Local Storage). The Map tiles are also kept on the phone for 7 days (explained in Caching), so the campus map can still be seen offline. The busy-place recommendation events of my BQ use the Hive queue too.
+
+For example, a student registers while on campus Wi-Fi, but loses the signal in the middle of the survey. They can finish it normally. When the phone connects again, the "step" and "completed" events reach the backend, and the completion rate counts them as if they had been sent at that moment. If they then open Profile in airplane mode, they still see "76% of students complete this survey · Offline · last updated 2 h ago".
 
 
 # Local Storage Strategies
@@ -249,6 +288,34 @@ An exmaple of this would be:
 - The next time the app is opened with internet, `sendAll()` sends "ramen" to the backend and deletes it from the box.
 - "ramen" now appears in the search gaps report.
 
+#### Session, restaurant list and completion rate (Camilo Tellez)
+
+I used two different tools, depending on how sensitive the data is.
+
+##### Strategy 1: flutter_secure_storage for the session
+
+The session token (JWT) and the user data are saved by `SessionStore` (`lib/services/session_store.dart`) using `flutter_secure_storage`. On Android this encrypts the values with a key that lives in the Android Keystore, so another app or someone who copies the app's files can't read the token. Before this change, the token was in SharedPreferences as plain text. To avoid logging everybody out after the update, the first time the app opens, `SessionStore` checks if there is an old session in SharedPreferences: if there is one, it moves it to secure storage and deletes it from SharedPreferences. On logout, both places are cleared.
+
+I chose secure storage only for the session because it is the only sensitive data. With that token anyone could act as the user, while the rest of the local data (restaurants, saved places) is not secret.
+
+An example would be:
+
+- A student logged in with the old version of the app.
+- They install the new version and open it. `SessionStore` finds the old token, moves it to secure storage and deletes the plain copy.
+- The student is still logged in and doesn't notice anything, but the token is now encrypted on the phone.
+
+##### Strategy 2: SharedPreferences for the restaurant list and the completion rate
+
+When `RestaurantService` downloads the restaurants from `GET /restaurants`, it saves the JSON response in SharedPreferences under `restaurants_cache_v1`. The next time the app opens, it first shows that saved list and then asks the backend for the new one (cache then network). This way Home, Map, Search and Saved have restaurants to show even without internet, and the search isolate always has a list to filter. The completion rate of the survey is saved the same way (`onboarding_completion_rate` and the time it was downloaded).
+
+I chose SharedPreferences because in both cases it is a single value that is always read and replaced as a whole. I don't need to search inside it or change one restaurant at a time, so a database would add complexity without any benefit. Keeping the backend JSON as it arrives also lets me use the same `Restaurant.fromJson` for the cache and for the network.
+
+An example would be:
+
+- The student opens the app with internet: the restaurants arrive from the backend and are saved on the phone.
+- The next day they open it in a classroom with no signal.
+- Home and the Map show the restaurants right away from SharedPreferences, and the request to the backend fails without affecting the screen.
+
 # Multi-threading Strategies
 
 ## Kotlin
@@ -309,6 +376,22 @@ Here’s what happens behind the scenes, step by step:
 
 <img width="1369" height="78" alt="image" src="https://github.com/user-attachments/assets/be3e5346-8e11-4755-880f-b011ff123c34" />
 
+### Map match scores (Camilo Tellez)
+
+#### Strategy: Isolate for the match score
+
+To calculate the match score of each restaurant, `PreferenceMatcher` has to go through the whole menu: it reads the names and descriptions looking for dietary keywords and foods the user doesn't like, and it reads the prices to compare the cheapest item with the user's budget. Then it adds the distance, the rating and the wait time. At first this ran inside the `build()` of the Map, on the main thread, every time the screen was redrawn. The Map redraws a lot, because the GPS sends a new position while the user walks, and now that the restaurants come from the backend the list can keep growing.
+
+I moved this work to a separate isolate with `PreferenceMatcher.scoreAllInBackground`, which uses `Isolate.run`. The isolate receives a copy of the restaurants, the survey answers and the distances, computes all the scores and returns them. The Map saves the result in its state and only computes it again when something that changes the score happens: the user edits the survey, the GPS position changes or a new restaurant list arrives. Each run has a number, so if an older run finishes after a newer one, its result is ignored. While the first result is not ready, the Map shows the normal banner (closest open place), so the screen never waits.
+
+It is CPU work and not waiting for the network, so a `Future` alone would still run it on the main thread. That's why it needed an isolate. I also added a test that checks that the isolate gives exactly the same scores as the normal function.
+
+##### Example
+- The student opens the Map while walking to the ML building.
+- The GPS sends a new position every few meters.
+- Each time, the main thread only redraws the pin and the distances, and the isolate calculates the new scores in parallel.
+- When it finishes, the banner updates to "Best match for you: Cosechas · 82% match". The map can still be moved and zoomed the whole time without freezing.
+
 
 
 # Caching Strategies
@@ -355,6 +438,16 @@ The cache is static, so it is kept while the app is open, even if the user switc
 
 ### Why LRU and why search results
 I chose an LRU cache because the searches a user repeats are usually the most recent ones, so keeping the most recently used results gives the most hits with a small, fixed amount of memory. Search results were a good fit because they only depend on the search text and the restaurant catalog, so the same text always gives the same results. Since the restaurant catalog now comes from the backend, the cache is cleared every time a new list of restaurants arrives, so it never shows outdated results.
+
+### Map tiles cached for 7 days (Camilo Tellez)
+
+The campus map is made of small images (tiles) downloaded from OpenStreetMap. `flutter_map` already had a cache, but it only reused a tile while the server headers said it was still fresh, which is usually a short time. When a tile expired and there was no internet, the tile failed and the Map showed grey squares instead of the campus.
+
+I created `MapTileCache` (`lib/services/map_tile_cache.dart`), which uses the `BuiltInMapCachingProvider` of `flutter_map` with two settings: `overrideFreshAge` of 7 days, so each tile is considered fresh for a week no matter what the server says, and `maxCacheSize` of 50 MB, so it never takes too much space on the phone. The Map uses it through `NetworkTileProvider`, created once per screen and not on every redraw. The strategy is cache on network response: each tile is saved on disk the first time it is downloaded, and it is read from there while it is fresh.
+
+I chose 7 days because the campus streets and buildings almost never change, so a week-old tile is still correct, and it covers a whole week of classes. With a short TTL we would download the same tiles every day, and the map would fail offline.
+
+For example, a student opens the Map on Monday with internet and moves around campus. On Wednesday they open it again in airplane mode: the campus still shows complete, with the restaurant pins on top, because the tiles are read from the phone.
 
 # Sprint 2 Corrections
 
@@ -422,3 +515,13 @@ Before this correction, passwords only needed at least 8 characters. Now, when c
 The dashboard was built in Power BI and connects directly to the team's shared PostgreSQL database in Supabase, reading the zero-result searches with a SQL query that groups and counts the searched terms. It updates on demand: after a user searches for something with no results in the app, refreshing the report shows the new term immediately. The cards show the most searched term, the number of different terms and the total of searches with no results, and the chart orders the terms from the most to the least searched, so the strongest unmet demand appears at the top.  
 
 <img width="735" height="421" alt="image" src="https://github.com/user-attachments/assets/4bd048fc-933d-4713-8588-55002404bb02" />
+
+## Camilo Tellez
+### 1. BQ type 2 answered inside the app ([#44](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/44))
+In Sprint 2, my BQ "What percentage of users complete the food preferences survey during onboarding?" was answered only for the team in the dashboard. The feedback was that a Type 2 question has to give the answer to the user inside the app. I created the `SurveyCompletionBanner` widget, which asks `GET /analytics/onboarding-completion` for the rate and shows "X% of students complete this survey". It appears on the welcome step of the survey, so a new student knows that most people finish it, and on the Profile screen above "Retake Food Preferences Survey". The request has a 5 second timeout, and in Sprint 3 I added the offline version described in Eventual Connectivity.
+
+### 2. Contribution to the smart feature functionality ([#48](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/48))
+In Sprint 2, each member had to contribute to every type of functionality, and I didn't have a contribution to the smart feature. I added the personalized match score on the Map (described in Implemented Features), which connects the preferences survey with the context-aware Map. It has 5 unit tests in `test/preference_match_test.dart`.
+
+### 3. Encrypted session storage ([#46](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/46))
+In the Sprint 2 wiki we listed as a limitation that the session token was saved without encryption. I moved it to `flutter_secure_storage` and migrated the existing sessions, so nobody had to log in again (details in Local Storage).
