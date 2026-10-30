@@ -155,6 +155,34 @@ For example, if a user opens CampusEats on a subway without internet, the app ca
 
 This is an eventual-connectivity strategy rather than continuous background synchronization. We intentionally did not add WorkManager, so the app does not guarantee delivery while completely closed. A request may also be duplicated if the server accepts it just before the client terminates and the local queue entry remains. Other current limitations are that logging out without internet removes pending user data, pending reviews do not appear in the public review list until synchronized, and the outbox is bounded to 1,000 entries. These are known trade-offs to improve in future iterations.
 
+## Flutter
+#### Saved, Detail and Search screens (Sofía Alcalá)  
+To make my features useful even when the phone loses its connection, I applied eventual connectivity to three views: Search, Saved and Restaurant Detail. In each one, the user can keep using the main functionality without internet, the app explains what is happening and what can still be done, and everything done offline is sent automatically when the connection comes back.
+
+### Detecting the connection
+I created a `ConnectivityService` that listens to the connectivity Stream of the `connectivity_plus` package, which emits a new value every time the phone switches between Wi-Fi, mobile data or no connection. The service keeps the current state in a `ValueNotifier<bool>` called `isOnline`, so any screen can react to it. When the service detects that the connection has just returned, it waits three seconds (the network sometimes needs a moment before it really works) and then sends the pending analytics events, sends the pending saved changes and refreshes the saved list from the backend. This is the only connectivity listener in the app, so the profile changes that a teammate keeps offline are also synchronized from this same point.
+
+To tell the user they are offline, I created a reusable `OfflineBanner` widget. It listens to `isOnline` and only appears when there is no connection. It is not a generic "no connection" message: each view passes its own text, explaining what the user can still do there. For example, if a student walks into a classroom with no signal, the banner appears at once in the screen they are using, and it disappears by itself when they walk out and the phone reconnects.
+
+### Search
+Strategy: always offline + save locally and sync. Search does not need the internet to work, because the filtering runs in an isolate over the restaurants stored on the phone. Without a connection, the user can still search exactly as usual, and the banner explains that the results come from the restaurants on the phone. When a search returns no results, the app tries to send it to the backend for the zero-result search business question. If there is no connection, the search is saved in the Hive queue instead of being lost, and it is sent automatically when the connection returns.  
+
+For example, a student with no signal can type "sushi" and still find the sushi restaurant. If they then search for "tamales", which no restaurant offers, the app shows no results and keeps the search in the queue. A few seconds after the phone reconnects, "tamales" appears in the search gaps of the analytics dashboard, as if it had been sent at the moment.
+
+### Saved
+Strategy: network falling back to cache + save locally and sync. When the user opens Saved, the app first shows the list stored in the local sqflite database, and then tries to update it from the backend. Without internet, the user still sees their saved restaurants from the last sync, together with the time of that sync ("Synced at"), so they know how recent the information is. The user can also save or remove restaurants while offline. Each change is applied locally at once and written to a `pending_saved_changes` table in sqflite, and the screen shows how many changes are waiting to sync. When the connection returns, the pending changes are sent to the backend in the same order they were made, and only after that is the list downloaded again. This order matters: if the app downloaded the list first, it would overwrite the changes that had not been sent yet. For example, if a student synced at 10:15 and lost the connection, the Saved screen still shows their places with "Synced at 10:15". If they remove Starbucks and save Cosechas while offline, both changes appear right away and the screen says "2 changes waiting to sync". When the connection returns, the counter disappears, "Synced at" shows the new time, and the backend has exactly the same list.
+
+### Restaurant Detail
+Strategy: save locally and sync. In the detail screen, the save button keeps working without internet. Instead of undoing the change and showing an error, the app keeps it on the phone and tells the user: "Change kept on this phone. It will sync when you're back online." The banner at the bottom also warns that the crowding level and ratings may be outdated, since they come from the backend. The events of my Type 2 business question (checking the occupancy and tapping "Get directions") are also kept in the Hive queue if they cannot be sent, so no data is lost for the analytics. For example, a student in an area with no signal opens La Puerta, sees its last known crowding level with a warning that it may be outdated, and saves it for later. The bookmark stays marked, and La Puerta is already in their Saved list. If they also tap "Get directions", that decision to go is counted in the business question once the phone is online again.
+
+### What happens when the connection returns
+When the phone is online again, without the user doing anything:
+1. The banners disappear.
+2. The queued analytics events are sent.
+3. The pending saved changes are sent in order.
+4. The saved list is downloaded from the backend, and "Synced at" shows the new time.
+
+The pending changes are stored on the phone, so they are not lost even if the user closes the app while offline. They are sent the next time the app opens with a connection. For example, if a student saves a restaurant in airplane mode, closes the app and opens it hours later with Wi-Fi, the change is sent as soon as the app starts. When the user logs out, the pending changes are deleted, so they are never sent with another person's account.
 
 
 # Local Storage Strategies
@@ -201,9 +229,9 @@ I chose SharedPreferences because it is a single small value and using a databas
 
 An example would be:
 
-- The user opens Saved with internet, and it shows "Synced at 10:32".
+- The user opens Saved with internet, and it shows "Synced at 13:03".
 - Later, the user opens the app without internet.
-- The list comes from sqflite, and the text still says "Synced at 10:32", which tells the user that the list was last updated at that time.  
+- The list comes from sqflite, and the text still says "Synced at 13:03", which tells the user that the list was last updated at that time.  
 
 <img width="327" height="750" alt="image" src="https://github.com/user-attachments/assets/689d3af8-5bb7-4e35-b978-99be358daa9f" />  
 
