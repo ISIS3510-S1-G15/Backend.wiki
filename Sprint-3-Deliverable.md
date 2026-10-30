@@ -209,10 +209,6 @@ To fix this and protect the offline experience, I implemented a safe logout mech
 
 ### Optimistic UI for Pending Reviews and Saved Restaurants (Kevin Hernandez)
 
-**Strategy: Optimistic UI for local changes.**
-
-### Optimistic UI for Pending Reviews and Saved Restaurants (Kevin Hernandez)
-
 **Strategy: Optimistic UI for local state mutation.**
 
 In the previous eventual connectivity implementation, a clear limitation was that pending reviews did not appear in the public review list until synchronized. In the same way, toggling a saved restaurant while offline required immediate visual feedback to prevent users from assuming their actions were lost or ignored. Even when the HTTP requests were correctly queued in the outbox in both cases, the UI lacked immediate visual confirmation. To address this, I implemented an Optimistic UI strategy for both the restaurant reviews and the saved favorites. When a user submits a review or toggles a saved restaurant while offline, the payload is still saved to the local Room outbox, but the UI components, such as `ReviewsListView` and the bookmark buttons, were updated to parse these pending entries from the local queue alongside the cached tables. For reviews, the application extracts the pending JSON payload, temporarily merges it at the top of the review list, and displays it with a distinct visual indicator stating the "Pending sync" label. For saved restaurants, the UI immediately updates the bookmark status and the favorites list based on the queued additions or removals. Once connectivity is restored and the outbox flusher successfully posts these changes to the FastAPI server, the local cache is refreshed, the pending indicators disappear, and the optimistic states transition into the permanent synchronized data. This strategy provides immediate, reassuring feedback to the user across multiple interactions.
