@@ -162,6 +162,13 @@ The ratios return `null` rather than zero when no visits exist, because no rate 
 
 **Why it matters.** This BQ creates evidence for product decisions by joining navigation exposure with meaningful action signals. Its main technical contributions are stable event identity, visit-level grouping, asynchronous transmission, backend validation, duplicate protection, and an explicit minimum-data threshold that reduces overconfident conclusions.
 
+### Kevin Hernandez 
+#### What are the main tags restaurants have when an user decides to visit it?
+
+This question replaced the former first Type 5 BQ "How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?". We considered this was a better applied question since we had already implemented other BQ's related to filters and this is a more straightforward approach that also gives more value to third parties as they could analyze this data to better know the users needs and likes.
+
+In the analytics pipeline, this question uses the "Get directions" button that serves other BQ's but this time it sends the restaurant tags and initializes or increases a counter to keep track of the frequency of visits for each tag. This information is sent to the backend using (POST /analytics/tag-counter) and administrators can check this information any time with (GET /analytics/tag-counter) and it returns all the tags registered in the back from most to least visited.
+
 ### Camilo Tellez
 #### How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place? - Type 5
 
