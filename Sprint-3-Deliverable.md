@@ -197,7 +197,25 @@ To detect network availability, `net/ConnectivityObserver.kt` registers an Andro
 
 For example, if a user opens CampusEats on a subway without internet, the app can still show previously downloaded restaurants from Room. If they save a restaurant, the Saved interface updates and the operation enters the local outbox. After the phone reconnects, the request is sent to FastAPI, which persists the change in PostgreSQL. If the user closed the app before reconnecting, the operation remains available for the next launch.
 
-This is an eventual-connectivity strategy rather than continuous background synchronization. We intentionally did not add WorkManager, so the app does not guarantee delivery while completely closed. A request may also be duplicated if the server accepts it just before the client terminates and the local queue entry remains. Other current limitations are that logging out without internet removes pending user data, pending reviews do not appear in the public review list until synchronized, and the outbox is bounded to 1,000 entries. These are known trade-offs to improve in future iterations.
+This is an eventual-connectivity strategy rather than continuous background synchronization. We intentionally did not add WorkManager, so the app does not guarantee delivery while completely closed. A request may also be duplicated if the server accepts it just before the client terminates and the local queue entry remains.
+
+Safe Offline Logout for Data Loss Prevention (Kevin Hernandez)
+
+**Strategy: Intercepting destructive actions to protect optimistic UI state.**
+
+In the initial eventual connectivity implementation there was a limitation where logging out without an internet connection removed pending user data because the Room outbox and local profile were cleared immediately and the user had no way to know this was happening. 
+
+To fix this and protect the offline experience, I implemented a safe logout mechanism in Kotlin by having the `AuthViewModel` consume the network state from `ConnectivityObserver` and the pending operations count from `LocalStore`'s outbox. Now when a user attempts to log out from the Profile screen the app evaluates the current network status and queries the local outbox for pending HTTP requests. If the device is offline and there are pending items in the queue, the logout process is intercepted and the application presents an `AlertDialog` in the `ProfileView`. This dialog warns the user that they have unsynchronized changes, such as favorites, analytics, or reviews, that will be permanently lost if they proceed. The user can then explicitly choose to wait, canceling the logout and keeping their data safe in the local outbox for future synchronization, or to log out anyway, which purges the data and local databases. If the device is online or the outbox is empty, the application attempts to flush any remaining items and logs out normally. This strategy ensures that the optimistic UI paradigm is not broken by accidental session terminations, giving users full control and awareness over their locally stored, eventually connected data.
+
+### Optimistic UI for Pending Reviews and Saved Restaurants (Kevin Hernandez)
+
+**Strategy: Optimistic UI for local changes.**
+
+### Optimistic UI for Pending Reviews and Saved Restaurants (Kevin Hernandez)
+
+**Strategy: Optimistic UI for local state mutation.**
+
+In the previous eventual connectivity implementation, a clear limitation was that pending reviews did not appear in the public review list until synchronized. In the same way, toggling a saved restaurant while offline required immediate visual feedback to prevent users from assuming their actions were lost or ignored. Even when the HTTP requests were correctly queued in the outbox in both cases, the UI lacked immediate visual confirmation. To address this, I implemented an Optimistic UI strategy for both the restaurant reviews and the saved favorites. When a user submits a review or toggles a saved restaurant while offline, the payload is still saved to the local Room outbox, but the UI components, such as `ReviewsListView` and the bookmark buttons, were updated to parse these pending entries from the local queue alongside the cached tables. For reviews, the application extracts the pending JSON payload, temporarily merges it at the top of the review list, and displays it with a distinct visual indicator stating the "Pending sync" label. For saved restaurants, the UI immediately updates the bookmark status and the favorites list based on the queued additions or removals. Once connectivity is restored and the outbox flusher successfully posts these changes to the FastAPI server, the local cache is refreshed, the pending indicators disappear, and the optimistic states transition into the permanent synchronized data. This strategy provides immediate, reassuring feedback to the user across multiple interactions.
 
 ## Flutter
 #### Saved, Detail and Search screens (Sofía Alcalá)  
