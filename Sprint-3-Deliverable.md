@@ -354,8 +354,7 @@ Before starting the isolate, the Search screen checks whether the same search is
 The cache is static, so it is kept while the app is open, even if the user switches tabs and comes back to Search. It also works without internet, because it lives in memory, so it complements the offline behavior of Search. Searches with no results are cached too, and they are still sent to the backend for the zero-result search business question, since that happens separately when the user presses Enter.
 
 ### Why LRU and why search results
-I chose an LRU cache because the searches a user repeats are usually the most recent ones, so keeping the most recently used results gives the most hits with a small, fixed amount of memory. Search results were a good fit because they only depend on the search text and the restaurant catalog, so the same text always gives the same results. If the restaurant catalog is later loaded from the backend, the cache should be cleared when a new catalog arrives, so it never shows outdated results.
-
+I chose an LRU cache because the searches a user repeats are usually the most recent ones, so keeping the most recently used results gives the most hits with a small, fixed amount of memory. Search results were a good fit because they only depend on the search text and the restaurant catalog, so the same text always gives the same results. Since the restaurant catalog now comes from the backend, the cache is cleared every time a new list of restaurants arrives, so it never shows outdated results.
 
 # Sprint 2 Corrections
 
