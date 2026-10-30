@@ -22,6 +22,16 @@ On the server side, I contributed to moving the application from a local SQLite 
 
 For Sprint 3, my Android work includes Room local storage, a time-based caching strategy, structured concurrency and an outbox for eventual connectivity. The next sections describe these strategies separately, including their behavior, rationale and current limitations.
 
+### Kevin Hernandez 
+For the Kotlin application, I contributed to the initial creation of the main screens which were first coded with static information for restaurants and only worked as an anonymous user. The screen were using a MVVM model to update the Main Activity in the app to show the information required by the user in each screen.
+
+I was responsible for map related features such as: A feature that used an external service that allowed users to have a quick glance the restaurant's location in relation to theirs if they had GPS active and gave us permission to use it when they accessed the detail of a restaurant, if not, then the user could see the restaurant location; A feature that showed the restaurants near your location with relevant information as open/closed status.
+
+For authentication, I worked fixing Bugs and design choices, specially a bug that wasn't allowing newly register users to complete the initial survey when they first accessed the app. I was also in charge of testing the correct functionality of the Auth related features in search for bugs in different devices, using both emulators and real devices.
+
+In addition to the former contributions, I successfully implemented the BQ "What are the main tags restaurants have when an user decides to visit it?" changing the former first Type 5 BQ "How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?" since we considered this question represented a better practice as it was more straightforward and helped the user remain anonymous as it is our priority.
+
+
 ## Flutter
 ### Sofia Alcalá  
 
