@@ -327,8 +327,8 @@ sequenceDiagram
     PR-->>S: "You usually pick a place in about 2 min"
 ```
 
-<img width="300" height="1162" alt="profile-decision-time png" src="https://github.com/user-attachments/assets/bf094cd6-b94e-4e92-9918-7a40c85dcb51" />
-<img width="300" height="1162" alt="profile-decision-time-offline png" src="https://github.com/user-attachments/assets/e4e8f835-db5b-4a3c-a55b-811365cf93f5" />
+<img width="400" height="800" alt="profile-decision-time png" src="https://github.com/user-attachments/assets/bf094cd6-b94e-4e92-9918-7a40c85dcb51" />
+<img width="400" height="800" alt="profile-decision-time-offline png" src="https://github.com/user-attachments/assets/e4e8f835-db5b-4a3c-a55b-811365cf93f5" />
 
 # Eventual Connectivity Strategies
 
