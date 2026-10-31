@@ -926,4 +926,7 @@ The GPS listener is created when the screen opens and is cancelled when it close
 * Release: The release for sprint 3 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v3.0.0).
 * APK: The APK for sprint 3 is [here](https://appdistribution.firebase.google.com/testerapps/1:260179493109:android:26c4eab1709ce8664745bc/releases/6gm9qt4n5ntl8?utm_source=firebase-console).
 
+# Ethics Video
+
+* You can find the video [here](https://youtu.be/_XZYyFgcdJ0)
 
