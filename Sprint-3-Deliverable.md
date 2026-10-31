@@ -365,7 +365,11 @@ My views did not detect the connection: without internet, the user filled a form
 
 For example, a student in a classroom with no signal opens the reviews of La Puerta, which they read yesterday. They see them with "saved on Oct 29". They start writing their own review, the button explains that it needs internet, and when they walk out and the phone reconnects, they send it without filling the form again. If they try to report the crowding level from inside the classroom, the app explains why it can't be reported.
 
-📷 [FOTO offline-write-review.png] [FOTO offline-crowding.png] [FOTO offline-login.png]
+<img width="417" height="978" alt="offline-write-review png" src="https://github.com/user-attachments/assets/89491c46-c5ff-4cab-8af2-0a4294563088" />
+
+<img width="421" height="997" alt="offline-crowding png" src="https://github.com/user-attachments/assets/ee85ca2a-4e4d-4dfa-90d3-f9358388c076" />
+
+<img width="417" height="607" alt="offline-login png" src="https://github.com/user-attachments/assets/626f2f7d-5f6c-42a9-8e1f-4a32f926647c" />
 
 Known limitation: `connectivity_plus` detects whether the phone has a network, not whether it has internet. On a Wi-Fi network without internet the views look "online", and the previous timeout with a clear message is still the fallback.
 
@@ -485,7 +489,7 @@ An example would be:
 - They close the app completely.
 - The next day, in airplane mode, they open those reviews again: they appear right away with "You're offline. Showing reviews saved on Oct 29".
 
-📷 [FOTO offline-reviews-saved.png]
+<img width="412" height="648" alt="offline-reviews-saved png" src="https://github.com/user-attachments/assets/f502a3b9-33a1-43cd-9847-b6aedfd60290" />
 
 # Multi-threading Strategies
 
@@ -583,7 +587,8 @@ The request to the backend and the SQLite reads and writes are not CPU work: the
 
 I added tests in `test/reviews_digest_test.dart`, including one that runs the function inside `Isolate.run` and checks that the result is the same.
 
-📷 [FOTO test-digest.png] (optional)
+<img width="907" height="592" alt="test-digest png" src="https://github.com/user-attachments/assets/85045191-5aa9-4736-a298-04daf282e07d" />
+
 
 # Caching Strategies
 
@@ -679,7 +684,7 @@ flowchart TD
 
 For example, a student opens the reviews of Starbucks (the console shows `Reviews cache miss`), goes back and opens them again a minute later (`Reviews cache hit: 1 (1/3)`, no request). If they open four different restaurants and return to the first one, it has been evicted and it is requested again. The behavior is covered by `test/reviews_memory_cache_test.dart` (TTL, eviction order and local copies never counting as fresh).
 
-📷 [FOTO cache-console.png]
+<img width="625" height="100" alt="cache-console png" src="https://github.com/user-attachments/assets/deb3fd8b-f5ea-4d57-b73a-afbefd860260" />
 
 # Sprint 2 Corrections
 
