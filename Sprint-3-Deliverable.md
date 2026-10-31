@@ -438,11 +438,11 @@ My views did not detect the connection: without internet, the user filled a form
 
 For example, a student in a classroom with no signal opens the reviews of La Puerta, which they read yesterday. They see them with "saved on Oct 29". They start writing their own review, the button explains that it needs internet, and when they walk out and the phone reconnects, they send it without filling the form again. If they try to report the crowding level from inside the classroom, the app explains why it can't be reported.
 
-<img width="417" height="978" alt="offline-write-review png" src="https://github.com/user-attachments/assets/89491c46-c5ff-4cab-8af2-0a4294563088" />
+<img width="250" alt="offline-write-review png" src="https://github.com/user-attachments/assets/89491c46-c5ff-4cab-8af2-0a4294563088" />
 
-<img width="421" height="997" alt="offline-crowding png" src="https://github.com/user-attachments/assets/ee85ca2a-4e4d-4dfa-90d3-f9358388c076" />
+<img width="250" alt="offline-crowding png" src="https://github.com/user-attachments/assets/ee85ca2a-4e4d-4dfa-90d3-f9358388c076" />
 
-<img width="417" height="607" alt="offline-login png" src="https://github.com/user-attachments/assets/626f2f7d-5f6c-42a9-8e1f-4a32f926647c" />
+<img width="250" alt="offline-login png" src="https://github.com/user-attachments/assets/626f2f7d-5f6c-42a9-8e1f-4a32f926647c" />
 
 Known limitation: `connectivity_plus` detects whether the phone has a network, not whether it has internet. On a Wi-Fi network without internet the views look "online", and the previous timeout with a clear message is still the fallback.
 
