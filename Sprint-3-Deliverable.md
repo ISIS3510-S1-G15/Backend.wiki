@@ -23,6 +23,14 @@ On the server side, I contributed to moving the application from a local SQLite 
 
 For Sprint 3, my Android work includes Room local storage, a time-based caching strategy, structured concurrency and an outbox for eventual connectivity. The next sections describe these strategies separately, including their behavior, rationale and current limitations.
 
+
+
+### Alejandro Franco
+
+The features inherited from Sprint 2 are kept in the Kotlin app: registration and login, the preferences survey, Home with “Today’s Pick” and filters, search, the restaurant map, saved places, restaurant detail with reviews and crowding reports, the profile, and the usage analytics with their offline queue. On top of that base, this sprint adds the anonymous partner report (backend and screen), the background calculation of Today’s Pick, the persistence of the Home filters, the cache of the partner report, and the offline strategy for the map.
+
+
+
 ### Kevin Hernandez 
 For the Kotlin application, I contributed to the initial creation of the main screens which were first coded with static information for restaurants and only worked as an anonymous user. The screen were using a MVVM model to update the Main Activity in the app to show the information required by the user in each screen.
 
