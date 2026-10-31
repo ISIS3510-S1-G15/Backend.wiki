@@ -541,6 +541,21 @@ An example would be:
 # Multi-threading Strategies
 
 ## Kotlin
+
+### Today’s Pick on Home (Alejandro Franco)
+
+In Compose, the body of a composable runs on the main thread, and it runs again on every recomposition. The recommendation of “Today’s Pick” was calculated there with recommend(...), which goes through the reviews once per restaurant. Typing in the search field or changing the category recalculated it each time, and with many restaurants and reviews the screen could stutter.
+
+Strategy: Kotlin coroutines with Dispatchers.Default. I moved the calculation to produceState with withContext(Dispatchers.Default), so it runs on a background thread from the CPU pool. The keys of the state are the restaurants, the profile, the reviews, the crowding reports and the distances, so when any of them changes the running calculation is cancelled and a new one starts. Since reviews and crowding are mutable Compose state, I copy them with toList() and toMap() before passing them to the other thread, which avoids race conditions and gives keys that can be compared by value. The distances to each restaurant are also wrapped in remember(userLocation, restaurants) so they are not recalculated on every recomposition. While the new result is being computed, the previous pick stays on screen, so there is no flicker.
+
+For example, a student changes the category on Home:
+
+The screen redraws right away and the main thread stays free for scrolling.
+produceState cancels the previous calculation and starts a new one on a DefaultDispatcher-worker thread.
+The recommendation is scored against the profile, the reviews, the crowding and the distance.
+When it finishes, the new “Today’s Pick” replaces the old one on the main thread.
+
+
 ### Parallel startup and bounded review requests (Jeronimo Vasquez)
 
 In Kotlin, I use coroutines to keep network and database work away from UI rendering. `HttpRemoteApi.request` performs HTTP operations in `withContext(Dispatchers.IO)`, while Room exposes suspending DAO operations. UI state is updated from lifecycle-aware coroutine scopes such as Compose scopes and `viewModelScope`, rather than changing Compose state directly from a background worker.
@@ -645,6 +660,21 @@ I added tests in `test/reviews_digest_test.dart`, including one that runs the fu
 # Caching Strategies
 
 ## Kotlin
+
+### Partner report (Alejandro Franco)
+
+The partner report is an expensive aggregation in the backend (visits, reviews and complaints for two periods), so it is worth not asking for it every time. Strategy: disk cache with a TTL + stale-while-revalidate. PartnerReportRepository reuses the cache that the app already had (DocumentCache, CachePolicy, CacheTtl and CacheKeys) and adds CacheTtl.PARTNER_REPORT of 15 minutes. The method load returns a Flow that first emits the saved copy and then, only if the copy is older than 15 minutes or the user taps “Refresh”, asks for a new one and emits it. The cache key has the schema version, the user, the restaurant and the period (partnerReport(userId, restaurantId, days)), so each period has its own entry and another account cannot read a restricted report left on the phone.
+
+Only successful responses that were already parsed are saved, so a 403 error or a corrupted answer is never stored, and a damaged copy is deleted and requested again. The screen tells the user where the data comes from: “Updated just now”, “Saved data · X min ago” or “Offline · showing saved data…”. This makes the report open instantly, reduces the load on the backend and keeps it available without internet.
+
+For example, a restaurant manager opens the report of La Puerta for the last 30 days:
+
+The first time, the report is downloaded and saved, and the screen says “Updated just now”.
+The manager leaves and comes back five minutes later: the report appears at once with “Saved data · 5 min ago”, without any request to the backend.
+The manager taps “Refresh”: a new request is sent and the text goes back to “Updated just now”.
+The manager changes to the last 7 days: that period has no copy yet, so it is downloaded and saved in its own entry.
+
+
 ### Stale-while-revalidate caching with TTL (Jeronimo Vasquez)
 
 For caching, I implemented a **stale-while-revalidate** strategy backed by Room. When the app starts or comes back to the foreground, it first displays any locally stored data and then checks whether each resource is still fresh. A resource is fresh if the elapsed time since its last successful download (`fetchedAt`) is lower than its assigned **TTL (time to live)**. If it has expired, the app attempts to refresh it from FastAPI. If the network fails, it keeps displaying the previous cached value even though it is stale, instead of clearing the screen.
