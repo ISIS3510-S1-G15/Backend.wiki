@@ -209,6 +209,10 @@ Kai Sushi reported as busy at dinner time: the banner suggests Starbucks, and af
 <img width="300" alt="Map banner: Kai Sushi is busy right now, try Starbucks instead" src="images/camilo-s3-map_busy_alternative_selected.png" />
 <img width="420" alt="Response of GET /analytics/occupancy-alternatives" src="images/camilo-s3-endpoint_alternatives.png" />
 
+**Dashboard.** The dashboard reads the CSV from `GET /analytics/occupancy-alternatives/export`, so it always shows the same numbers as the endpoint. The cards show how many recommendations were shown, how many ended in a decision to go and the alternative rate when the place was busy, which is the answer to the question. The bars show where users went for each crowding level. The data comes from the demo accounts we use for testing: each one saw a recommendation on the Map, opened the detail of a place and tapped "Get directions", so it is test data and not real student behavior. Even so, the pattern is the one we expected: when the recommended place was not crowded, 8 of 9 users went there, but when it was busy, 8 of 10 went somewhere else and 7 of them chose the place the app suggested. This means the suggestion is being followed, so it is worth keeping it in the Map.
+
+<img width="900" alt="Dashboard of the BQ Type 5: where users went by occupancy level" src="images/camilo-s3-bq5-dashboard.png" />
+
 ### Juan Felipe Ochoa
 #### How long does it take for the real-time occupancy indicator to update after a place reports its status? - Type 1
 
