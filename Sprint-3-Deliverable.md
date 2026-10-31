@@ -314,6 +314,21 @@ To fix this and protect the offline experience, I implemented a safe logout mech
 
 In the previous eventual connectivity implementation, a clear limitation was that pending reviews did not appear in the public review list until synchronized. If a user wrote a review while offline, the POST request was correctly queued in the outbox, but the UI provided no clear visual confirmation, which could make it seem like the review had been lost or ignored. To address this, I implemented an Optimistic UI strategy for the restaurant reviews. When a user submits a review offline, the payload is still saved to the local Room outbox, but the UI components, such as `ReviewsListView`, were updated to read not only the cached reviews table but also parse the pending review entries from the local queue. The application extracts the pending JSON payload, temporarily merges it at the top of the restaurant's review list, and displays it with a distinct visual indicator, such as a "Pending sync" label. This lets the user know their action was successfully captured locally. Once connectivity is restored and the outbox flusher successfully posts the review to the FastAPI server, the local cache is refreshed, the pending indicator disappears, and the review transitions into the permanent public list. This strategy provides immediate, reassuring feedback to the user and effectively hides network latency.
 
+### Map and Partner report (Alejandro Franco)
+
+The app already had a cache for reading data and an outbox queue for saved places, reviews, crowding reports and analytics. The map was the only feature with no connectivity handling: without internet it turned gray and osmdroid kept waiting for timeouts to download tiles. I handled it with one strategy, and the partner report with another.
+
+Map. Strategy: network falling back to cache + prefetch while online. The OfflineMap object configures a persistent tile cache in the app’s private storage (filesDir/osmdroid/tiles, tiles valid for 14 days, 100 MB maximum). While there is internet, prefetchCampus downloads the tiles of the campus once per session (zoom 15 to 17, around 50 tiles). Without internet, applyConnectivity puts the map in cache-only mode with setUseDataConnection(false), so it stops wasting requests. MapView receives isOnline from the online state that MainActivity already had, shows the OfflineMapNotice (“Offline · showing saved map areas”) and goes back to normal by itself when the connection returns. The detail map uses the same persistent cache.
+
+Partner report. Strategy: network falling back to cache. If the request fails and there is a saved copy, PartnerReportRepository.load emits that copy marked as refreshFailed, and the screen shows “Offline · showing saved data from X ago” instead of an error. If there is no saved copy, the user sees a connection error message.
+
+For example, a student opens the Map tab on campus Wi-Fi and moves around the campus:
+
+The tiles are saved on the phone and the campus area is downloaded in the background.
+Later, the student turns on airplane mode and opens the Map tab again.
+The banner “Offline · showing saved map areas” appears and the campus map is still visible, without waiting.
+When the phone reconnects, the banner disappears and the map loads new tiles by itself.
+
 ## Flutter
 #### Saved, Detail and Search screens (Sofía Alcalá)  
 To make my features useful even when the phone loses its connection, I applied eventual connectivity to three views: Search, Saved and Restaurant Detail. In each one, the user can keep using the main functionality without internet, the app explains what is happening and what can still be done, and everything done offline is sent automatically when the connection comes back.
