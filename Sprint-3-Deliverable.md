@@ -284,6 +284,9 @@ For example, if updates that come from the detail's 30 second refresh arrive in 
 
 <img width="900" alt="pbi-bq1 png" src="https://github.com/user-attachments/assets/a04a155e-2299-46fe-bf3d-9dc726d95a4a" />
 
+In this snapshot, with 21 updates measured, a new report reached the other phone in 27.5 seconds on average (median 16 s), and 86% of the updates arrived within 30 seconds. The updates from the detail's 30 second refresh took about 21 s, while the ones that depended on changing tab took about 100 s, so the slowest path is waiting for the user to change tab.
+
+
 #### How long does it take, on average, for a user to go from opening the app to selecting a place to eat? - Type 2
 
 Students open the app during short breaks between classes, so the time it takes them to decide where to eat is a direct measure of how well the app helps them. If that time is long, the recommendations, filters or crowding information are not making the decision easier. It is a Type 2 question because it is about the user's own experience of choosing a place.
@@ -297,6 +300,8 @@ Analytics pipeline:
 4. **Visualization:** the team's Power BI dashboard reads the same table on demand. There is also a CSV export with only the internal user id.
 
 <img width="900" alt="pbi-bq2 png" src="https://github.com/user-attachments/assets/9492e322-a25b-40eb-83cd-3508bfb67e9b" />
+
+In this snapshot, with 13 selections from 3 students, a student took 4.6 minutes on average to choose a place after opening the app, but the median was only 0.7 minutes: most decisions take less than a minute, and two long sessions pull the average up. Starbucks was the place chosen the most.
 
 Known limitation: "Get directions" is the best signal the app has for "the student chose a place", but a student who already knows how to get there may decide without tapping it. These sessions are not measured.
 
