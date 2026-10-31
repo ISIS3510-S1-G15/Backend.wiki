@@ -901,6 +901,11 @@ The dashboard was built in Power BI and connects to the team's PostgreSQL databa
 
 ## Juan Felipe Ochoa
 
+### 1. Contribution to BQ type 2 functionality ([PR #67](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/67), [PR #80](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/80))
+In Sprint 2 I did not have a contribution to a Type 2 business question. In Sprint 3 I implemented "How long does it take, on average, for a user to go from opening the app to selecting a place to eat?", from the Type 2 list of our Sprint 1 deliverable. Following the feedback that a Type 2 question must give its answer to the user, the result is not only in the dashboard: the Profile screen shows each student how long they take to choose a place compared with all students, and it keeps working offline with the last saved value (details in Business Questions).
+
+<img width="300" height="650" alt="profile-decision-time png" src="https://github.com/user-attachments/assets/acf8c9e5-be0d-4a10-ad49-1acc37614708" />
+
 ### 2. Contribution to the smart feature functionality 
 The crowding indicator, our smart feature, used to keep the reports on each phone, so every student saw only their own reports, and one person could change the level by tapping the same option many times. I moved the reports to the backend ([PR #30](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/30)). The level is now the average of the reports of the last hour, counting only the newest report of each user (at most 10), and the app shows the same level on every screen. Reports older than an hour are treated as "no data", so the app never shows an old "Busy" as if it were current. I did the same for the ratings: they are now calculated by the backend from the real reviews, with one review per user per restaurant.
 
