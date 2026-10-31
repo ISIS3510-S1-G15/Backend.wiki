@@ -282,7 +282,7 @@ sequenceDiagram
 
 For example, if updates that come from the detail's 30 second refresh arrive in a few seconds but updates that depend on changing tab take several minutes, the bottleneck is not the backend but how often the other screens refresh. In that case, the team should add a periodic refresh there before adding more features.
 
-📷 [FOTO pbi-bq1.png]
+<img width="900" alt="pbi-bq1 png" src="https://github.com/user-attachments/assets/a04a155e-2299-46fe-bf3d-9dc726d95a4a" />
 
 #### How long does it take, on average, for a user to go from opening the app to selecting a place to eat? - Type 2
 
@@ -296,7 +296,7 @@ Analytics pipeline:
 3. **Processing:** `GET /analytics/time-to-selection` returns the average (the answer to the question), the median, the 90th percentile and the percentage of selections within 1 and 5 minutes, overall and by meal moment.
 4. **Visualization:** the team's Power BI dashboard reads the same table on demand. There is also a CSV export with only the internal user id.
 
-📷 [FOTO pbi-bq2.png]
+<img width="900" alt="pbi-bq2 png" src="https://github.com/user-attachments/assets/9492e322-a25b-40eb-83cd-3508bfb67e9b" />
 
 Known limitation: "Get directions" is the best signal the app has for "the student chose a place", but a student who already knows how to get there may decide without tapping it. These sessions are not measured.
 
