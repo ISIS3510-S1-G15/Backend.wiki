@@ -909,6 +909,14 @@ In Sprint 2 I did not have a contribution to a Type 2 business question. In Spri
 ### 2. Contribution to the smart feature functionality 
 The crowding indicator, our smart feature, used to keep the reports on each phone, so every student saw only their own reports, and one person could change the level by tapping the same option many times. I moved the reports to the backend ([PR #30](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/30)). The level is now the average of the reports of the last hour, counting only the newest report of each user (at most 10), and the app shows the same level on every screen. Reports older than an hour are treated as "no data", so the app never shows an old "Busy" as if it were current. I did the same for the ratings: they are now calculated by the backend from the real reviews, with one review per user per restaurant.
 
+### 3. Contribution to functionality that uses a sensor ([PR #81](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/81))
+In Sprint 2 I did not contribute to a functionality that uses a sensor. "Get directions" used to send the student out of the app to Google Maps. Now it opens a route inside the app that uses the phone's GPS while the student walks. The screen shows the app's own map with the student's position, the restaurant and a line between them, and a panel with the distance and the walking time that updates every time the student moves 10 meters. When they are less than 30 meters away, it says "You've arrived at <restaurant>". I used a straight line on purpose: a real walking route needs an external routing service, which adds another network dependency, while on campus the distances are short, the panel says it is a straight-line distance, and Google Maps is still one tap away for step by step directions.
+
+The GPS listener is created when the screen opens and is cancelled when it closes. It is also paused when the app goes to the background and resumed when the user comes back, so the GPS never keeps working on a hidden screen, which is the location listener leak described in the performance class. If the location permission is denied or the GPS is off, the screen still shows the restaurant and a button that opens the right settings. The screen also works offline: the GPS does not need internet, the distance is calculated on the phone and the map tiles come from Camilo's 7 day cache. The analytics events of "Get directions" are still sent at the moment of the tap, so the business questions of the team that use that button did not change.
+
+<img width="300" height="650" alt="directions png" src="https://github.com/user-attachments/assets/06101fd2-25f3-4ba1-a0ff-64fc6113d782" />
+<img width="300" height="650" alt="directions-arrived png" src="https://github.com/user-attachments/assets/5e5dac17-9ac0-49b2-bb30-c98aa02c4db3" />
+
 # Application Releases & APKs
 
 ## Kotlin
