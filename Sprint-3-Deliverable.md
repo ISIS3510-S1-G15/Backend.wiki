@@ -51,6 +51,9 @@ Functionality that uses external services: I implemented the zero-result search 
 
 Functionality that can be considered a smart feature: I added a personalized match score to the Map ([#48](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/48)). The app takes the answers of the food preferences survey (cuisines, dietary restrictions, budget, foods the user doesn't like and priorities) and gives every restaurant a score from 0 to 100%. It also uses the distance to the user, the rating and the wait time. The banner at the top of the Map now says something like "Lunch time · Best match for you: Cosechas · 82% match (Vegetarian, Fits your budget) · 188 m · 3 min walk", and each restaurant in the list shows its own percentage. If the user hasn't answered the survey, the Map works as before and recommends the closest open place.
 
+<img width="300" alt="Map banner with the personalized match score" src="images/camilo-s3-map_match.png" />
+
+
 Functionality that answers a type 5 business question: building on that recommendation, when the recommended place is busy the Map suggests a different place instead ([#50](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/50)). This feeds my Sprint 3 BQ, which is explained in the Business Questions section.
 
 Functionality that is context aware: the Map recommendation changes with the time of day (meal moment), the user's GPS position and the crowding level of each place. I also fixed a bug where the "Retry" button on the Map did nothing when the location permission was permanently denied or the GPS was turned off ([#56](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/56)). Now the banner says what is wrong and shows an "Open settings" button that opens the right settings screen. When the user comes back to the app, the Map reads the location again on its own.
@@ -58,6 +61,9 @@ Functionality that is context aware: the Map recommendation changes with the tim
 Functionality that allows users authentication: the session token used to be saved in SharedPreferences as plain text, which we listed as a limitation in Sprint 2. Now it is saved encrypted with `flutter_secure_storage` ([#46](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/46)).
 
 Restaurants from the backend: the Flutter app had the restaurant list written in the code (`restaurants_data.dart`), while Kotlin was already getting it from `GET /restaurants`. I created `RestaurantService`, so now Home, Map, Search and Saved show the restaurants that come from the backend, and both apps use the same data and the same IDs ([PR #69](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/69)).
+
+<img width="300" alt="Home showing the restaurants that come from GET /restaurants" src="images/camilo-s3-home_backend.png" />
+
 
 
 # Business Questions
@@ -184,6 +190,12 @@ Analytics pipeline:
 
 For example, if for busy places most decisions go to the suggested alternative, but for not crowded places almost everybody goes to the recommended one, it means users really pay attention to crowding and the suggestion is useful. If the alternative rate stays low even when the place is busy, the suggestion is not convincing (maybe it is too far or has a lower match) and we should improve it. I added 4 backend tests in `tests/test_recommendations.py` and tested the whole flow on the emulator: I marked Kai Sushi as busy, the banner suggested La Puerta, I tapped "Get directions" on La Puerta and the endpoint returned 1 decision under busy, with 100% choosing the alternative.
 
+Kai Sushi reported as busy at dinner time: the banner suggests Starbucks, and after tapping "Get directions" on Starbucks the endpoint counts it as a decision for the suggested alternative.
+
+<img width="300" alt="Map banner: Kai Sushi is busy right now, try Starbucks instead" src="images/camilo-s3-map_busy_alternative_selected.png" />
+<img width="420" alt="Response of GET /analytics/occupancy-alternatives" src="images/camilo-s3-endpoint_alternatives.png" />
+
+
 # Eventual Connectivity Strategies
 
 ## Kotlin
@@ -253,6 +265,10 @@ My features had three cases where the connection could fail, and I handled each 
 **Map and restaurant list.** The restaurants now come from the backend, so the app keeps the last list it downloaded and shows it when there is no internet (explained in Local Storage). The Map tiles are also kept on the phone for 7 days (explained in Caching), so the campus map can still be seen offline. The busy-place recommendation events of my BQ use the Hive queue too.
 
 For example, a student registers while on campus Wi-Fi, but loses the signal in the middle of the survey. They can finish it normally. When the phone connects again, the "step" and "completed" events reach the backend, and the completion rate counts them as if they had been sent at that moment. If they then open Profile in airplane mode, they still see "76% of students complete this survey · Offline · last updated 2 h ago".
+
+<img width="300" alt="Completion rate in Profile with airplane mode on" src="images/camilo-s3-profile_rate_offline.png" />
+<img width="300" alt="Map opened in airplane mode after closing the app" src="images/camilo-s3-map_offline_coldstart.png" />
+
 
 
 # Local Storage Strategies
@@ -346,6 +362,11 @@ An example would be:
 - The student opens the app with internet: the restaurants arrive from the backend and are saved on the phone.
 - The next day they open it in a classroom with no signal.
 - Home and the Map show the restaurants right away from SharedPreferences, and the request to the backend fails without affecting the screen.
+
+Home after closing the app and opening it again in airplane mode (the restaurants come from the cache):
+
+<img width="300" alt="Home in airplane mode with the cached restaurant list" src="images/camilo-s3-home_offline.png" />
+
 
 # Multi-threading Strategies
 
@@ -480,6 +501,11 @@ I chose 7 days because the campus streets and buildings almost never change, so 
 
 For example, a student opens the Map on Monday with internet and moves around campus. On Wednesday they open it again in airplane mode: the campus still shows complete, with the restaurant pins on top, because the tiles are read from the phone.
 
+Map after closing the app and opening it in airplane mode:
+
+<img width="300" alt="Map tiles loaded from the disk cache in airplane mode" src="images/camilo-s3-map_offline_coldstart.png" />
+
+
 # Sprint 2 Corrections
 
 ## Jeronimo Vasquez — Sprint 2 corrections and architectural improvements
@@ -550,6 +576,9 @@ The dashboard was built in Power BI and connects directly to the team's shared P
 ## Camilo Tellez
 ### 1. BQ type 2 answered inside the app ([#44](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/44))
 In Sprint 2, my BQ "What percentage of users complete the food preferences survey during onboarding?" was answered only for the team in the dashboard. The feedback was that a Type 2 question has to give the answer to the user inside the app. I created the `SurveyCompletionBanner` widget, which asks `GET /analytics/onboarding-completion` for the rate and shows "X% of students complete this survey". It appears on the welcome step of the survey, so a new student knows that most people finish it, and on the Profile screen above "Retake Food Preferences Survey". The request has a 5 second timeout, and in Sprint 3 I added the offline version described in Eventual Connectivity.
+
+<img width="300" alt="Completion rate banner in Profile" src="images/camilo-s3-profile_rate_online.png" />
+
 
 ### 2. Contribution to the smart feature functionality ([#48](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/48))
 In Sprint 2, each member had to contribute to every type of functionality, and I didn't have a contribution to the smart feature. I added the personalized match score on the Map (described in Implemented Features), which connects the preferences survey with the context-aware Map. It has 5 unit tests in `test/preference_match_test.dart`.
