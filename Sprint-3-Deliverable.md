@@ -90,6 +90,10 @@ Offline-aware views ([PR #75](https://github.com/ISIS3510-S1-G15/App_Flutter/pul
 
 Business questions: the Type 1 question about how long the crowding indicator takes to update ([PR #39](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/39)) and the Type 2 question about how long a student takes to choose a place ([PR #67](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/67), Backend [PR #27](https://github.com/ISIS3510-S1-G15/Backend/pull/27)), both explained in Business Questions.
 
+In-app directions with live GPS ([PR #81](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/81)): "Get directions" now opens a route inside the app that follows the user's position while they walk, instead of sending them to Google Maps (details in Sprint 2 Corrections).
+
+Decision time in Profile ([PR #80](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/80), Backend [PR #29](https://github.com/ISIS3510-S1-G15/Backend/pull/29)): the Type 2 question is answered to the user, who sees how long they take to choose a place compared with all students.
+
 # Business Questions
 ## Business questions implemented on Sprint 2
 - Juan Felipe Ochoa: On average, how many times does a user open the app during a typical academic week? - Type 1
