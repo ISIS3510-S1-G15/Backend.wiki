@@ -101,6 +101,8 @@ In-app directions with live GPS ([PR #81](https://github.com/ISIS3510-S1-G15/App
 
 Decision time in Profile ([PR #80](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/80), Backend [PR #29](https://github.com/ISIS3510-S1-G15/Backend/pull/29)): the Type 2 question is answered to the user, who sees how long they take to choose a place compared with all students.
 
+[Back to top](#table-of-contents)
+
 # Business Questions
 ## Business questions implemented on Sprint 2
 - Juan Felipe Ochoa: On average, how many times does a user open the app during a typical academic week? - Type 1
@@ -335,6 +337,10 @@ sequenceDiagram
 <img width="300" height="650" alt="profile-decision-time png" src="https://github.com/user-attachments/assets/bf094cd6-b94e-4e92-9918-7a40c85dcb51" />
 <img width="300" height="650" alt="profile-decision-time-offline png" src="https://github.com/user-attachments/assets/e4e8f835-db5b-4a3c-a55b-811365cf93f5" />
 
+
+[Back to top](#table-of-contents)
+
+
 # Eventual Connectivity Strategies
 
 ## Kotlin
@@ -450,6 +456,8 @@ For example, a student in a classroom with no signal opens the reviews of La Pue
 <img width="250" alt="offline-login png" src="https://github.com/user-attachments/assets/626f2f7d-5f6c-42a9-8e1f-4a32f926647c" />
 
 Known limitation: `connectivity_plus` detects whether the phone has a network, not whether it has internet. On a Wi-Fi network without internet the views look "online", and the previous timeout with a clear message is still the fallback.
+
+[Back to top](#table-of-contents)
 
 # Local Storage Strategies
 
@@ -584,6 +592,9 @@ An example would be:
 
 <img width="412" height="648" alt="offline-reviews-saved png" src="https://github.com/user-attachments/assets/f502a3b9-33a1-43cd-9847-b6aedfd60290" />
 
+
+[Back to top](#table-of-contents)
+
 # Multi-threading Strategies
 
 ## Kotlin
@@ -703,6 +714,8 @@ I added tests in `test/reviews_digest_test.dart`, including one that runs the fu
 <img width="907" height="592" alt="test-digest png" src="https://github.com/user-attachments/assets/85045191-5aa9-4736-a298-04daf282e07d" />
 
 
+[Back to top](#table-of-contents)
+
 # Caching Strategies
 
 ## Kotlin
@@ -814,6 +827,8 @@ For example, a student opens the reviews of Starbucks (the console shows `Review
 
 <img width="625" height="100" alt="cache-console png" src="https://github.com/user-attachments/assets/deb3fd8b-f5ea-4d57-b73a-afbefd860260" />
 
+[Back to top](#table-of-contents)
+
 # Sprint 2 Corrections
 
 ## Jeronimo Vasquez — Sprint 2 corrections and architectural improvements
@@ -920,6 +935,9 @@ The GPS listener is created when the screen opens and is cancelled when it close
 <img width="300" height="650" alt="directions png" src="https://github.com/user-attachments/assets/06101fd2-25f3-4ba1-a0ff-64fc6113d782" />
 <img width="300" height="650" alt="directions-arrived png" src="https://github.com/user-attachments/assets/5e5dac17-9ac0-49b2-bb30-c98aa02c4db3" />
 
+
+[Back to top](#table-of-contents)
+
 # Application Releases & APKs
 
 ## Kotlin
@@ -933,3 +951,5 @@ The GPS listener is created when the screen opens and is cancelled when it close
 
 * You can find the video [here](https://youtu.be/_XZYyFgcdJ0)
 
+
+[Back to top](#table-of-contents)
