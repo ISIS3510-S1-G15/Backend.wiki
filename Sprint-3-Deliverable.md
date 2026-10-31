@@ -905,6 +905,7 @@ The crowding indicator, our smart feature, used to keep the reports on each phon
 # Application Releases & APKs
 
 ## Kotlin
+* Release: The release for sprint 3 is [here](https://github.com/ISIS3510-S1-G15/App_Kotlin/releases/tag/3.0.0)
 
 ## Flutter
 * Release: The release for sprint 3 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v3.0.0).
