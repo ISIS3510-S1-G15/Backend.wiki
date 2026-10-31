@@ -753,6 +753,13 @@ In Sprint 2, each member had to contribute to every type of functionality, and I
 ### 3. Encrypted session storage ([#46](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/46))
 In the Sprint 2 wiki we listed as a limitation that the session token was saved without encryption. I moved it to `flutter_secure_storage` and migrated the existing sessions, so nobody had to log in again (details in Local Storage).
 
+### Analytics dashboard for my Sprint 2 BQ
+**BQ:** What percentage of users complete the food preferences survey during onboarding? (Type 2)
+
+The dashboard was built in Power BI and connects to the team's PostgreSQL database in Supabase, reading the onboarding events that the app sends when a new user starts the survey, reaches each step and saves their preferences. The cards show how many surveys were started, how many were completed and the completion rate, which is the answer to the question. The funnel shows how many sessions reached each of the five steps, so the biggest drop between two bars shows the step where users give up and that could be simplified. In this snapshot, all the sessions got to step 3 and one of them left before step 4.
+
+<img width="800" alt="Power BI dashboard of the onboarding survey completion rate" src="images/camilo-s2-bq-type2-dashboard.png" />
+
 
 ## Juan Felipe Ochoa
 
