@@ -298,6 +298,36 @@ Analytics pipeline:
 
 Known limitation: "Get directions" is the best signal the app has for "the student chose a place", but a student who already knows how to get there may decide without tapping it. These sessions are not measured.
 
+**The answer for the user.** A Type 2 question has to benefit the user directly, so the answer is also shown inside the app ([PR #80](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/80), Backend [PR #29](https://github.com/ISIS3510-S1-G15/Backend/pull/29)). The Profile screen has a "Decision time" card, right below the survey completion rate, that asks `GET /analytics/time-to-selection/me`. The backend calculates two averages from the same table: the user's own (taken from the session token) and the one of all students. The card shows, for example, "You usually pick a place in about 2 min. Students take about 3 min on average." If the user has not chosen a place yet, it only shows the students' average, and if nobody has chosen a place yet, the card stays hidden instead of showing a number that is not real.
+
+Without internet, the card uses network falling back to cache: it shows the last value saved on the phone with "Offline · last updated X ago". The value is saved in SharedPreferences with a key that includes the user id, because "your average" is personal, and another account on the same phone never sees it.
+
+```mermaid
+sequenceDiagram
+    actor S as Student
+    participant T as AppOpenTracker
+    participant P as PlaceSelectionAnalytics
+    participant D as DetailScreen
+    participant API as FastAPI
+    participant DB as PostgreSQL (Supabase)
+    participant PR as Profile card
+    S->>T: Opens the app
+    T->>P: markAppOpen() starts the Stopwatch
+    S->>D: Taps "Get directions"
+    D->>P: logSelection(restaurantId)
+    Note over P: Only the first tap after each open counts
+    P->>API: POST /analytics/place-selection
+    API->>DB: insert place_selection_events
+    S->>PR: Opens Profile
+    PR->>API: GET /analytics/time-to-selection/me
+    API->>DB: average of this user and of all students
+    API-->>PR: both averages
+    PR-->>S: "You usually pick a place in about 2 min"
+```
+
+<img width="738" height="1600" alt="profile-decision-time png" src="https://github.com/user-attachments/assets/bf094cd6-b94e-4e92-9918-7a40c85dcb51" />
+<img width="738" height="1600" alt="profile-decision-time-offline png" src="https://github.com/user-attachments/assets/e4e8f835-db5b-4a3c-a55b-811365cf93f5" />
+
 # Eventual Connectivity Strategies
 
 ## Kotlin
