@@ -31,6 +31,7 @@ For authentication, I worked fixing Bugs and design choices, specially a bug tha
 
 In addition to the former contributions, I successfully implemented the BQ "What are the main tags restaurants have when an user decides to visit it?" changing the former first Type 5 BQ "How does the use of the “free time between classes” filter relate to the likelihood that the user will actually visit the recommended location?" since we considered this question represented a better practice as it was more straightforward and helped the user remain anonymous as it is our priority.
 
+For the rest of Sprint 3 my work was to consolidate versions, to come up with more strategies to benefit the app functionality and to tackle weaknesses found in other strategies. In the next section you will find detailed description for every implementation and change made.
 
 ## Flutter
 ### Sofia Alcalá  
