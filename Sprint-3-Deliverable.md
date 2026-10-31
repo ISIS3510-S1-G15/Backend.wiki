@@ -385,7 +385,9 @@ For example, a user who previously loaded CampusEats with internet can reopen th
 
 I chose Room because these features require structured, persistent records, typed DAOs and transactions. Restaurant and catalog payloads are stored as JSON documents to reuse the existing parsers rather than unnecessarily normalizing menus and configuration into numerous local tables. Room also provides the foundation used by the caching and eventual-connectivity strategies.
 
+### Encrypted Session Storage and Migration (Kevin Hernandez)
 
+In the previous architecture, the user's session token (JWT) and profile data were stored in plain text using the standard Android `SharedPreferences`. This represented a significant security vulnerability, as anyone with physical access to a rooted device or application data extraction tools could potentially read the token and take over the user's session. To improve the application's security the `SessionStore` was upgraded to use `EncryptedSharedPreferences` from the `androidx.security:security-crypto` library. This ensures that both the keys and the values are encrypted using AES256-GCM, with the master key backed securely by the Android Keystore. As part of this upgrade, a strict Zero-Trust approach was implemented: a deliberate decision was made **not** to migrate legacy plain-text tokens. Instead, during initialization, the `SessionStore` actively locates and permanently destroys the old unprotected file. This intentionally invalidates all previous sessions, forcing users to re-authenticate. This revocation strategy ensures that any potentially compromised plain-text tokens are instantly neutralized, guaranteeing that only newly issued, cryptographically secure sessions exist on the device going forward.
 
 ## Flutter
 #### Saved and Search screens (Sofía Alcalá)  
