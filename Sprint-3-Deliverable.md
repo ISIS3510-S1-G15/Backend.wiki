@@ -120,6 +120,17 @@ No new backend endpoint was created because the backend already collects and sto
 
 <img width="572" height="323" alt="image" src="https://github.com/user-attachments/assets/cf4faaa1-2efc-4177-84e6-cb0e33151fa4" />
 
+
+### Alejandro Franco
+
+#### What type of report based on anonymous reviews (visit volume, recurring complaints, overall sentiment) would be most valuable to offer partner restaurants? 
+
+My answer is a report per restaurant, for the last 7, 30 or 90 days, with three blocks. Visit volume counts detail views, unique visitors and “went there” decisions, and compares them with the previous period. Overall sentiment shows the average score, the share of positive, neutral and negative reviews (thresholds of 4.0 and 3.0) and the average of each category. Recurring complaints groups the reviews with a category score of 1 or 2, or with a keyword in the comment, into seven themes, and only shows a theme if it appears in two or more reviews.
+
+The report is built in the backend (partner_report.py) and exposed in GET /analytics/partner-report/{restaurant_id}, with a CSV version in /export, only for the emails in ANALYTICS_ADMIN_EMAILS. It needs no new tables, because it reuses reviews, restaurant_views and place_selection_events. It is anonymous by design: it never returns names, emails, user ids or the text of the comments, and with fewer than three reviews in the period the complaints are hidden so that nobody can be identified. In the app, PartnerReportView opens from the restaurant detail.
+
+
+
 ### Jeronimo Vasquez
 
 #### Which sections of the prototype (map, filters, details, favorites) receive the least interaction and could be redesigned or removed? — Sprint 3 BQ
