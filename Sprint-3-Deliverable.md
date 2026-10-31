@@ -6,7 +6,7 @@
 - [Multi-threading Strategies](#multi---threading-strategies)
 - [Caching Strategies](#caching-strategies)
 - [Sprint 2 Corrections](#sprint-2-corrections)
-- [Application Releases & APKs]
+- [Application Releases & APKs](#application-releases-&-APKs)
 
 # Implemented Features
 
