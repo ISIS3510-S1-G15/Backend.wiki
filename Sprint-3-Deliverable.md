@@ -283,17 +283,13 @@ For example, if a user opens CampusEats on a subway without internet, the app ca
 
 This is an eventual-connectivity strategy rather than continuous background synchronization. We intentionally did not add WorkManager, so the app does not guarantee delivery while completely closed. A request may also be duplicated if the server accepts it just before the client terminates and the local queue entry remains.
 
-Safe Offline Logout for Data Loss Prevention (Kevin Hernandez)
-
-**Strategy: Intercepting destructive actions to protect optimistic UI state.**
+### Safe Offline Logout for Data Loss Prevention (Kevin Hernandez)
 
 In the initial eventual connectivity implementation there was a limitation where logging out without an internet connection removed pending user data because the Room outbox and local profile were cleared immediately and the user had no way to know this was happening. 
 
 To fix this and protect the offline experience, I implemented a safe logout mechanism in Kotlin by having the `AuthViewModel` consume the network state from `ConnectivityObserver` and the pending operations count from `LocalStore`'s outbox. Now when a user attempts to log out from the Profile screen the app evaluates the current network status and queries the local outbox for pending HTTP requests. If the device is offline and there are pending items in the queue, the logout process is intercepted and the application presents an `AlertDialog` in the `ProfileView`. This dialog warns the user that they have unsynchronized changes, such as favorites, analytics, or reviews, that will be permanently lost if they proceed. The user can then explicitly choose to wait, canceling the logout and keeping their data safe in the local outbox for future synchronization, or to log out anyway, which purges the data and local databases. If the device is online or the outbox is empty, the application attempts to flush any remaining items and logs out normally. This strategy ensures that the optimistic UI paradigm is not broken by accidental session terminations, giving users full control and awareness over their locally stored, eventually connected data.
 
 ### Optimistic UI for Pending Reviews (Kevin Hernandez)
-
-**Strategy: Optimistic UI for local state mutation.**
 
 In the previous eventual connectivity implementation, a clear limitation was that pending reviews did not appear in the public review list until synchronized. If a user wrote a review while offline, the POST request was correctly queued in the outbox, but the UI provided no clear visual confirmation, which could make it seem like the review had been lost or ignored. To address this, I implemented an Optimistic UI strategy for the restaurant reviews. When a user submits a review offline, the payload is still saved to the local Room outbox, but the UI components, such as `ReviewsListView`, were updated to read not only the cached reviews table but also parse the pending review entries from the local queue. The application extracts the pending JSON payload, temporarily merges it at the top of the restaurant's review list, and displays it with a distinct visual indicator, such as a "Pending sync" label. This lets the user know their action was successfully captured locally. Once connectivity is restored and the outbox flusher successfully posts the review to the FastAPI server, the local cache is refreshed, the pending indicator disappears, and the review transitions into the permanent public list. This strategy provides immediate, reassuring feedback to the user and effectively hides network latency.
 
@@ -506,6 +502,11 @@ Concurrency also requires controlling shared state and cancellation. The analyti
 
 For example, when a user opens CampusEats, restaurant and catalog data can be loaded at the same time instead of waiting for one another. Later, several sets of reviews can be downloaded at once while the interface remains interactive. We chose structured coroutines and bounded parallelism rather than manually creating threads, so work can be cancelled and its concurrency is controlled.
 
+### Parallel Outbox Synchronization (Kevin Hernandez)
+
+The initial eventual connectivity implementation processed the Outbox queue strictly sequentially to preserve the chronological order of user actions. However, this created an innecesary bottleneck causing a server error in one domain to halt the entire synchronization process, delaying independent pending actions like favorites or reviews. To optimize performance, the `OutboxFlusher` was refactored to group pending requests by their `OutboxKind`. Using a `coroutineScope`, the flusher now launches an independent concurrent coroutine for each category. This multithreading approach maintains strict sequential ordering within each specific domain preventing race conditions like deleting a favorite before saving it while allowing different domains to synchronize simultaneously. A thread-safe `Collections.synchronizedSet` and internal `Mutex` locks were introduced to safely aggregate the success and failure counts from the parallel coroutines. This drastically reduces the total synchronization time upon network reconnection and isolates domain-specific network failures, elevating the robustness of the optimistic UI experience. In the screenshot you can see how once the connection is restored the coroutines for the different kinds are sent almost at the same time.
+
+<img width="1623" height="133" alt="image" src="https://github.com/user-attachments/assets/de1634f6-6705-42b3-aa10-f4c180a0c746" />
 
 
 ## Flutter
