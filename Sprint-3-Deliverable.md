@@ -408,6 +408,12 @@ Known limitation: `connectivity_plus` detects whether the phone has a network, n
 # Local Storage Strategies
 
 ## Kotlin
+
+### Home filters (Alejandro Franco)
+
+The filters of Home (active category, “Open now”, “Saved only”, price range and minimum rating) only lived in memory, so they were lost when the app closed and also when the user changed tabs. Strategy: SharedPreferences for the Home filters. The class HomeFilterStore saves them in the campus_eats_home_filters file, following the same convention as SessionStore. The write is asynchronous (edit {} uses apply()), and the minimum rating is saved as text so that no precision is lost with a Float. MainActivity loads the saved state once in savedHome, and HomeView receives it with initialCategory and initialFilters. Every change is saved from a LaunchedEffect and also updates savedHome, so the filters survive a tab change too. If the saved category no longer exists in the catalog, the app goes back to “All”, and when the user logs out homeFilterStore.clear() deletes the filters so the next user does not inherit them.
+
+
 ### Room local database for offline persistence (Jeronimo Vasquez)
 
 I replaced the application's previous SharedPreferences-based storage for structured content with **Room**, which uses a SQLite database on the Android device. This local database is not the same as our shared PostgreSQL database in Supabase. PostgreSQL is the central source of truth accessed through FastAPI, while Room keeps a persistent copy of data that the application can read without an internet connection. The local file is `campus_eats_local.db`.
