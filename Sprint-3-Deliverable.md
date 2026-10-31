@@ -64,7 +64,21 @@ Restaurants from the backend: the Flutter app had the restaurant list written in
 
 <img width="300" alt="Home showing the restaurants that come from GET /restaurants" src="images/camilo-s3-home_backend.png" />
 
+### Juan Felipe Ochoa
 
+Functionality that allows user authentication (from Sprint 2): students register and log in with their institutional email, the backend stores the password only as a bcrypt hash and returns a JWT, and the session is restored when the app starts. In Sprint 3 the login screen also detects when the phone is offline before the user tries to log in (details in Eventual Connectivity).
+
+Functionality that is context aware (from Sprint 2): the Discover screen reads the phone's clock to choose the greeting, the meal moment and "Today's Pick", which is the best rated place that is open right now.
+
+Reviews and crowding in the backend ([PR #30](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/30)): in Sprint 2 the reviews lived in the app's memory and each phone kept its own crowding reports in SharedPreferences, so the same place could show a different level on each screen. I moved both to the FastAPI backend.
+- **Reviews:** each user has one review per restaurant (writing again updates it), and the backend calculates the rating from all the real reviews.
+- **Crowding:** the level shown everywhere is the average of the reports of the last hour, counting only the newest report of each user (at most the 10 newest), so a person who taps "Busy" five times only counts once.
+
+Reviews available offline ([PR #73](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/73), [PR #74](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/74)): the reviews a student already opened are stored in a local SQLite database and kept in an LRU memory cache. The rating summary is calculated in a background isolate (details in Local Storage, Caching and Multi-threading).
+
+Offline-aware views ([PR #75](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/75)): Login, Write review, the crowding report and the rating labels react to the connection before the user acts.
+
+Business questions: the Type 1 question about how long the crowding indicator takes to update ([PR #39](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/39)) and the Type 2 question about how long a student takes to choose a place ([PR #67](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/67), Backend [PR #27](https://github.com/ISIS3510-S1-G15/Backend/pull/27)), both explained in Business Questions.
 
 # Business Questions
 ## Business questions implemented on Sprint 2
@@ -195,6 +209,60 @@ Kai Sushi reported as busy at dinner time: the banner suggests Starbucks, and af
 <img width="300" alt="Map banner: Kai Sushi is busy right now, try Starbucks instead" src="images/camilo-s3-map_busy_alternative_selected.png" />
 <img width="420" alt="Response of GET /analytics/occupancy-alternatives" src="images/camilo-s3-endpoint_alternatives.png" />
 
+### Juan Felipe Ochoa
+#### How long does it take for the real-time occupancy indicator to update after a place reports its status? - Type 1
+
+The crowding indicator is the core of our value proposition, and it is only useful if it is recent. If a student reports that a place is busy and the other phones take ten minutes to show it, the indicator is no longer "real time". This is a Type 1 (app telemetry) question because it measures how the app itself performs, and its answer is for the team: it tells us whether the way the app refreshes the crowding level is fast enough.
+
+How it works in the app: the phone already refreshes the crowding level when the app opens, when the user changes tab, when a restaurant's detail opens and every 30 seconds while that detail stays open. `OccupancyService` remembers the newest report id it has seen for each restaurant. When a refresh brings a newer report than the one the phone had, the app sends `POST /analytics/occupancy-propagation` with the restaurant, the report id, the previous report id, the source of the refresh (`tab_change`, `detail_open`, `detail_poll` or `own_report`) and the milliseconds since the previous refresh. The first load when the app opens is never measured, because it is only the starting point and the time in between would not be a propagation delay.
+
+Analytics pipeline:
+1. **Capture:** the Flutter app detects that a new report reached the phone and sends the event.
+2. **Storage:** FastAPI takes the user from the session token and checks that the report belongs to that restaurant. It saves one row per report that is new for this phone in `occupancy_propagation_events` (Alembic migration `0008`), counting only reports made by other users in the last hour. The time the event arrives is set by the database clock, the same clock that stamped the report, so a wrong phone clock cannot change the result. A unique constraint (user, report) ignores duplicates.
+3. **Processing:** `GET /analytics/occupancy-propagation` joins each event with its report and calculates the seconds between the report and the moment the phone showed it. It returns the average, the median, the 90th percentile and the percentage of updates that arrived within 30 seconds and within 5 minutes, overall and by source.
+4. **Visualization:** the team's Power BI dashboard connects to the PostgreSQL database and calculates the same metrics on demand. There is also a CSV export (`GET /analytics/occupancy-propagation/export`).
+
+```mermaid
+sequenceDiagram
+    actor B as Student B (reports)
+    actor A as Student A (observes)
+    participant AppB as App on phone B
+    participant AppA as App on phone A
+    participant API as FastAPI
+    participant DB as PostgreSQL (Supabase)
+    participant PBI as Power BI
+    B->>AppB: Reports "Busy" at La Puerta
+    AppB->>API: POST /occupancy/reports
+    API->>DB: insert report, created_at from the database clock
+    A->>AppA: Opens the detail, changes tab or waits for the 30 s refresh
+    AppA->>API: GET /occupancy
+    API-->>AppA: crowding level with last_report_id
+    AppA->>AppA: Is this report newer than the one I had?
+    AppA->>API: POST /analytics/occupancy-propagation
+    API->>DB: insert event, seen_at from the database clock
+    PBI->>DB: SQL query on demand (seen_at minus created_at)
+    PBI-->>PBI: average, median, % within 30 s, by source
+```
+
+For example, if updates that come from the detail's 30 second refresh arrive in a few seconds but updates that depend on changing tab take several minutes, the bottleneck is not the backend but how often the other screens refresh. In that case, the team should add a periodic refresh there before adding more features.
+
+📷 [FOTO pbi-bq1.png]
+
+#### How long does it take, on average, for a user to go from opening the app to selecting a place to eat? - Type 2
+
+Students open the app during short breaks between classes, so the time it takes them to decide where to eat is a direct measure of how well the app helps them. If that time is long, the recommendations, filters or crowding information are not making the decision easier. It is a Type 2 question because it is about the user's own experience of choosing a place.
+
+How it works in the app: I reused the same definition of "opening the app" as my Sprint 2 Type 1 question: entering the app after logging in or restoring the session, or coming back from the background after at least 30 seconds. At that moment `PlaceSelectionAnalytics` starts a `Stopwatch`. The first time the user taps "Get directions" after that open, which already means "I decided to go" for the team's other questions, the app sends `POST /analytics/place-selection` with the restaurant, the milliseconds since the open and the meal moment. The duration is measured on the phone with a monotonic clock, so it is not affected if the phone's time changes. If there is no internet, the event waits in the Hive queue, and the duration is still correct because it was measured at the moment of the tap.
+
+Analytics pipeline:
+1. **Capture:** `AppOpenTracker` marks the open and the detail screen sends the first selection.
+2. **Storage:** FastAPI stores it in `place_selection_events` (Alembic migration `0009`), with the user taken from the token. It rejects negative values or durations longer than a day.
+3. **Processing:** `GET /analytics/time-to-selection` returns the average (the answer to the question), the median, the 90th percentile and the percentage of selections within 1 and 5 minutes, overall and by meal moment.
+4. **Visualization:** the team's Power BI dashboard reads the same table on demand. There is also a CSV export with only the internal user id.
+
+📷 [FOTO pbi-bq2.png]
+
+Known limitation: "Get directions" is the best signal the app has for "the student chose a place", but a student who already knows how to get there may decide without tapping it. These sessions are not measured.
 
 # Eventual Connectivity Strategies
 
@@ -269,7 +337,33 @@ For example, a student registers while on campus Wi-Fi, but loses the signal in 
 <img width="300" alt="Completion rate in Profile with airplane mode on" src="images/camilo-s3-profile_rate_offline.png" />
 <img width="300" alt="Map opened in airplane mode after closing the app" src="images/camilo-s3-map_offline_coldstart.png" />
 
+#### Reviews, writing a review, crowding reports and login (Juan Felipe Ochoa)
 
+My views did not detect the connection: without internet, the user filled a form, tapped the button and only saw an error after the 5 second timeout. That is the "unclear behavior" anti-pattern from class. Now each view checks `ConnectivityService.isOnline` (the listener Sofía created) before the user acts, and each one has its own offline behavior instead of a generic message. Login also needed one more change: the connectivity listener only started inside the main app, so I start it in `AuthGate`, and the login screen also knows when there is no connection.
+
+**Reviews list. Strategy: network falling back to cache.** The app always asks the backend for the newest reviews, and every answer is stored in a local SQLite database (cached on network response). Without internet, the screen shows the stored copy with the banner "You're offline. Showing reviews saved on <date>", so the user knows how old the information is. The "Retry" buttons ignore the memory cache and always try the backend.
+
+**Write review. Strategy: network only, with the form kept.** A review has to reach the server to count, so it is not queued. Offline, the form can still be filled, a banner says "You're offline. Your answers stay here: you can send the review when you're back online", and the submit button is disabled with the reason. When the connection returns, the button is enabled again on its own.
+
+**Crowding report. Strategy: network only, on purpose.** A crowding report describes how busy a place is right now. A "Busy" sent 40 minutes later would show other students a situation that already ended, so it is never queued. Offline, the dialog explains this instead of showing the three options, and if the connection comes back while it is open, the options appear.
+
+**Login. Strategy: early detection.** Offline, a banner explains that logging in and creating an account need internet, and the button is disabled until the connection returns. A saved session is still restored offline, as in Sprint 2.
+
+**Ratings on the restaurant cards. Strategy: generic fallback.** If the app starts without internet, the ratings have not been downloaded yet. Before, every card said "New", which means "no reviews" and was false. Now the card shows "—" (unknown) until the ratings load, and "New" only appears when the backend confirms that a place has no reviews.
+
+| Id | Event | System response | Anti-patterns avoided | Caching + retrieving strategy | Storage | Stored data |
+|---|---|---|---|---|---|---|
+| JF-1 | The user opens the reviews of a place without internet | Shows the local copy with the date it was saved | #4 lost content, #3 non-informative message | Network falling back to cache + cached on network response | SQLite (sqflite) | Rows: restaurant meta and reviews |
+| JF-2 | The user writes a review without internet | Keeps the form, disables "Submit" with the reason and enables it again when the connection returns | #7 unavailable after recovery, #8 unclear behavior | Network only | None (form state in memory) | n/a |
+| JF-3 | The user reports the crowding level without internet | Explains why reports need internet and does not queue it | #5 non-existent result notification, #8 unclear behavior | Network only (on purpose) | None | n/a |
+| JF-4 | The user tries to log in without internet | Banner and disabled button, enabled again when the connection returns | #3 non-informative message, #7 unavailable after recovery | Network only (a saved session is restored offline) | flutter_secure_storage (session, by Camilo) | Key-value <String, String> |
+| JF-5 | The app starts without internet and the ratings are not loaded | Shows "—" instead of a false "New" | #4 lost content | Generic fallback | None | n/a |
+
+For example, a student in a classroom with no signal opens the reviews of La Puerta, which they read yesterday. They see them with "saved on Oct 29". They start writing their own review, the button explains that it needs internet, and when they walk out and the phone reconnects, they send it without filling the form again. If they try to report the crowding level from inside the classroom, the app explains why it can't be reported.
+
+📷 [FOTO offline-write-review.png] [FOTO offline-crowding.png] [FOTO offline-login.png]
+
+Known limitation: `connectivity_plus` detects whether the phone has a network, not whether it has internet. On a Wi-Fi network without internet the views look "online", and the previous timeout with a clear message is still the fallback.
 
 # Local Storage Strategies
 
@@ -367,6 +461,27 @@ Home after closing the app and opening it again in airplane mode (the restaurant
 
 <img width="300" alt="Home in airplane mode with the cached restaurant list" src="images/camilo-s3-home_offline.png" />
 
+#### Reviews (Juan Felipe Ochoa)
+
+##### Strategy: sqflite (relational database) for the reviews
+
+Before, the reviews were kept only in memory, so after closing the app a student without internet could not see the reviews of places they had already opened. I created `ReviewsDb` (`lib/services/reviews_db.dart`), a SQLite database with its own file (`reviews_cache.db`) and two tables: `restaurant_reviews_meta`, with the rating, the number of reviews and the time of the last sync, and `reviews`, with one row per review. Each review references its restaurant with a foreign key, and an index on (restaurant, date) returns the reviews already ordered from newest to oldest.
+
+I chose a relational database because the data is structured: one restaurant has many reviews, every review has the same fields, and the app always reads them by restaurant and ordered by date. SharedPreferences works for single values, like the restaurant list Camilo stores, but not for a list that is read and replaced per restaurant. I used a separate file instead of the `LocalDb` of Saved so that the two modules never share migrations.
+
+Three decisions protect the data:
+- Every save runs in **one transaction**: the old copy is deleted and the new one inserted together, so if the app closes in the middle, the phone keeps the previous complete copy instead of half a list.
+- The database is opened only once, even if two screens ask for it at the same time.
+- The reviews include other people's names, so the database is **deleted on logout**, and the next account never sees them.
+
+`read()` returns the same JSON shape the backend sends, so the app reuses `Review.fromJson` and `RatingSummary.fromJson` for the network and for the local copy. The diagram in Caching Strategies shows where this database fits in the order of the levels.
+
+An example would be:
+- The student opens the reviews of Cosechas with internet; the answer is saved in SQLite.
+- They close the app completely.
+- The next day, in airplane mode, they open those reviews again: they appear right away with "You're offline. Showing reviews saved on Oct 29".
+
+📷 [FOTO offline-reviews-saved.png]
 
 # Multi-threading Strategies
 
@@ -444,7 +559,27 @@ It is CPU work and not waiting for the network, so a `Future` alone would still 
 - Each time, the main thread only redraws the pin and the distances, and the isolate calculates the new scores in parallel.
 - When it finishes, the banner updates to "Best match for you: Cosechas · 82% match". The map can still be moved and zoomed the whole time without freezing.
 
+### Reviews summary (Juan Felipe Ochoa)
 
+#### Strategy 1: Isolate to decode and summarize the reviews
+
+The reviews screen shows an average bar for each of the 4 categories and the dietary options most mentioned by reviewers. Before, these numbers were calculated inside `build()`, on the main thread: four loops over every review for the averages and another one for the diets, repeated every time the screen was redrawn. On top of that, the JSON with up to 50 reviews was decoded on the main thread too.
+
+Now `ReviewService` receives the raw JSON text (`ApiClient.getRawJson`) and sends it to a background isolate with `Isolate.run`. The isolate decodes it, builds the `Review` objects and calculates the 4 averages and the top 5 diets in **one pass** over the list. It then returns everything ready to draw. The local SQLite copy goes through the same function in an isolate. The functions that run inside the isolate (`digestReviewsJson` and `digestReviews`, in `lib/services/reviews_digest.dart`) are top-level, because an isolate does not share memory with the main thread: it receives a copy of the text and returns a copy of the result.
+
+#### Strategy 2: Future with async/await for the waiting
+
+The request to the backend and the SQLite reads and writes are not CPU work: the app is only waiting. For them I used `Future` with `async/await`, which keeps the main thread free while waiting, so an isolate there would only add the cost of creating it. The rule I followed is the one from the performance class: CPU work goes to an isolate, and waiting for the network or the disk goes to a Future.
+
+##### Example
+- The student opens the reviews of La Puerta.
+- The main thread sends the request and keeps drawing the screen while it waits (Future).
+- When the answer arrives, the isolate decodes it and calculates the averages and diets.
+- The screen draws the result. If the student scrolls or a badge updates, the averages are not calculated again.
+
+I added tests in `test/reviews_digest_test.dart`, including one that runs the function inside `Isolate.run` and checks that the result is the same.
+
+📷 [FOTO test-digest.png] (optional)
 
 # Caching Strategies
 
@@ -505,6 +640,38 @@ Map after closing the app and opening it in airplane mode:
 
 <img width="300" alt="Map tiles loaded from the disk cache in airplane mode" src="images/camilo-s3-map_offline_coldstart.png" />
 
+### LRU memory cache with a 2 minute TTL for reviews (Juan Felipe Ochoa)
+
+Every time the reviews screen opened, the app asked the backend again, even if the student had seen those same reviews a few seconds earlier. The old memory map also never removed anything. I created `ReviewsMemoryCache` (`lib/services/reviews_memory_cache.dart`), which sits in front of the network and of the SQLite copy.
+
+**Structure.** I reused Sofía's `LruCache`, which is built on a `LinkedHashMap`. Reading an entry moves it to the end as the most recently used. When a new entry arrives and the cache is full, the first one (the least recently used) is removed. Both operations are O(1). Duplicating that class would have made no sense. What is specific to the reviews is what is stored, how much, for how long and when it is invalidated.
+
+**Parameters.**
+- **Key:** the restaurant id, because the reviews are always requested per restaurant.
+- **Capacity: 3.** Each entry holds a whole list of up to 50 reviews, much heavier than a list of search results (Search uses 20). With a 2 minute TTL, the memory only helps while the student goes back and forth between the 2 or 3 places they are comparing, and the persistent copy already lives in SQLite. With the 4 restaurants of the catalog, the eviction can also be seen in practice.
+- **TTL: 2 minutes.** Reviews change slowly, so asking again within 2 minutes wastes data. A longer time would hide new reviews from other students.
+
+**Invalidation.** Only an answer that came from the network counts as fresh: a copy read from SQLite always tries the backend next time. After the user writes a review, and when they tap "Retry", the app skips the cache and asks the backend, so their new review appears immediately.
+
+```mermaid
+flowchart TD
+    A[ReviewsListScreen asks ReviewService.fetch] --> B{Fresh entry in the LRU memory cache?<br/>from the network and less than 2 min old}
+    B -- yes --> H[Show it without any request]
+    B -- no --> C[GET reviews of the restaurant]
+    C -- answer --> D[Isolate.run: decode, averages and diets]
+    D --> E[Save in the LRU cache and in SQLite]
+    E --> H2[Show it]
+    C -- no internet --> F{Any entry in the LRU cache, even expired?}
+    F -- yes --> G[Show it as an offline copy with its date]
+    F -- no --> I{Copy in SQLite?}
+    I -- yes --> J[Isolate.run on the stored rows]
+    J --> G
+    I -- no --> K[Could not load the reviews, with Retry]
+```
+
+For example, a student opens the reviews of Starbucks (the console shows `Reviews cache miss`), goes back and opens them again a minute later (`Reviews cache hit: 1 (1/3)`, no request). If they open four different restaurants and return to the first one, it has been evicted and it is requested again. The behavior is covered by `test/reviews_memory_cache_test.dart` (TTL, eviction order and local copies never counting as fresh).
+
+📷 [FOTO cache-console.png]
 
 # Sprint 2 Corrections
 
@@ -585,3 +752,10 @@ In Sprint 2, each member had to contribute to every type of functionality, and I
 
 ### 3. Encrypted session storage ([#46](https://github.com/ISIS3510-S1-G15/App_Flutter/issues/46))
 In the Sprint 2 wiki we listed as a limitation that the session token was saved without encryption. I moved it to `flutter_secure_storage` and migrated the existing sessions, so nobody had to log in again (details in Local Storage).
+
+
+## Juan Felipe Ochoa
+
+### 2. Contribution to the smart feature functionality 
+The crowding indicator, our smart feature, used to keep the reports on each phone, so every student saw only their own reports, and one person could change the level by tapping the same option many times. I moved the reports to the backend ([PR #30](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/30)). The level is now the average of the reports of the last hour, counting only the newest report of each user (at most 10), and the app shows the same level on every screen. Reports older than an hour are treated as "no data", so the app never shows an old "Busy" as if it were current. I did the same for the ratings: they are now calculated by the backend from the real reviews, with one review per user per restaurant.
+
