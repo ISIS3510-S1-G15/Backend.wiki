@@ -413,6 +413,13 @@ Known limitation: `connectivity_plus` detects whether the phone has a network, n
 
 The filters of Home (active category, “Open now”, “Saved only”, price range and minimum rating) only lived in memory, so they were lost when the app closed and also when the user changed tabs. Strategy: SharedPreferences for the Home filters. The class HomeFilterStore saves them in the campus_eats_home_filters file, following the same convention as SessionStore. The write is asynchronous (edit {} uses apply()), and the minimum rating is saved as text so that no precision is lost with a Float. MainActivity loads the saved state once in savedHome, and HomeView receives it with initialCategory and initialFilters. Every change is saved from a LaunchedEffect and also updates savedHome, so the filters survive a tab change too. If the saved category no longer exists in the catalog, the app goes back to “All”, and when the user logs out homeFilterStore.clear() deletes the filters so the next user does not inherit them.
 
+I chose SharedPreferences because these are a few small values that are always read and replaced together. A Room table would have required a new entity and a database migration for no benefit.
+
+For example, a student sets Home to “Open now” with a minimum rating of 4.0:
+
+The student switches to the Map tab and comes back: the filters are still applied.
+The student closes the app completely and opens it again: Home shows the same category and filters.
+The student logs out and another user logs in: Home starts clean, because the file was cleared.
 
 ### Room local database for offline persistence (Jeronimo Vasquez)
 
