@@ -608,6 +608,10 @@ For example, if the user returns to the app after five minutes, the restaurant c
 
 This policy reduces unnecessary network requests and makes the application responsive even under poor connectivity. It also has limitations: the backend does not currently provide ETag-based conditional responses, so an expired resource is downloaded in full, and the TTL values are constants in the client. The caching report also identifies a possible timing window where a review's freshness marker may be updated before its data has finished being stored in Room; this should be tested and improved if needed.
 
+### Manual Cache Invalidation and State Transparency (Kevin Hernandez)
+
+In order to give users control over the `DocumentCache` and provide transparency regarding data freshness, two complementary strategies were implemented. First, a manual Pull-to-Refresh mechanism was integrated into the `HomeView` using Jetpack Compose Material 3 components. When triggered while online, this mechanism passes a forced flag to the repositories, bypassing the automatic Time-to-Live (TTL) policies to fetch real-time data directly from the backend. Second, to maintain user trust when operating offline, a "last_sync" timestamp is saved in the local Room database upon every successful refresh. If the device loses connection, a warning banner dynamically displays the relative age of the cached data using native DateUtils. To guarantee these UI elements react instantaneously, the network connectivity observer in `MainActivity` was re-engineered. The traditional lifecycle listener was replaced with a `LocalWindowInfo.current.isWindowFocused` effect, and the network validation was upgraded to `NET_CAPABILITY_VALIDATED`. This ensures the application accurately detects actual web connectivity the exact moment the Android notification shade is dismissed, eliminating false positives caused by dead cellular connections.
+
 ## Flutter
 ### LRU cache of search results to skip the isolate on repeated searches (Sofia Alcalá)
 ## Caching – Sofía Alcalá
