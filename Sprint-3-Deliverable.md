@@ -6,7 +6,7 @@
 - [Multi-threading Strategies](#multi---threading-strategies)
 - [Caching Strategies](#caching-strategies)
 - [Sprint 2 Corrections](#sprint-2-corrections)
-- [Application Releases & APKs](#application-releases-&-APKs)
+- [Application Releases & APKs](#application-releases--apks)
 
 # Implemented Features
 
@@ -785,6 +785,8 @@ The dashboard was built in Power BI and connects to the team's PostgreSQL databa
 The crowding indicator, our smart feature, used to keep the reports on each phone, so every student saw only their own reports, and one person could change the level by tapping the same option many times. I moved the reports to the backend ([PR #30](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/30)). The level is now the average of the reports of the last hour, counting only the newest report of each user (at most 10), and the app shows the same level on every screen. Reports older than an hour are treated as "no data", so the app never shows an old "Busy" as if it were current. I did the same for the ratings: they are now calculated by the backend from the real reviews, with one review per user per restaurant.
 
 # Application Releases & APKs
+
+## Kotlin
 
 ## Flutter
 
