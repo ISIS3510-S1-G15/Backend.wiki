@@ -3,7 +3,7 @@
 - [Business Questions](#business-questions)
 - [Eventual Connectivity Strategies](#eventual-connectivity-strategies)
 - [Local Storage Strategies](#local-storage-strategies)
-- [Multi-threading Strategies](#multi---threading-strategies)
+- [Multi-threading Strategies](#multi-threading-strategies)
 - [Caching Strategies](#caching-strategies)
 - [Sprint 2 Corrections](#sprint-2-corrections)
 - [Application Releases & APKs](#application-releases--apks)
