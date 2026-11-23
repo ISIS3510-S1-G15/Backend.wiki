@@ -1,5 +1,6 @@
 # Table of contents
 - [New screens for this Sprint](#New-screens-for-this-Sprint)
+- [List of all functionalities](#List-of-all-functionalities)
 - [Eventual Connectivity Strategies](#eventual-connectivity-strategies)
 - [Local Storage Strategies](#local-storage-strategies)
 - [Multi-threading Strategies](#multi-threading-strategies)
@@ -10,6 +11,10 @@
 # New screens for this Sprint
 * My Reviews: A Screen that shows all the user's reviews if they have written any.
 
+# List of all functionalities
+## Sprint 2
+## Sprint 3
+## Sprint 4
 
 # Eventual Connectivity Strategies
 
