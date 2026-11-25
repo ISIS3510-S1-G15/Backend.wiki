@@ -74,8 +74,6 @@ Each request the main isolate sends is a small list with an id, the name of the 
 The grouping logic itself lives in `lib/utils/history_grouping.dart` as a top-level function that only receives data and returns data, without touching the screen or any shared state. That is what allows it to run inside the worker. Because the screen groups the history asynchronously, it uses a counter so that if the list changes again before an answer arrives, the outdated answer is discarded and only the newest one is shown.
 correctly.
 
-<img width="1398" height="697" alt="image" src="https://github.com/user-attachments/assets/d0d0c6f7-71cf-4229-8512-51f34574d85b" />
-
 
 # Caching Strategies
 
