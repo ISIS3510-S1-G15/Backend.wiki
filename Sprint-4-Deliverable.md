@@ -54,7 +54,7 @@ To avoid a damaged file, the app never writes directly over it. It first writes 
 
 For example, if a student opens Starbucks and Kai Sushi on campus, then loses the connection and closes the app, the next time they open Recently Viewed both restaurants are still there, with the time of the last update, even though the app could not reach the backend. The console shows "Could not load recent views from the backend, using the saved file", which confirms that the list came from the file.
  
-<img width="1368" height="108" alt="image" src="https://github.com/user-attachments/assets/10db1017-9c2a-4c7b-bb48-5591b133133e" />  
+<img width="1368" height="98" alt="image" src="https://github.com/user-attachments/assets/10db1017-9c2a-4c7b-bb48-5591b133133e" />  
 
 <img width="568" height="519" alt="image" src="https://github.com/user-attachments/assets/20e0e7f6-c211-4887-91d0-9614ba23e6c9" />  
 
@@ -73,6 +73,9 @@ The worker lives in `lib/services/history_worker.dart`. The first time it is nee
 Each request the main isolate sends is a small list with an id, the name of the task and its data, for example `[3, 'group', data]`. The worker runs the task (`decode`, `encode` or `group`) and answers with the same id and the result. On the main side, every request waits on a `Completer` saved under its id, so when an answer arrives it is delivered to the request that asked for it, even if several requests are being processed at the same time. To the rest of the app this is hidden behind three simple async functions: `HistoryWorker.decode()`, `HistoryWorker.encode()` and `HistoryWorker.group()`, which the history service and the screen call with `await`.
 The grouping logic itself lives in `lib/utils/history_grouping.dart` as a top-level function that only receives data and returns data, without touching the screen or any shared state. That is what allows it to run inside the worker. Because the screen groups the history asynchronously, it uses a counter so that if the list changes again before an answer arrives, the outdated answer is discarded and only the newest one is shown.
 correctly.
+
+<img width="594" height="24" alt="image" src="https://github.com/user-attachments/assets/1b8d1e21-16ed-440f-bc33-e35a470a8d62" />
+
 
 
 # Caching Strategies
