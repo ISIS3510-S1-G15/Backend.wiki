@@ -34,8 +34,48 @@ In the app, a new `RecentViewsService` keeps the list of recent views. Every tim
 # Eventual Connectivity Strategies
 
 # Local Storage Strategies
+## Viewing history in a file – Sofía Alcalá
+
+For this sprint, I stored the viewing history in a JSON file on the phone. In Sprint 3 I had already used a relational database (sqflite), SharedPreferences and Hive, so this time I used the remaining type of local storage: files.
+
+### What is stored
+The file is called `recent_views.json` and is saved in the app's private documents folder, which I get with the `path_provider` package. Other apps cannot read this folder, and it is kept when the app is closed. The file contains the list of recently viewed restaurants (restaurant id, number of views and time of the last view) and the time of the last sync with the backend. For example:
+
+    {
+      "updated_at": "2026-11-24T17:15:00Z",
+      "items": [
+        {"restaurant_id": "1", "view_count": 5, "last_viewed_at": "2026-11-24T17:10:00Z"}
+      ]
+    }
+
+The file is read only once, the first time the history is needed. When the user opens the Recently Viewed screen, the app first shows the history from the file and then asks the backend for the newest version. If the backend answers, the list on the screen is updated and the file is written again. If there is no connection, the app keeps showing what was in the file, together with the time of the last update, so the user knows how recent it is. The file is also updated every time the user opens a restaurant, removes one from the history or clears it.
+
+To avoid a damaged file, the app never writes directly over it. It first writes the new content to a temporary file and then renames it to `recent_views.json`. Renaming is a single step, so if the app is closed in the middle of a write, the previous file stays complete instead of being left half-written. When the user logs out, the file is deleted, so the next person who uses the same phone never sees someone else's history.
+
+For example, if a student opens Starbucks and Kai Sushi on campus, then loses the connection and closes the app, the next time they open Recently Viewed both restaurants are still there, with the time of the last update, even though the app could not reach the backend. The console shows "Could not load recent views from the backend, using the saved file", which confirms that the list came from the file.
+ 
+<img width="1368" height="108" alt="image" src="https://github.com/user-attachments/assets/10db1017-9c2a-4c7b-bb48-5591b133133e" />  
+
+<img width="568" height="519" alt="image" src="https://github.com/user-attachments/assets/20e0e7f6-c211-4887-91d0-9614ba23e6c9" />  
+
+The history is a small list that is always read and saved as a whole: the app never needs to search for one row or join it with other data, so a relational database would add tables and queries without any benefit. The list also has the same JSON shape that the backend sends, so the app can store it as it is, without converting it into tables or objects. A file is enough for this data, keeps the code simple, and is easy to inspect while debugging.
+
 
 # Multi-threading Strategies
+Long-lived worker isolate – Sofía Alcalá
+For this sprint, the Recently Viewed feature uses a long-lived worker isolate to do its background work. In Sprint 3 I had used `Isolate.run`, which creates a new isolate for one task and destroys it when the task finishes. This time I used a different approach: an isolate that is created once with `Isolate.spawn`, stays alive while the app is open, and receives several tasks through messages.
+
+In Flutter, everything runs by default on the main isolate, which is also the one that draws the screen. The Recently Viewed feature has to do work that is not waiting for the network but real CPU work: turning the history file's text into data when it is read (JSON decoding), turning the data back into text when it is saved (JSON encoding), and sorting and grouping the restaurants into Today, Yesterday and Earlier. This work happens every time the user opens a restaurant, removes one from the history or opens the view. If it ran on the main isolate, a long history could make the screen stutter while the user scrolls or swipes. Moving it to another isolate keeps the main isolate free to draw the screen.
+
+Creating an isolate has a cost since Dart has to start a new thread with its own memory. With `Isolate.run`, that cost is paid on every task. In this feature, the tasks are small and very frequent (opening one restaurant already means updating the list and saving the file), so creating a new isolate each time would cost more than the work itself. A long-lived isolate pays the startup cost only once and is then reused for every task. For example, the console shows "History worker isolate started" only the first time the history is needed; after that, the user can open restaurants, remove items or reopen the view many times, and the message never appears again because the same isolate keeps working.
+
+The worker lives in `lib/services/history_worker.dart`. The first time it is needed, the main isolate creates a `ReceivePort` and starts the worker with `Isolate.spawn`, giving it the port's `SendPort`. The worker creates its own `ReceivePort` and sends its `SendPort` back, so both isolates can send messages to each other. Isolates do not share memory, so they only exchange simple data such as strings, numbers, lists and maps.
+Each request the main isolate sends is a small list with an id, the name of the task and its data, for example `[3, 'group', data]`. The worker runs the task (`decode`, `encode` or `group`) and answers with the same id and the result. On the main side, every request waits on a `Completer` saved under its id, so when an answer arrives it is delivered to the request that asked for it, even if several requests are being processed at the same time. To the rest of the app this is hidden behind three simple async functions: `HistoryWorker.decode()`, `HistoryWorker.encode()` and `HistoryWorker.group()`, which the history service and the screen call with `await`.
+The grouping logic itself lives in `lib/utils/history_grouping.dart` as a top-level function that only receives data and returns data, without touching the screen or any shared state. That is what allows it to run inside the worker. Because the screen groups the history asynchronously, it uses a counter so that if the list changes again before an answer arrives, the outdated answer is discarded and only the newest one is shown.
+correctly.
+
+<img width="1398" height="697" alt="image" src="https://github.com/user-attachments/assets/d0d0c6f7-71cf-4229-8512-51f34574d85b" />
+
 
 # Caching Strategies
 
