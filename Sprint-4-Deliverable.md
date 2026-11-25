@@ -9,8 +9,8 @@
 - [Application Releases & APKs](#application-releases--apks)
 
 # New screens for this Sprint
-* My Reviews: A Screen that shows all the user's reviews if they have written any.
-## New view: Recently Viewed – Sofía Alcalá
+## My Reviews: A Screen that shows all the user's reviews if they have written any.
+## Recently Viewed – Sofía Alcalá
 
 Before this sprint, the "Recently Viewed" section in the Saved screen did not show what the user had actually viewed. It simply listed the first four restaurants that were not saved, in the order of the catalog, so a restaurant the user had opened many times could never appear there. I replaced it with a new view that shows the real history of restaurants the user has opened.
 
