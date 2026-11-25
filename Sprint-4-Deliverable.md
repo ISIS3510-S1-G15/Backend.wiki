@@ -56,7 +56,7 @@ For example, if a student opens Starbucks and Kai Sushi on campus, then loses th
  
 <img width="1368" height="98" alt="image" src="https://github.com/user-attachments/assets/10db1017-9c2a-4c7b-bb48-5591b133133e" />  
 
-<img width="568" height="519" alt="image" src="https://github.com/user-attachments/assets/20e0e7f6-c211-4887-91d0-9614ba23e6c9" />  
+<img width="450" height="411" alt="image" src="https://github.com/user-attachments/assets/20e0e7f6-c211-4887-91d0-9614ba23e6c9" />  
 
 The history is a small list that is always read and saved as a whole: the app never needs to search for one row or join it with other data, so a relational database would add tables and queries without any benefit. The list also has the same JSON shape that the backend sends, so the app can store it as it is, without converting it into tables or objects. A file is enough for this data, keeps the code simple, and is easy to inspect while debugging.
 
