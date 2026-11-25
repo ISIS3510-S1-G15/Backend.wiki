@@ -54,7 +54,7 @@ To avoid a damaged file, the app never writes directly over it. It first writes 
 
 For example, if a student opens Starbucks and Kai Sushi on campus, then loses the connection and closes the app, the next time they open Recently Viewed both restaurants are still there, with the time of the last update, even though the app could not reach the backend. The console shows "Could not load recent views from the backend, using the saved file", which confirms that the list came from the file.
  
-<img width="1368" height="98" alt="image" src="https://github.com/user-attachments/assets/10db1017-9c2a-4c7b-bb48-5591b133133e" />  
+<img width="1368" height="90" alt="image" src="https://github.com/user-attachments/assets/10db1017-9c2a-4c7b-bb48-5591b133133e" />  
 
 <img width="450" height="411" alt="image" src="https://github.com/user-attachments/assets/20e0e7f6-c211-4887-91d0-9614ba23e6c9" />  
 
