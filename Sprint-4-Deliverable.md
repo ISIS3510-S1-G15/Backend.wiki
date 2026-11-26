@@ -1,8 +1,8 @@
 # Table of contents
 - [Value proposition of our app](#Value-proposition-of-our-app)
+- [List of all functionalities](#List-of-all-functionalities)
 - [Micro-optimization strategies](#Micro-optimization-strategies)
 - [New screens for this Sprint](#New-screens-for-this-Sprint)
-- [List of all functionalities](#List-of-all-functionalities)
 - [Eventual Connectivity Strategies](#eventual-connectivity-strategies)
 - [Local Storage Strategies](#local-storage-strategies)
 - [Multi-threading Strategies](#multi-threading-strategies)
@@ -12,25 +12,6 @@
 
 
 # Value proposition of our app
-# Micro-optimization strategies
-# New screens for this Sprint
-## My Reviews: A Screen that shows all the user's reviews if they have written any.
-## Recently Viewed – Sofía Alcalá
-
-Before this sprint, the "Recently Viewed" section in the Saved screen did not show what the user had actually viewed. It simply listed the first four restaurants that were not saved, in the order of the catalog, so a restaurant the user had opened many times could never appear there. I replaced it with a new view that shows the real history of restaurants the user has opened.
-
-### What the user sees
-The view is opened from the Saved screen. At the end of Saved, the "Recently Viewed" section now shows the last four restaurants the user opened, from the most recent to the oldest, and a "See all" button that opens the full view. The full view has a header with a back button, the title "Recently viewed" and a trash icon to clear the whole history (it asks for confirmation first). Below it, the app shows the time of the last update. The restaurants are grouped under Today, Yesterday and Earlier, and each card shows the restaurant's photo, its name, whether it is open or closed right now, its category and location, how many times the user has viewed it and the time of the last visit. For example, a card can read "Starbucks · Open · Café · Plazoleta Lleras · Viewed 5 times · last at 12:10". Tapping a card opens the restaurant's detail, swiping it to the left removes it from the history, and pulling the list down refreshes it. If the user has not opened any restaurant yet, the view shows a message explaining that the places they open will appear there.
-
-The backend already stored every time a user opened a restaurant's detail, because the app sends a `POST /analytics/restaurant-view` event for the Type 3 business question about saved places that are rarely viewed again. What was missing was a way to read those views back. I added three endpoints in a new `recent_views` router:
-- `GET /me/recent-views` groups the user's views by restaurant and returns, for each one, how many times it was viewed and when it was last viewed, ordered from the most recent.
-- `DELETE /me/recent-views/{restaurant_id}` removes one restaurant from the user's history.
-- `DELETE /me/recent-views` clears the whole history.
-
-Removing a restaurant does not delete the rows from the database. Instead, an Alembic migration added a `hidden_at` column to the `restaurant_views` table, and the delete endpoints only mark the user's views as hidden. This way the history disappears for the user, but the business question that analyzes the same table keeps all its data. I also added backend tests that check the grouping and order of the history, that removing and clearing hide the views without affecting the analytics, and that the endpoints require a session.
-
-In the app, a new `RecentViewsService` keeps the list of recent views. Every time the detail screen opens, it calls `RecentViewsService.recordView()`, which moves that restaurant to the top of the list and sends the view to the backend. The new `RecentlyViewedScreen` listens to that list, groups it by day and joins each item with the restaurant catalog to show its name, photo and opening state. The Saved screen reads the same list for its "Recently Viewed" section, so both always show the same history.
-
 # List of all functionalities
 
 ## Functionalities and design details – Sofía Alcalá
@@ -125,6 +106,25 @@ All three views show a banner with a specific message about what the user can st
 | Where | Strategy | Why |
 |---|---|---|
 | Recently Viewed history | Time-based cache (TTL, 2 minutes) with shared requests | The history is requested when the app opens, when the view opens and from Saved. Within two minutes the same answer is reused and no request is sent, and two simultaneous requests share one call. Pulling the list down forces a refresh, and the cache is skipped while there are pending offline changes. |
+# Micro-optimization strategies
+# New screens for this Sprint
+## My Reviews: A Screen that shows all the user's reviews if they have written any.
+## Recently Viewed – Sofía Alcalá
+
+Before this sprint, the "Recently Viewed" section in the Saved screen did not show what the user had actually viewed. It simply listed the first four restaurants that were not saved, in the order of the catalog, so a restaurant the user had opened many times could never appear there. I replaced it with a new view that shows the real history of restaurants the user has opened.
+
+### What the user sees
+The view is opened from the Saved screen. At the end of Saved, the "Recently Viewed" section now shows the last four restaurants the user opened, from the most recent to the oldest, and a "See all" button that opens the full view. The full view has a header with a back button, the title "Recently viewed" and a trash icon to clear the whole history (it asks for confirmation first). Below it, the app shows the time of the last update. The restaurants are grouped under Today, Yesterday and Earlier, and each card shows the restaurant's photo, its name, whether it is open or closed right now, its category and location, how many times the user has viewed it and the time of the last visit. For example, a card can read "Starbucks · Open · Café · Plazoleta Lleras · Viewed 5 times · last at 12:10". Tapping a card opens the restaurant's detail, swiping it to the left removes it from the history, and pulling the list down refreshes it. If the user has not opened any restaurant yet, the view shows a message explaining that the places they open will appear there.
+
+The backend already stored every time a user opened a restaurant's detail, because the app sends a `POST /analytics/restaurant-view` event for the Type 3 business question about saved places that are rarely viewed again. What was missing was a way to read those views back. I added three endpoints in a new `recent_views` router:
+- `GET /me/recent-views` groups the user's views by restaurant and returns, for each one, how many times it was viewed and when it was last viewed, ordered from the most recent.
+- `DELETE /me/recent-views/{restaurant_id}` removes one restaurant from the user's history.
+- `DELETE /me/recent-views` clears the whole history.
+
+Removing a restaurant does not delete the rows from the database. Instead, an Alembic migration added a `hidden_at` column to the `restaurant_views` table, and the delete endpoints only mark the user's views as hidden. This way the history disappears for the user, but the business question that analyzes the same table keeps all its data. I also added backend tests that check the grouping and order of the history, that removing and clearing hide the views without affecting the analytics, and that the endpoints require a session.
+
+In the app, a new `RecentViewsService` keeps the list of recent views. Every time the detail screen opens, it calls `RecentViewsService.recordView()`, which moves that restaurant to the top of the list and sends the view to the backend. The new `RecentlyViewedScreen` listens to that list, groups it by day and joins each item with the restaurant catalog to show its name, photo and opening state. The Saved screen reads the same list for its "Recently Viewed" section, so both always show the same history.
+
 
 # Eventual Connectivity Strategies
 ## Recently Viewed offline – Sofía Alcalá
