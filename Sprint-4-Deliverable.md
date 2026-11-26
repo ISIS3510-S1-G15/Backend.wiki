@@ -436,9 +436,9 @@ Before, the list was built with `ListView(children: ...)`, which creates every r
 | 2 | 942.46 ms | 522.35 ms | 351.39 ms | 1.29 ms |
 | 3 | 885.17 ms | 514.85 ms | 350.09 ms | 1.39 ms |
 
-<img width="436" height="1000" alt="image" src="https://github.com/user-attachments/assets/d28af062-1c94-4472-85ed-e396527e12a4" />
-<img width="436" height="1000" alt="image" src="https://github.com/user-attachments/assets/bb4301e9-9dd7-4a45-b45a-a8dba59423e8" />
-<img width="436" height="1000" alt="image" src="https://github.com/user-attachments/assets/83bf3603-db42-464f-a18d-feafef737d21" />
+<img width="305" height="700" alt="image" src="https://github.com/user-attachments/assets/d28af062-1c94-4472-85ed-e396527e12a4" />
+<img width="305" height="700" alt="image" src="https://github.com/user-attachments/assets/bb4301e9-9dd7-4a45-b45a-a8dba59423e8" />
+<img width="305" height="700" alt="image" src="https://github.com/user-attachments/assets/83bf3603-db42-464f-a18d-feafef737d21" />
 
 
 The DevTools CPU Profiler shows the same result. In the same recording, `searchBefore` used 48.41% of the recorded CPU time and `searchAfter` used 30.01%, about 38% less for the same searches.
