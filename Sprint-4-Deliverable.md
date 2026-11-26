@@ -1,17 +1,19 @@
 # Table of contents
 - [Value proposition of our app](#Value-proposition-of-our-app)
 - [List of all functionalities](#List-of-all-functionalities)
-- [Micro-optimization strategies](#Micro-optimization-strategies)
 - [New screens for this Sprint](#New-screens-for-this-Sprint)
 - [Eventual Connectivity Strategies](#eventual-connectivity-strategies)
 - [Local Storage Strategies](#local-storage-strategies)
 - [Multi-threading Strategies](#multi-threading-strategies)
 - [Caching Strategies](#caching-strategies)
+- [Micro-optimization strategies](#Micro-optimization-strategies)
 - [Sprint 3 Corrections](#sprint-3-corrections)
 - [Application Releases & APKs](#application-releases--apks)
 
-
+---
 # Value proposition of our app
+
+---
 # List of all functionalities
 
 ## Functionalities and design details – Sofía Alcalá
@@ -106,7 +108,8 @@ All three views show a banner with a specific message about what the user can st
 | Where | Strategy | Why |
 |---|---|---|
 | Recently Viewed history | Time-based cache (TTL, 2 minutes) with shared requests | The history is requested when the app opens, when the view opens and from Saved. Within two minutes the same answer is reused and no request is sent, and two simultaneous requests share one call. Pulling the list down forces a refresh, and the cache is skipped while there are pending offline changes. |
-# Micro-optimization strategies
+
+---
 # New screens for this Sprint
 ## My Reviews: A Screen that shows all the user's reviews if they have written any.
 ## Recently Viewed – Sofía Alcalá
@@ -125,7 +128,7 @@ Removing a restaurant does not delete the rows from the database. Instead, an Al
 
 In the app, a new `RecentViewsService` keeps the list of recent views. Every time the detail screen opens, it calls `RecentViewsService.recordView()`, which moves that restaurant to the top of the list and sends the view to the backend. The new `RecentlyViewedScreen` listens to that list, groups it by day and joins each item with the restaurant catalog to show its name, photo and opening state. The Saved screen reads the same list for its "Recently Viewed" section, so both always show the same history.
 
-
+---
 # Eventual Connectivity Strategies
 ## Recently Viewed offline – Sofía Alcalá
 
@@ -145,6 +148,7 @@ The app listens to the connectivity Stream of the `ConnectivityService` that the
 
 <img width="583" height="597" alt="image" src="https://github.com/user-attachments/assets/731c665e-a547-41b8-a9bb-f2b44b3b21d5" />
 
+---
 # Local Storage Strategies
 ## Viewing history in a file – Sofía Alcalá
 
@@ -172,7 +176,7 @@ For example, if a student opens Starbucks and Kai Sushi on campus, then loses th
 
 The history is a small list that is always read and saved as a whole: the app never needs to search for one row or join it with other data, so a relational database would add tables and queries without any benefit. The list also has the same JSON shape that the backend sends, so the app can store it as it is, without converting it into tables or objects. A file is enough for this data, keeps the code simple, and is easy to inspect while debugging.
 
-
+---
 # Multi-threading Strategies
 Long-lived worker isolate – Sofía Alcalá
 For this sprint, the Recently Viewed feature uses a long-lived worker isolate to do its background work. In Sprint 3 I had used `Isolate.run`, which creates a new isolate for one task and destroys it when the task finishes. This time I used a different approach: an isolate that is created once with `Isolate.spawn`, stays alive while the app is open, and receives several tasks through messages.
@@ -188,8 +192,7 @@ correctly.
 
 <img width="594" height="24" alt="image" src="https://github.com/user-attachments/assets/1b8d1e21-16ed-440f-bc33-e35a470a8d62" />
 
-
-
+---
 # Caching Strategies
 ## Time-based cache for the viewing history – Sofía Alcalá
 
@@ -209,7 +212,10 @@ The time needed to be long enough to avoid repeated requests while the user move
 
 <img width="699" height="46" alt="image" src="https://github.com/user-attachments/assets/55db6f57-1ee2-4b26-8d98-b29495fae68c" />
 
+---
+# Micro-optimization strategies
 
+---
 # Sprint 3 Corrections
 ## Business questions
 
@@ -221,5 +227,5 @@ In the analytics pipeline, the Flutter app captures the saves and detail views, 
 
 <img width="707" height="383" alt="image" src="https://github.com/user-attachments/assets/a36ab20d-e622-4295-9f75-6e076a767b69" />
 
-
+---
 # Application Releases & APKs
