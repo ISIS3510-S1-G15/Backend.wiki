@@ -1,4 +1,6 @@
 # Table of contents
+- [Value proposition of our app](#Value-proposition-of-our-app)
+- [Micro-optimization strategies](#Micro-optimization-strategies)
 - [New screens for this Sprint](#New-screens-for-this-Sprint)
 - [List of all functionalities](#List-of-all-functionalities)
 - [Eventual Connectivity Strategies](#eventual-connectivity-strategies)
@@ -8,6 +10,9 @@
 - [Sprint 3 Corrections](#sprint-3-corrections)
 - [Application Releases & APKs](#application-releases--apks)
 
+
+# Value proposition of our app
+# Micro-optimization strategies
 # New screens for this Sprint
 ## My Reviews: A Screen that shows all the user's reviews if they have written any.
 ## Recently Viewed – Sofía Alcalá
