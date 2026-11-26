@@ -398,8 +398,7 @@ The restaurant photos also use a cache: memory first, then disk, then network (e
 
 **Result.** Each isolate costs the same, but now there are three times fewer, so the Map does a third of the background work for the same result on the screen, which means less CPU, battery and memory (fewer GC events) while walking. With the GPS sending a position about every 5 seconds and an isolate taking about 9 ms, no result was discarded in either run, so the measurable gain of this change is the reduction of work, while the `CoalescingRunner` guarantees the banner updates even on a slower phone or a faster GPS.
 
-## Sofia Alcalá
-Micro-optimizations – Sofía Alcalá
+## Search and Recently Viewed – Sofía Alcalá
 
 I applied three micro-optimizations to my own code in the Search and Recently Viewed screens. They follow the strategies seen in class: avoid creating unnecessary objects inside loops and while drawing the screen, avoid repeating the same lookup many times (like `findViewById` in Android), use indexed loops, and use lists that only build the items on screen. To prove their impact, I measured the old and the new version with Flutter DevTools on a real device.
 
@@ -409,12 +408,12 @@ I ran it on a real phone in profile mode (`flutter run --profile -t profiling/ma
 
 Before, every search converted the name, category, location and every tag of every restaurant to lowercase before comparing them with the text. Each `toLowerCase()` creates a new string, so a single search over 2,000 restaurants created thousands of strings that were thrown away right after, and this happened again on every search even though the restaurants had not changed.
 
-<img width="1188" height="843" alt="image" src="https://github.com/user-attachments/assets/a4a43293-0507-4554-a970-c23af5811bd8" />
+<img width="650" height="500" alt="image" src="https://github.com/user-attachments/assets/a4a43293-0507-4554-a970-c23af5811bd8" />
 
 Now the lowercase version of each restaurant's fields is built only once, when a new list of restaurants arrives, and kept as a search index. Each search only lowercases the text the user typed and compares it with the index, using an indexed loop that stops at the first field that matches. No new strings are created inside the loop.
 
-<img width="1195" height="762" alt="image" src="https://github.com/user-attachments/assets/2bc1f93f-4301-472a-9d89-f5448e7fc20f" />
-<img width="1504" height="640" alt="image" src="https://github.com/user-attachments/assets/47815916-f7a3-45a0-831a-b4eb3c5182d0" />
+<img width="750" height="500" alt="image" src="https://github.com/user-attachments/assets/2bc1f93f-4301-472a-9d89-f5448e7fc20f" />
+<img width="1175" height="500" alt="image" src="https://github.com/user-attachments/assets/47815916-f7a3-45a0-831a-b4eb3c5182d0" />
 
 ### 2. Recently Viewed: id map and rows prepared once
 Before, every time the Recently Viewed list was drawn, each row turned its data back into a `RecentView` object and searched for its restaurant by going through the whole catalog one by one. It did this search twice per row, so with 200 rows and 2,000 restaurants, each redraw could compare hundreds of thousands of ids.
@@ -437,9 +436,9 @@ Before, the list was built with `ListView(children: ...)`, which creates every r
 | 2 | 942.46 ms | 522.35 ms | 351.39 ms | 1.29 ms |
 | 3 | 885.17 ms | 514.85 ms | 350.09 ms | 1.39 ms |
 
-<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/d28af062-1c94-4472-85ed-e396527e12a4" />
-<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/bb4301e9-9dd7-4a45-b45a-a8dba59423e8" />
-<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/83bf3603-db42-464f-a18d-feafef737d21" />
+<img width="436" height="1000" alt="image" src="https://github.com/user-attachments/assets/d28af062-1c94-4472-85ed-e396527e12a4" />
+<img width="436" height="1000" alt="image" src="https://github.com/user-attachments/assets/bb4301e9-9dd7-4a45-b45a-a8dba59423e8" />
+<img width="436" height="1000" alt="image" src="https://github.com/user-attachments/assets/83bf3603-db42-464f-a18d-feafef737d21" />
 
 
 The DevTools CPU Profiler shows the same result. In the same recording, `searchBefore` used 48.41% of the recorded CPU time and `searchAfter` used 30.01%, about 38% less for the same searches.
