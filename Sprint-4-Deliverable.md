@@ -436,5 +436,13 @@ With the data in the database, 83 recommendations were shown and 33 ended in a d
 
 <img width="300" alt="Cosechas photo loaded from image_url" src="images/camilo-s4-cosechas_photo.png" />
 
+### Kevin Hernandez
+* Fixed a bug where the app would crash when accesing the Map View due to incorrect configuration of OSM
+* Fixed a bug causing the Log In and Sign In screens to not be scrollable when they should be
+* Updated TTL for Reviews, Occupancy and Review Summaries for them to reflect real life better
+* Changed the cache general configuration to be Network first, fall back to cache so that it uses cached data as long as its TTL is current or unable to fetch from the backend.
+* I was in charge of consolidating the design between the two apps in the Kotlin project
+
+ 
 ---
 # Application Releases & APKs
