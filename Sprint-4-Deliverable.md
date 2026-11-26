@@ -109,6 +109,96 @@ All three views show a banner with a specific message about what the user can st
 |---|---|---|
 | Recently Viewed history | Time-based cache (TTL, 2 minutes) with shared requests | The history is requested when the app opens, when the view opens and from Saved. Within two minutes the same answer is reused and no request is sent, and two simultaneous requests share one call. Pulling the list down forces a refresh, and the cache is skipped while there are pending offline changes. |
 
+## Functionalities and design details – Camilo Tellez
+
+### a. Features
+
+#### Sprint 2
+| Feature | Category | Description |
+|---|---|---|
+| Food preferences survey (onboarding) | Answers a Type 2 BQ | After registering, the user answers a short survey (cuisines, dietary restrictions, budget, foods they don't like and priorities). Every start, step and completion is sent to the backend to measure the completion rate. |
+| Map with the user's position | Uses a sensor (GPS) | The Map shows the campus restaurants, the user's live position and the distance and walking time to each place. |
+
+#### Sprint 3
+| Feature | Category | Description |
+|---|---|---|
+| Personalized match score on the Map | Smart feature | Every restaurant gets a 0–100% match from the survey answers, the distance, the rating and the wait time, and the banner recommends the best match. |
+| Busy-place alternative | Answers a Type 5 BQ | When the recommended place is busy, the Map suggests another place, and the backend measures whether users follow the suggestion. |
+| Context-aware recommendation | Context aware | The recommendation changes with the meal moment, the GPS position and the crowding of each place. |
+| Encrypted session | Authentication | The session token is stored with `flutter_secure_storage` instead of plain SharedPreferences. |
+| Restaurants from the backend | External services | `RestaurantService` loads `GET /restaurants`, so Flutter and Kotlin show the same data and IDs. |
+
+#### Sprint 4
+| Feature | Description |
+|---|---|
+| Top Ranking (new view, mirror of the Kotlin screen) | Ranks the restaurants by Overall, Taste, Service, Value or Less crowded, for this month or all time, with medals for the top 3 and ▲/▼ arrows that show how each place moved since the last ranking. It is opened with the trophy button next to the avatar in Discover, in the same place as in the Kotlin app. Same rules as Kotlin: Bayesian smoothing with a weight of 3 reviews, a 30-day window with the older places listed after the recent ones, and Less crowded = 6 − the average crowding level (3 when there are no reports). |
+| Restaurant photos from the backend (Sprint 3 correction) | The Cosechas photo never loaded in Flutter because the app ignored `image_url`. Now every screen uses one `RestaurantImage` widget that reads `image_url` and keeps the photo on disk. |
+| Map and restaurant list offline (Sprint 3 correction) | The Map explains what still works offline, shows how old the restaurant list is and reloads it by itself when the connection returns. |
+
+### b. Business questions
+
+| BQ | Author | Type | Sprint | Rationale |
+|---|---|---|---|---|
+| What percentage of users complete the food preferences survey during onboarding? | Camilo Tellez | 2 | 2 | If few users finish the survey, the match score has no data to personalize the Map, so the survey should be shortened. |
+| How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place? | Camilo Tellez | 5 | 3 (dashboard connected to the database in 4) | Shows whether the busy-place suggestion of the Map really changes where students go, so the team knows if the feature is worth keeping. |
+
+### c. Eventual connectivity
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Onboarding survey events | Save locally and send later (Hive queue) | Events made offline reach the backend later, so the completion rate is not lower than the real one. |
+| Completion rate banner | Network falling back to cache | Shows the last downloaded rate with "Offline · last updated X ago". |
+| Map | Cached restaurant list + 7-day tile cache | The campus and the restaurants still show without internet. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Top Ranking | Cache then network + queued refresh | The last ranking saved in SQLite shows instantly, also offline, with its time. Tapping refresh offline queues the refresh and it runs when the connection returns. |
+| Map and restaurant list (correction) | Cache then network + automatic reload | A specific offline message with the age of the data, an empty state instead of a blank list, and the list reloads when the phone is back online. |
+| Restaurant photos (correction) | Cache falling back to network | After the first download the photo is read from disk, so it shows offline. |
+
+### d. Local storage
+
+#### Sprint 3
+| Storage | What | Why |
+|---|---|---|
+| flutter_secure_storage | Session token and user | The only sensitive data, encrypted with the Android Keystore. |
+| SharedPreferences | Restaurant list and completion rate | Single values always read and replaced as a whole. |
+
+#### Sprint 4
+| Storage | What | Why |
+|---|---|---|
+| sqflite (relational database, `ranking.db`) | Every computed ranking (current and previous version) | Rows with the same columns, read with a WHERE by criterion and window and replaced in a transaction. The previous version is what the ▲/▼ arrows compare against. |
+| Files (app support folder) | Restaurant photos downloaded from `image_url` | Binary data, one file per photo. |
+
+### e. Multi-threading
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Map match score | Isolate (`Isolate.run`) | Reading every menu for each restaurant is CPU work, so it runs outside the UI thread. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Top Ranking computation | Isolate (`Isolate.run`) with a `TimelineTask` | Averaging and sorting all reviews for 5 criteria runs in one background run and shows up in DevTools. |
+| Top Ranking refresh | Futures with handlers (`.then` / `.catchError`) + async/await + `Future.wait` | Restaurants, rating summaries and the reviews of every restaurant are downloaded at the same time, and one failing restaurant does not cancel the others. |
+| Map isolate (correction) | `CoalescingRunner` + 50 m throttle | Only one match isolate runs at a time and new GPS positions never discard a result forever. |
+
+### f. Caching
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Map tiles | Disk cache with a 7-day fresh age (50 MB) | The campus rarely changes, and the Map works offline. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Top Ranking | LRU cache in memory (`LinkedHashMap`, 10 entries) + 30-minute TTL | Switching criteria or windows never recomputes the same ranking, and the data is refreshed after 30 minutes. |
+| Restaurant photos | Two-level cache: memory, then disk, then network | Each photo is downloaded once and parallel requests share one download. |
+
 ---
 # New screens for this Sprint
 ## My Reviews: A Screen that shows all the user's reviews if they have written any.
@@ -127,6 +217,25 @@ The backend already stored every time a user opened a restaurant's detail, becau
 Removing a restaurant does not delete the rows from the database. Instead, an Alembic migration added a `hidden_at` column to the `restaurant_views` table, and the delete endpoints only mark the user's views as hidden. This way the history disappears for the user, but the business question that analyzes the same table keeps all its data. I also added backend tests that check the grouping and order of the history, that removing and clearing hide the views without affecting the analytics, and that the endpoints require a session.
 
 In the app, a new `RecentViewsService` keeps the list of recent views. Every time the detail screen opens, it calls `RecentViewsService.recordView()`, which moves that restaurant to the top of the list and sends the view to the backend. The new `RecentlyViewedScreen` listens to that list, groups it by day and joins each item with the restaurant catalog to show its name, photo and opening state. The Saved screen reads the same list for its "Recently Viewed" section, so both always show the same history.
+
+## Top Ranking – Camilo Tellez
+
+Top Ranking is the Flutter mirror of the screen Jerónimo built in the Kotlin app. Both apps use the same rules, the same criteria and the button in the same place, and I ported the Kotlin unit tests to Dart (`test/ranking_test.dart`) so both apps are checked to rank in the same order.
+
+### What the user sees
+The screen is opened with the orange trophy button next to the avatar in Discover. At the top there are two rows of pills: the criterion (Overall, Taste, Service, Value, Less crowded) and the time window (This month, All time). Below them, a line tells the user how fresh the ranking is ("Updated 11:13 AM"). Each card shows the position (gold, silver and bronze medals for the top 3), the restaurant's photo, a bar with its score, the score and how many ratings it is based on, for example "Cosechas · 3.92 · 16 ratings". When a place went up or down since the previous ranking, a green ▲ or red ▼ shows how many positions it moved. Tapping a card opens the restaurant's detail.
+
+<img width="300" alt="Trophy button next to the avatar in Discover" src="images/camilo-s4-home_ranking_button.png" />
+<img width="300" alt="Top Ranking, Overall, this month" src="images/camilo-s4-ranking_online.png" />
+
+### How the ranking is calculated
+- **Bayesian smoothing.** The average of each place is pulled toward the global average with a weight of 3 reviews: `score = n/(n+3) · average + 3/(n+3) · global average`. This way a place with a single 5-star review does not beat a place with ten 5-star reviews.
+- **This month.** Only reviews from the last 30 days count. Places without recent reviews are still listed after the others, using all their reviews, so the list is never empty at the start of a month.
+- **Less crowded.** The crowding reports (backend levels 0/1/2, mapped to 1/3/5 like Kotlin) are averaged and turned into `6 − average`, so emptier places get higher scores. A place with no reports gets the neutral value 3.
+- **Overall without downloaded reviews.** The rating summary of the place is used, same as the Kotlin `applyRatingSummaries`.
+
+### How it is built
+The screen never talks to the backend, the database or the isolate directly. It asks `RankingRepository` (Repository pattern, `lib/ranking/ranking_repository.dart`), which decides where each ranking comes from: first the last ranking saved in SQLite (instant, also offline), then the memory LRU cache, and only on a miss the isolate. The ranking logic lives in `RankingEngine` as pure functions, so it can run in an isolate and be unit tested. The data comes read-only from the services of my teammates (`ReviewService` and `OccupancyService`), so the ranking uses exactly the same reviews and crowding reports the rest of the app shows.
 
 ---
 # Eventual Connectivity Strategies
@@ -147,6 +256,18 @@ Because the queue is stored in the file, the pending changes survive if the user
 The app listens to the connectivity Stream of the `ConnectivityService` that the rest of my views already use. When the connection returns, it waits three seconds and asks for the history again, skipping the two-minute cache on purpose so the user does not keep seeing data from before going offline. Before downloading the list, it sends the pending changes to the backend in the same order they were made. The order matters: if the app downloaded the list first, the backend's version would overwrite the changes that had not been sent yet. If the backend rejects a change because it is no longer valid, that change is discarded so it does not block the rest of the queue. If the request fails because there is still no connection, the queue stays as it is for the next try. For example, once airplane mode is turned off, the banner and the counter disappear, the backend already has Cosechas as viewed and Kai Sushi as removed, and "Updated at" shows the new time, 21:56.
 
 <img width="488" height="500" alt="image" src="https://github.com/user-attachments/assets/731c665e-a547-41b8-a9bb-f2b44b3b21d5" />
+
+## Top Ranking offline – Camilo Tellez
+
+**Strategy: cache then network, plus a queued refresh.** The ranking is always shown from the last version saved on the phone first, and then updated from the network when possible.
+
+When the screen opens, `RankingRepository.snapshot()` reads the last ranking saved in SQLite and the screen shows it immediately, without waiting for any request. Then, if the phone is online and the data is older than 30 minutes, the app downloads restaurants, ratings and reviews again and recomputes the ranking. Without internet, the saved ranking stays on the screen with a specific message instead of a generic error: "Offline · showing saved ranking from 11:13 AM", so the user knows how old it is.
+
+If the user taps refresh while offline, the request is not lost and does not show an error. The screen says "Refresh queued · it will update when you're back online". The screen listens to the connectivity of `ConnectivityService.isOnline` (the same Stream Sofía's views use), and when the connection returns it runs the queued refresh by itself and the message changes back to "Updated …". If the user opens the screen offline for the first time, before any ranking was saved, it shows "You're offline and there is no saved data to rank" instead of an empty list.
+
+For example, a student checks the ranking at 11:13 with internet. Later, in a classroom without signal, they open it again: the same ranking appears instantly. They tap refresh and see "Refresh queued". When the phone connects to the campus Wi-Fi, the ranking reloads without touching anything.
+
+<img width="300" alt="Top Ranking offline: refresh queued" src="images/camilo-s4-ranking_offline_queued.png" />
 
 ---
 # Local Storage Strategies
@@ -176,6 +297,18 @@ For example, if a student opens Starbucks and Kai Sushi on campus, then loses th
 
 The history is a small list that is always read and saved as a whole: the app never needs to search for one row or join it with other data, so a relational database would add tables and queries without any benefit. The list also has the same JSON shape that the backend sends, so the app can store it as it is, without converting it into tables or objects. A file is enough for this data, keeps the code simple, and is easy to inspect while debugging.
 
+## Rankings in a relational database – Camilo Tellez
+
+**Strategy: relational database (sqflite).** Every computed ranking is saved in `ranking.db` (`lib/ranking/ranking_db.dart`). In Sprint 3 I used `flutter_secure_storage` and SharedPreferences, so this time I used a relational database.
+
+The table `ranking_rows(criterion, time_window, slot, position, restaurant_id, score, review_count, computed_at)` has one row per restaurant per ranking. `slot` is 0 for the current ranking and 1 for the previous one. A second table, `ranking_meta`, stores the time of the last successful refresh, which is what the 30-minute TTL is checked against.
+
+The data is relational: many rows with the same columns, always read by criterion and window and ordered by position, which is exactly a `SELECT … WHERE criterion = ? AND time_window = ? ORDER BY position`. When a new ranking has a different order, it is saved in one transaction that moves the current ranking to the previous slot and writes the new one, so if the app is closed in the middle the database never has half a ranking. The ranking is only written when the order changes, so the previous version always holds the last different order, which is what the ▲/▼ arrows compare against. SharedPreferences would force me to read and rewrite the whole JSON of all ten rankings to change one, and could not keep both versions in a clean way.
+
+For example, Cosechas was 2nd yesterday and today new reviews move it to 1st. The new order is saved in slot 0, yesterday's order goes to slot 1, and the card of Cosechas shows "▲ 1". If the student opens the screen offline tomorrow, both versions are still in the database, so the ranking and its arrows show the same.
+
+The photos downloaded from `image_url` are stored as files in the app support folder (explained in the Sprint 3 corrections).
+
 ---
 # Multi-threading Strategies
 ## Long-lived worker isolate – Sofía Alcalá
@@ -191,6 +324,16 @@ The grouping logic itself lives in `lib/utils/history_grouping.dart` as a top-le
 correctly.
 
 <img width="594" height="24" alt="image" src="https://github.com/user-attachments/assets/1b8d1e21-16ed-440f-bc33-e35a470a8d62" />
+
+## Top Ranking: isolate and parallel downloads – Camilo Tellez
+
+### Strategy 1: Isolate (`Isolate.run`) to compute the rankings
+Computing a ranking means grouping every review by restaurant, averaging the right category, smoothing the score and sorting the list, for 5 criteria. It is CPU work, not waiting, so a Future alone would still run it on the UI thread. `RankingEngine.computeAllInBackground` sends a copy of the data (`RankingInputs`, only plain values) to `Isolate.run`, which computes **all 5 criteria in one run** and returns them. Doing all of them at once means that switching between pills afterwards is answered from the cache and never starts another isolate. The run is wrapped in a `TimelineTask` called `RankingEngine.computeAll`, so it can be seen in the DevTools timeline. A test checks that the isolate returns exactly the same ranking as the main thread.
+
+### Strategy 2: Futures with handlers, async/await and `Future.wait`
+To refresh, the repository needs the restaurant list, the rating summaries and the reviews of every restaurant. Requesting them one after another would add the time of every request. `refreshSources()` starts all of them at the same time with `Future.wait`, and the method itself is `async` and waits for the result with `await`. Each review request has its own handlers: `.then` counts the restaurants that really answered from the network (not from their offline copy), and `.catchError` logs the failure of that one restaurant without cancelling the others. If at least one restaurant answered, the time of the refresh is saved for the TTL. This way, if one restaurant fails, the ranking is still computed with the rest instead of showing an error.
+
+For example, with 4 restaurants the logs show "Ranking: refresh done, 4/4 restaurants answered" followed by "cache=MISS … compute=…ms" the first time, and "cache=HIT" when the user switches to Taste and back.
 
 ---
 # Caching Strategies
@@ -212,8 +355,48 @@ The time needed to be long enough to avoid repeated requests while the user move
 
 <img width="699" height="46" alt="image" src="https://github.com/user-attachments/assets/55db6f57-1ee2-4b26-8d98-b29495fae68c" />
 
+## LRU cache of rankings – Camilo Tellez
+
+**Strategy: LRU (Least Recently Used) cache in memory, with a 30-minute TTL for the data.** `RankingCache` (`lib/ranking/ranking_cache.dart`) is the same structure as the Kotlin `RankingCache`.
+
+**Structure.** It is a `LinkedHashMap`, which keeps the keys in insertion order. Every `get` of an existing key removes it and inserts it again, so the most recently used ranking is always last and the least recently used is first. When a `put` goes over the limit, the first key is evicted. `get`, `put` and eviction are O(1).
+
+**Parameters.**
+- **10 entries.** There are 5 criteria × 2 windows = 10 rankings for the current data, so the whole screen fits and switching pills back and forth never recomputes, while memory stays small.
+- **Key = criterion | window | fingerprint of the data.** The fingerprint is a hash of the reviews, ratings and crowding reports. When any of them changes, the key changes, so an old ranking is never returned: it is simply a miss, and the LRU evicts it later. This avoids invalidating entries by hand.
+- **30-minute TTL.** Reviews and crowding change during the day, so after 30 minutes the data is downloaded again when the screen opens online. Inside that time, opening the screen does not send any request.
+- **Hits and misses are counted** and printed in the logs, so the effect can be checked.
+
+For example, the student opens Top Ranking (miss: the isolate computes the 10 rankings and they are cached), taps Taste, Service and back to Overall (3 hits, no isolate, no request). If someone writes a new review, the fingerprint changes and the next load is a miss that recomputes with the new review.
+
+The restaurant photos also use a cache: memory first, then disk, then network (explained in the Sprint 3 corrections).
+
 ---
 # Micro-optimization strategies
+
+## Map match score: fewer isolates – Camilo Tellez
+
+**Problem.** In Sprint 3 the Map started a new isolate to compute the match score every time the GPS sent a new position, and each run had a number so older results were ignored. The feedback was that, while the user is moving, a new position can arrive before the isolate finishes, so the result of every run is discarded and the banner may never update. Even when it did update, the app was recomputing the same scores for positions only a few meters apart.
+
+**Change** ([PR #90](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/90)):
+- `CoalescingRunner` (`lib/utils/coalescing_runner.dart`): only one match isolate runs at a time. Requests that arrive while it is running are merged into one re-run with the newest data, so the latest result is always delivered and never discarded forever.
+- 50 m throttle: the scores are only recomputed when the user moved more than 50 m since the last computation, or when the survey or the restaurant list changed. Distances on the cards still update with every GPS position, because they are cheap.
+- "Calculating your match…" is shown while the first result is not ready, and if the isolate fails, the scores are computed on the main thread as a fallback.
+
+**Measurement.** I ran the same scenario before and after the change in profile mode on an Android emulator: open the Map logged in with a completed survey and walk 600 m (30 GPS positions, 20 m apart, every 6 s). The runs were recorded with the Dart VM timeline, the same one DevTools shows, filtering the `PreferenceMatcher.scoreAll` `TimelineTask`.
+
+| Metric | Before | After | Change |
+|---|---|---|---|
+| Match isolates started | 30 | 10 | −67% |
+| Total time in match isolates | 273.9 ms | 91.4 ms | −67% |
+| Average time per isolate | 9.1 ms | 9.1 ms | same |
+| GC events during the walk | 94 | 71 | −24% |
+| Final banner | Cosechas · 54% match · 532 m | Cosechas · 54% match · 532 m | same |
+
+<img width="900" alt="Dart timeline: PreferenceMatcher.scoreAll before and after" src="images/camilo-s4-profiling_timeline.png" />
+<img width="900" alt="Summary of the profiling before and after" src="images/camilo-s4-profiling_summary.png" />
+
+**Result.** Each isolate costs the same, but now there are three times fewer, so the Map does a third of the background work for the same result on the screen, which means less CPU, battery and memory (fewer GC events) while walking. With the GPS sending a position about every 5 seconds and an isolate taking about 9 ms, no result was discarded in either run, so the measurable gain of this change is the reduction of work, while the `CoalescingRunner` guarantees the banner updates even on a slower phone or a faster GPS.
 
 ---
 # Sprint 3 Corrections
@@ -226,6 +409,32 @@ To answer the Type 3 business question “What places are saved as favorites but
 In the analytics pipeline, the Flutter app captures the saves and detail views, the backend stores them in the saved_restaurants and restaurant_views tables, the GET endpoint processes them, and the analytics dashboard shows which restaurants have the highest percentage of saves that are rarely viewed again.  
 
 <img width="707" height="383" alt="image" src="https://github.com/user-attachments/assets/a36ab20d-e622-4295-9f75-6e076a767b69" />
+
+### Camilo Tellez. How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place? - Type 5
+
+**Feedback:** the dashboard read a downloaded CSV instead of being connected to the database.
+
+**Correction:** the Power BI dashboard now connects directly to the team's PostgreSQL database on Railway with the PostgreSQL connector and two native SQL queries, so it shows the real data every time it is refreshed:
+- **By occupancy level:** joins `recommendation_events` with the `go_decision` events of `occupancy_events` from the same user in the next 30 minutes, and counts, for each level (not_crowded, moderate, busy, no_data), the recommendations, the decisions, how many chose the recommended place, the suggested alternative or another place, and the alternative rate.
+- **Decisions:** one row per decision, for the detail table.
+
+The queries use the same rules as `GET /analytics/occupancy-alternatives`, and I checked that both give the same numbers. The cards show the recommendations shown, the decisions and the alternative rate when the place was busy, and the bars show where users went for each level.
+
+With the data in the database, 83 recommendations were shown and 33 ended in a decision to go. When the recommended place was busy, 8 of 10 users went somewhere else and 7 of them chose the alternative the app suggested (80% alternative rate). When it was not crowded, 8 of 9 went to the recommended place (11%). The rate goes down as the place gets emptier, which means users do pay attention to crowding and the suggestion is followed, so it is worth keeping in the Map. The data still comes from the team's test accounts, not from real students.
+
+<img width="900" alt="Power BI dashboard of the BQ Type 5 connected to the PostgreSQL database" src="images/camilo-s4-bq5-dashboard-db.png" />
+
+## Other Sprint 3 corrections – Camilo Tellez
+
+**Multi-threading: the Map isolate could never return.** Fixed with the `CoalescingRunner` and the 50 m throttle, explained and measured in the Micro-optimization section.
+
+**Eventual connectivity of the Map** ([PR #97](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/97)). The Map now shows a message specific to the Map instead of a generic one: "You're offline. Showing saved places from just now. Distances and your match are calculated on your phone, and map areas you already visited still show." The age of the data comes from the time the restaurant list was saved (`restaurants_cache_saved_at_v1`). If there are no restaurants at all, the list shows an empty state that explains why instead of a blank space. `RestaurantService` listens to `ConnectivityService.isOnline` and reloads the restaurant list by itself when the connection returns, with a guard so two loads never run at the same time.
+
+<img width="300" alt="Map offline with a specific message" src="images/camilo-s4-map_offline.png" />
+
+**The Cosechas photo did not load** ([PR #93](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/93)). `GET /restaurants` describes each picture with `image_key` (bundled in the app) or `image_url` (hosted online). Cosechas only has `image_url`, and the Flutter app ignored that field, while Kotlin already read it. Now `Restaurant` reads `image_url`, and a new `RestaurantImage` widget replaces the 8 `Image.asset` calls in Home, Detail, Map, Search, Saved and Recently viewed. It uses `ImageDiskCache`, a two-level cache (memory, then a file on disk, then the network): each photo is downloaded once, parallel requests for the same photo share one download, only `image/*` answers are saved, and the file is written to a temporary file and renamed so a cut connection never leaves half a photo. After the first download the photo also shows offline, and while loading a placeholder is drawn instead of an empty gap.
+
+<img width="300" alt="Cosechas photo loaded from image_url" src="images/camilo-s4-cosechas_photo.png" />
 
 ---
 # Application Releases & APKs
