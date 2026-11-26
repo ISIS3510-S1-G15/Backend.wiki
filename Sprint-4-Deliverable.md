@@ -398,6 +398,62 @@ The restaurant photos also use a cache: memory first, then disk, then network (e
 
 **Result.** Each isolate costs the same, but now there are three times fewer, so the Map does a third of the background work for the same result on the screen, which means less CPU, battery and memory (fewer GC events) while walking. With the GPS sending a position about every 5 seconds and an isolate taking about 9 ms, no result was discarded in either run, so the measurable gain of this change is the reduction of work, while the `CoalescingRunner` guarantees the banner updates even on a slower phone or a faster GPS.
 
+## Sofia Alcalá
+Micro-optimizations – Sofía Alcalá
+
+I applied three micro-optimizations to my own code in the Search and Recently Viewed screens. They follow the strategies seen in class: avoid creating unnecessary objects inside loops and while drawing the screen, avoid repeating the same lookup many times (like `findViewById` in Android), use indexed loops, and use lists that only build the items on screen. To prove their impact, I measured the old and the new version with Flutter DevTools on a real device.
+
+With only four real restaurants, both versions take a few microseconds and the difference is below what the profiler can show. For this reason, I created a small profiling app (`profiling/main.dart`) that runs exactly the same functions the app uses, before and after the optimization, over a larger synthetic dataset: 2,000 restaurants, 200 history rows, 50 rounds of 10 searches and 60 redraws of the Recently Viewed list. The "before" functions in `profiling/benchmarks.dart` are copies of my original code, and the "after" functions are the ones the app uses now, so both versions do the same work with the same data. Before measuring, every function is run a few times, so the comparison is not affected by the code still being optimized by Dart while it runs.
+
+I ran it on a real phone in profile mode (`flutter run --profile -t profiling/main.dart`), which behaves like the release app, and recorded it with the DevTools CPU Profiler. I also ran the benchmark three times and took the average. Finally, `test/micro_optimizations_test.dart` checks that the old and the new code return exactly the same results, so the optimizations do not change what the user sees.
+
+Before, every search converted the name, category, location and every tag of every restaurant to lowercase before comparing them with the text. Each `toLowerCase()` creates a new string, so a single search over 2,000 restaurants created thousands of strings that were thrown away right after, and this happened again on every search even though the restaurants had not changed.
+
+<img width="1188" height="843" alt="image" src="https://github.com/user-attachments/assets/a4a43293-0507-4554-a970-c23af5811bd8" />
+
+Now the lowercase version of each restaurant's fields is built only once, when a new list of restaurants arrives, and kept as a search index. Each search only lowercases the text the user typed and compares it with the index, using an indexed loop that stops at the first field that matches. No new strings are created inside the loop.
+
+<img width="1195" height="762" alt="image" src="https://github.com/user-attachments/assets/2bc1f93f-4301-472a-9d89-f5448e7fc20f" />
+<img width="1504" height="640" alt="image" src="https://github.com/user-attachments/assets/47815916-f7a3-45a0-831a-b4eb3c5182d0" />
+
+### 2. Recently Viewed: id map and rows prepared once
+Before, every time the Recently Viewed list was drawn, each row turned its data back into a `RecentView` object and searched for its restaurant by going through the whole catalog one by one. It did this search twice per row, so with 200 rows and 2,000 restaurants, each redraw could compare hundreds of thousands of ids.
+
+Now a map from restaurant id to restaurant is built once, when the catalog changes, so each row finds its restaurant immediately. The rows themselves (the section titles and each restaurant with its data) are prepared only when the history or the catalog changes, not every time the screen is drawn.
+
+### 3. Recently Viewed: ListView.builder
+Before, the list was built with `ListView(children: ...)`, which creates every row at once even if only a few fit on the screen. Now it uses `ListView.builder`, which only builds the rows that are visible and creates the rest while the user scrolls.
+
+
+### Results
+| Optimization | Before (average of 3 runs) | After (average of 3 runs) | Improvement |
+|---|---|---|---|
+| Search (500 searches over 2,000 restaurants) | 905.0 ms | 515.9 ms | 43% less time (1.75× faster) |
+| Recently Viewed rows (60 redraws of 200 rows) | 348.3 ms | 1.34 ms | 99.6% less time |
+
+| Run | Search before | Search after | Rows before | Rows after |
+|---|---|---|---|---|
+| 1 | 887.33 ms | 510.55 ms | 343.44 ms | 1.35 ms |
+| 2 | 942.46 ms | 522.35 ms | 351.39 ms | 1.29 ms |
+| 3 | 885.17 ms | 514.85 ms | 350.09 ms | 1.39 ms |
+
+<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/d28af062-1c94-4472-85ed-e396527e12a4" />
+<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/bb4301e9-9dd7-4a45-b45a-a8dba59423e8" />
+<img width="720" height="1650" alt="image" src="https://github.com/user-attachments/assets/83bf3603-db42-464f-a18d-feafef737d21" />
+
+
+The DevTools CPU Profiler shows the same result. In the same recording, `searchBefore` used 48.41% of the recorded CPU time and `searchAfter` used 30.01%, about 38% less for the same searches.
+
+<img width="994" height="256" alt="image" src="https://github.com/user-attachments/assets/eae2e328-916d-4d22-8658-04da0d0a10e2" />
+
+For Recently Viewed the difference is much bigger: `historyRowsBefore` used 15.23% of the CPU time and `historyRowsAfter` only 0.07%. The profiler also shows where the old version spent its time: `_linearLookup` (8.64% self time) and `_OneByteString.==` (5.08%) come from searching each restaurant by comparing ids one by one, and `allocateOneByteString` (3.12%) comes from creating new strings on every redraw. These are exactly the costs that the id map and the prepared rows remove.
+
+<img width="987" height="543" alt="image" src="https://github.com/user-attachments/assets/bb2853d0-3691-4f58-9f1c-12049c2680e5" />
+
+<img width="1042" height="39" alt="image" src="https://github.com/user-attachments/assets/a99a1dae-ffb4-4303-b76a-e6a6c5ef8481" />
+
+Both tools agree: the search takes around 40% less time and preparing the Recently Viewed rows is almost free after the optimization. In the real app the catalog is still small, so the user does not notice it yet, but the work now grows much more slowly as the number of restaurants and the history grow.
+
 ---
 # Sprint 3 Corrections
 ## Business questions
