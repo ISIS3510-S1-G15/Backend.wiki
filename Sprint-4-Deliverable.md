@@ -64,7 +64,7 @@ In Sprint 3 I added the Sprint 3 strategies (sections c to f) to my existing fea
 
 All three views show a banner with a specific message about what the user can still do there, and a `ConnectivityService` listens to the connectivity Stream to send everything automatically when the phone is back online.
 
-### Sprint 4
+#### Sprint 4
 | Where | Strategy | Why |
 |---|---|---|
 | Recently Viewed | Cache then network + save locally and sync | The view shows the history saved on the phone first and then updates it from the backend, so it never appears empty offline. Views, removals and clearing the history are applied right away and queued with their real time, and they are sent in order when the connection returns, before downloading the list again so pending changes are not overwritten. |
