@@ -79,6 +79,24 @@ correctly.
 
 
 # Caching Strategies
+## Time-based cache for the viewing history – Sofía Alcalá
+
+For this sprint, the Recently Viewed feature uses a time-based cache (TTL, time to live) for the history that comes from the backend. In Sprint 3 I implemented an LRU cache for search results, which removes entries when the cache is full, based on how recently they were used. This time the cache is different: entries are not limited by size but by time, so the history is reused for two minutes and then considered stale.
+
+The history is requested from the backend in several places: when the app opens, every time the user enters the Recently Viewed screen, and when the Saved screen shows its preview. Before this change, each of those moments sent a new `GET /me/recent-views` request, even if the previous answer had arrived a few seconds earlier and nothing had changed. For example, a student who goes into "See all", goes back to Saved and opens it again three times in one minute would send four identical requests, spending mobile data and battery and making the backend do the same work again. The history does not change that fast, because it only changes when the same user opens or removes a restaurant, and those changes are already applied locally on the phone.
+
+The cache lives in `RecentViewsService`. Every time the history is downloaded successfully, the service saves the time of that request. When the app asks for the history again, the service first checks how long ago the last request was. If it was less than two minutes ago, it is a cache hit: the list already in memory is used and no request is sent. If more than two minutes have passed, it is a cache miss: the service asks the backend again and restarts the timer. For example, the console shows "Recent views cache miss: asking the backend" when the app opens, "Recent views cache hit: fetched 8s ago, no request sent" when the user enters the view a few seconds later, and a new miss once the two minutes are over.
+
+<img width="832" height="82" alt="image" src="https://github.com/user-attachments/assets/307f624b-1aeb-4316-ade7-c145a6a6cb7b" />
+
+The cache also handles some special cases. If two parts of the app ask for the history at the same time, for example the app starting and the user opening the view right away, both share the same request instead of sending two. When the user pulls the list down to refresh, the cache is skipped on purpose, because the user is explicitly asking for the newest data. When the user removes a restaurant or clears the history, the backend's answer already contains the updated list, so it is used as a fresh response and the timer restarts. Finally, when the user logs out, the cache is emptied, so the next account never reuses another person's history.
+
+The time needed to be long enough to avoid repeated requests while the user moves between Saved and the Recently Viewed screen, but short enough that the list is not shown outdated for long. Two minutes covers a typical moment of browsing the app, and the user can always force a refresh by pulling the list down. The time to live is defined in one constant, `freshFor`, so it can be changed easily.
+
+<img width="847" height="36" alt="image" src="https://github.com/user-attachments/assets/2b2be1c1-7909-4000-a644-df5d5a0ded69" />
+
+<img width="699" height="46" alt="image" src="https://github.com/user-attachments/assets/55db6f57-1ee2-4b26-8d98-b29495fae68c" />
+
 
 # Sprint 3 Corrections
 ## Business questions
