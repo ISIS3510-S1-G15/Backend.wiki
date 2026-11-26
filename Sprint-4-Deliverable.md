@@ -178,7 +178,7 @@ The history is a small list that is always read and saved as a whole: the app ne
 
 ---
 # Multi-threading Strategies
-Long-lived worker isolate – Sofía Alcalá
+## Long-lived worker isolate – Sofía Alcalá
 For this sprint, the Recently Viewed feature uses a long-lived worker isolate to do its background work. In Sprint 3 I had used `Isolate.run`, which creates a new isolate for one task and destroys it when the task finishes. This time I used a different approach: an isolate that is created once with `Isolate.spawn`, stays alive while the app is open, and receives several tasks through messages.
 
 In Flutter, everything runs by default on the main isolate, which is also the one that draws the screen. The Recently Viewed feature has to do work that is not waiting for the network but real CPU work: turning the history file's text into data when it is read (JSON decoding), turning the data back into text when it is saved (JSON encoding), and sorting and grouping the restaurants into Today, Yesterday and Earlier. This work happens every time the user opens a restaurant, removes one from the history or opens the view. If it ran on the main isolate, a long history could make the screen stutter while the user scrolls or swipes. Moving it to another isolate keeps the main isolate free to draw the screen.
