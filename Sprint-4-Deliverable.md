@@ -18,9 +18,9 @@
 
 ## Functionalities and design details – Sofía Alcalá
 
-## a. Features
+### a. Features
 
-### Sprint 2
+#### Sprint 2
 | Feature | Category | Description |
 |---|---|---|
 | Current location on the map | Uses a sensor (GPS) | The app asks for the location permission before reading the GPS and keeps working if the user denies it. With the permission granted, the map shows the user's position next to the campus restaurants. |
@@ -33,17 +33,17 @@
 | Food preferences survey | External services | The survey answers are stored in the user's profile in the backend. |
 | Get directions | External services | Opens Google Maps with walking directions to the restaurant. |
 
-### Sprint 3
+#### Sprint 3
 In Sprint 3 I added the Sprint 3 strategies (sections c to f) to my existing features: Search, Saved and the restaurant detail. The search keeps working offline, saved restaurants can be changed without internet and are synced later, and repeated searches are answered from a cache. I also implemented two new business questions (section b).
 
-### Sprint 4
+#### Sprint 4
 | Feature | Description |
 |---|---|
 | Recently Viewed (new view) | The real history of the restaurants the user has opened, replacing a section that only showed the first four restaurants that were not saved. It is opened with "See all" from Saved, groups the restaurants by Today, Yesterday and Earlier, and shows how many times each one was viewed and when. Swiping a card removes it, and the trash icon clears the whole history. |
 | Recently Viewed backend | New endpoints `GET /me/recent-views`, `DELETE /me/recent-views/{restaurant_id}` and `DELETE /me/recent-views`. Removing only hides the views for the user (`hidden_at` column), so the analytics keep all the data. |
 | Time window for the "saved but rarely viewed" BQ | The BQ now only counts views during the first 14 days after saving (`window_days`), so old and recent saves are compared with the same rule. |
 
-## b. Business questions
+### b. Business questions
 
 | BQ | Author | Type | Sprint | Rationale |
 |---|---|---|---|---|
@@ -53,9 +53,9 @@ In Sprint 3 I added the Sprint 3 strategies (sections c to f) to my existing fea
 | What patterns of traffic by time slot could be shared with partner restaurants to help them better manage their peak hours? | Sofía Alcalá | 4 | 3 | Gives partner restaurants their busiest days and hours so they can plan staff and stock, which could be offered to them as a service. |
 
 
-## c. Eventual connectivity
+### c. Eventual connectivity
 
-### Sprint 3
+#### Sprint 3
 | Where | Strategy | Why |
 |---|---|---|
 | Search | Always offline + save locally and sync | Searching only needs the restaurant list stored on the phone, so it works the same without internet. Zero-result searches that cannot be sent go to a queue and are sent when the connection returns, so no analytics data is lost. |
@@ -69,42 +69,42 @@ All three views show a banner with a specific message about what the user can st
 |---|---|---|
 | Recently Viewed | Cache then network + save locally and sync | The view shows the history saved on the phone first and then updates it from the backend, so it never appears empty offline. Views, removals and clearing the history are applied right away and queued with their real time, and they are sent in order when the connection returns, before downloading the list again so pending changes are not overwritten. |
 
-## d. Local storage
+### d. Local storage
 
-### Sprint 3
+#### Sprint 3
 | Storage | What | Why |
 |---|---|---|
 | sqflite (relational database) | Saved restaurants and the pending saved changes | A set of records with a primary key: no duplicates, ordered queries, and a transaction to replace the list without leaving it half-written. Pending changes have an auto-increment id so they are sent in order. |
 | SharedPreferences | Time of the last sync ("Synced at") | A single simple value, so a table would be unnecessary. |
 | Hive | Queue of analytics events that could not be sent | Each event is a separate object that does not need queries or relations, and Hive stores maps directly without defining tables. |
 
-### Sprint 4
+#### Sprint 4
 | Storage | What | Why |
 |---|---|---|
 | File (JSON with `path_provider`) | The viewing history, its last update time and its pending changes | The history is a small list that is always read and saved as a whole, in the same JSON shape the backend sends, so a database would add tables without any benefit. It is written to a temporary file and then renamed, so it is never left half-written, and it is deleted on logout. |
 
-## e. Multi-threading
+### e. Multi-threading
 
-### Sprint 3
+#### Sprint 3
 | Where | Strategy | Why |
 |---|---|---|
 | Search filtering | Isolate (`Isolate.run`) | Comparing the text with every restaurant is CPU work, so it runs in another isolate and typing never freezes the screen. A 250 ms debounce avoids starting one isolate per letter, and a search counter discards answers from older searches. |
 | Sending zero-result searches | Future with `.then` / `.catchError` and async/await | Sending to the backend is waiting, not computing, so a Future is enough. The screen keeps working, and if the request fails the search goes to the queue. |
 | Connection changes | Stream (`connectivity_plus`) | The phone notifies the app every time the connection changes, so the app reacts without checking repeatedly. |
 
-### Sprint 4
+#### Sprint 4
 | Where | Strategy | Why |
 |---|---|---|
 | Recently Viewed | Long-lived worker isolate (`Isolate.spawn` with `SendPort`/`ReceivePort`) | Reading and writing the history file and grouping it by day are frequent, small CPU tasks. A worker created once and reused avoids paying the cost of a new isolate on every task, unlike `Isolate.run` in Sprint 3. Each request carries an id so answers are matched to the right request. |
 
-## f. Caching
+### f. Caching
 
-### Sprint 3
+#### Sprint 3
 | Where | Strategy | Why |
 |---|---|---|
 | Search results | LRU cache in memory (20 searches) | Users repeat searches often, so a repeated search is answered without starting a new isolate. The least recently used search is removed when the cache is full, and the cache is cleared when a new restaurant list arrives. |
 
-### Sprint 4
+#### Sprint 4
 | Where | Strategy | Why |
 |---|---|---|
 | Recently Viewed history | Time-based cache (TTL, 2 minutes) with shared requests | The history is requested when the app opens, when the view opens and from Saved. Within two minutes the same answer is reused and no request is sent, and two simultaneous requests share one call. Pulling the list down forces a refresh, and the cache is skipped while there are pending offline changes. |
@@ -136,17 +136,17 @@ The Recently Viewed view keeps working without internet. The user can still see 
 
 When the view opens, the app first shows the history saved in the JSON file on the phone and then asks the backend for the newest version. Without internet, the request fails and the app keeps showing the saved history together with the time of the last update ("Updated at"), so the user knows how recent the list is. A dark banner with a crossed Wi-Fi icon appears at the top. It is not a generic "no connection" message: it explains that the list is the history saved on the phone and that removed places will sync later. For example, with the phone in airplane mode, the view still shows Kai Sushi and Starbucks with "Updated at 21:54", the last moment the app was able to reach the backend.
 
-<img width="592" height="744" alt="image" src="https://github.com/user-attachments/assets/cd30b80f-f886-4c84-9cab-2034bc2080dc" />
+<img width="477" height="600" alt="image" src="https://github.com/user-attachments/assets/cd30b80f-f886-4c84-9cab-2034bc2080dc" />
 
 Without internet, the user can still change the history. Opening a restaurant moves it to the top of the list, and swiping a card removes it. Both changes are applied on the phone right away, so the user never waits for the network or sees an error. Each change is also added to a queue of pending changes stored in the same file as the history, and the screen shows how many are waiting, for example "3 changes waiting to sync". Views are saved with the real time the restaurant was opened, so when they reach the backend later, the history and the business questions that use them keep the correct time instead of the time they were sent. For example, still offline, the user opened Cosechas and removed Kai Sushi: Cosechas appears first under Today, Kai Sushi is gone, and the counter shows the changes waiting to sync.
 
-<img width="595" height="688" alt="image" src="https://github.com/user-attachments/assets/51908cc4-ae7d-42d0-a7da-6b39fe785138" />
+<img width="475" height="550" alt="image" src="https://github.com/user-attachments/assets/51908cc4-ae7d-42d0-a7da-6b39fe785138" />
 
 Because the queue is stored in the file, the pending changes survive if the user closes the app while offline. They are sent the next time the app opens with a connection.
 
 The app listens to the connectivity Stream of the `ConnectivityService` that the rest of my views already use. When the connection returns, it waits three seconds and asks for the history again, skipping the two-minute cache on purpose so the user does not keep seeing data from before going offline. Before downloading the list, it sends the pending changes to the backend in the same order they were made. The order matters: if the app downloaded the list first, the backend's version would overwrite the changes that had not been sent yet. If the backend rejects a change because it is no longer valid, that change is discarded so it does not block the rest of the queue. If the request fails because there is still no connection, the queue stays as it is for the next try. For example, once airplane mode is turned off, the banner and the counter disappear, the backend already has Cosechas as viewed and Kai Sushi as removed, and "Updated at" shows the new time, 21:56.
 
-<img width="583" height="597" alt="image" src="https://github.com/user-attachments/assets/731c665e-a547-41b8-a9bb-f2b44b3b21d5" />
+<img width="488" height="500" alt="image" src="https://github.com/user-attachments/assets/731c665e-a547-41b8-a9bb-f2b44b3b21d5" />
 
 ---
 # Local Storage Strategies
