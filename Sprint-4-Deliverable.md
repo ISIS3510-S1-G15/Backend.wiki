@@ -37,6 +37,23 @@ In the app, a new `RecentViewsService` keeps the list of recent views. Every tim
 ## Sprint 4
 
 # Eventual Connectivity Strategies
+## Recently Viewed offline – Sofía Alcalá
+
+The Recently Viewed view keeps working without internet. The user can still see their history, open restaurants and remove places from the list. The app explains what is happening, and everything done offline is sent to the backend automatically when the connection comes back. The strategy combines two patterns: cache then network to show the history, and save locally and sync for the changes the user makes.
+
+When the view opens, the app first shows the history saved in the JSON file on the phone and then asks the backend for the newest version. Without internet, the request fails and the app keeps showing the saved history together with the time of the last update ("Updated at"), so the user knows how recent the list is. A dark banner with a crossed Wi-Fi icon appears at the top. It is not a generic "no connection" message: it explains that the list is the history saved on the phone and that removed places will sync later. For example, with the phone in airplane mode, the view still shows Kai Sushi and Starbucks with "Updated at 21:54", the last moment the app was able to reach the backend.
+
+<img width="592" height="744" alt="image" src="https://github.com/user-attachments/assets/cd30b80f-f886-4c84-9cab-2034bc2080dc" />
+
+Without internet, the user can still change the history. Opening a restaurant moves it to the top of the list, and swiping a card removes it. Both changes are applied on the phone right away, so the user never waits for the network or sees an error. Each change is also added to a queue of pending changes stored in the same file as the history, and the screen shows how many are waiting, for example "3 changes waiting to sync". Views are saved with the real time the restaurant was opened, so when they reach the backend later, the history and the business questions that use them keep the correct time instead of the time they were sent. For example, still offline, the user opened Cosechas and removed Kai Sushi: Cosechas appears first under Today, Kai Sushi is gone, and the counter shows the changes waiting to sync.
+
+<img width="595" height="688" alt="image" src="https://github.com/user-attachments/assets/51908cc4-ae7d-42d0-a7da-6b39fe785138" />
+
+Because the queue is stored in the file, the pending changes survive if the user closes the app while offline. They are sent the next time the app opens with a connection.
+
+The app listens to the connectivity Stream of the `ConnectivityService` that the rest of my views already use. When the connection returns, it waits three seconds and asks for the history again, skipping the two-minute cache on purpose so the user does not keep seeing data from before going offline. Before downloading the list, it sends the pending changes to the backend in the same order they were made. The order matters: if the app downloaded the list first, the backend's version would overwrite the changes that had not been sent yet. If the backend rejects a change because it is no longer valid, that change is discarded so it does not block the rest of the queue. If the request fails because there is still no connection, the queue stays as it is for the next try. For example, once airplane mode is turned off, the banner and the counter disappear, the backend already has Cosechas as viewed and Kai Sushi as removed, and "Updated at" shows the new time, 21:56.
+
+<img width="583" height="597" alt="image" src="https://github.com/user-attachments/assets/731c665e-a547-41b8-a9bb-f2b44b3b21d5" />
 
 # Local Storage Strategies
 ## Viewing history in a file – Sofía Alcalá
