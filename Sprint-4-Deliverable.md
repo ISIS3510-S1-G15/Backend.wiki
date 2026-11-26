@@ -32,9 +32,98 @@ Removing a restaurant does not delete the rows from the database. Instead, an Al
 In the app, a new `RecentViewsService` keeps the list of recent views. Every time the detail screen opens, it calls `RecentViewsService.recordView()`, which moves that restaurant to the top of the list and sends the view to the backend. The new `RecentlyViewedScreen` listens to that list, groups it by day and joins each item with the restaurant catalog to show its name, photo and opening state. The Saved screen reads the same list for its "Recently Viewed" section, so both always show the same history.
 
 # List of all functionalities
-## Sprint 2
-## Sprint 3
-## Sprint 4
+# Functionalities and design details – Sofía Alcalá
+
+## a. Features
+
+### Sprint 2
+| Feature | Category | Description |
+|---|---|---|
+| Current location on the map | Uses a sensor (GPS) | The app asks for the location permission before reading the GPS and keeps working if the user denies it. With the permission granted, the map shows the user's position next to the campus restaurants. |
+| Occupancy check before going | Answers a Type 2 BQ | The detail screen registers when the user looks at the occupancy indicator, and the "Get directions" button counts as the decision to go. The backend returns how many decisions to go were preceded by an occupancy check. |
+| Open/Closed badge | Context aware | The badge is calculated from each restaurant's opening hours and the current time on the phone, so it always shows the real state and changes on its own as time passes. |
+| Crowding indicator | Smart feature | Users report how busy a restaurant is (Not crowded, Moderate or Busy). The app averages the reports and turns them into a single label, a color and a five-bar indicator. |
+| Password rules | Authentication | The registration form requires at least one letter, one number and one special character, and explains which rule is not met. |
+| Zero-result search tracking | External services | When a search returns no results, the app sends it to the FastAPI backend, which stores it in the team's database. |
+| Saved restaurants | External services | Saved places are stored in the backend per user (`/me/saved`) instead of only on the phone, so they are kept after closing the app or logging in on another device. |
+| Food preferences survey | External services | The survey answers are stored in the user's profile in the backend. |
+| Get directions | External services | Opens Google Maps with walking directions to the restaurant. |
+
+### Sprint 3
+In Sprint 3 I added the Sprint 3 strategies (sections c to f) to my existing features: Search, Saved and the restaurant detail. The search keeps working offline, saved restaurants can be changed without internet and are synced later, and repeated searches are answered from a cache. I also implemented two new business questions (section b).
+
+### Sprint 4
+| Feature | Description |
+|---|---|
+| Recently Viewed (new view) | The real history of the restaurants the user has opened, replacing a section that only showed the first four restaurants that were not saved. It is opened with "See all" from Saved, groups the restaurants by Today, Yesterday and Earlier, and shows how many times each one was viewed and when. Swiping a card removes it, and the trash icon clears the whole history. |
+| Recently Viewed backend | New endpoints `GET /me/recent-views`, `DELETE /me/recent-views/{restaurant_id}` and `DELETE /me/recent-views`. Removing only hides the views for the user (`hidden_at` column), so the analytics keep all the data. |
+| Time window for the "saved but rarely viewed" BQ | The BQ now only counts views during the first 14 days after saving (`window_days`), so old and recent saves are compared with the same rule. |
+
+## b. Business questions
+
+| BQ | Author | Type | Sprint | Rationale |
+|---|---|---|---|---|
+| What categories of food or restaurants do users search for without getting any results (gaps in the listed offerings)? | Sofía Alcalá | 3 | 2 | Shows what students look for that the app does not offer yet, so the team can decide which restaurants or categories to add. |
+| How often do users check or inquire about a restaurant's occupancy level before deciding to go? | Sofía Alcalá (correction of my Type 2 functionality; the BQ was first listed by Alejandro Franco in Sprint 2) | 2 | 3 | Measures whether the occupancy indicator is actually used to decide where to eat, which justifies keeping and improving it. |
+| What places are saved as favorites but rarely viewed in detail again? | Sofía Alcalá | 3 | 3 (14-day window added in 4) | Shows which restaurants users save "just in case" but then forget, so the app could remind them or improve their information. |
+| What patterns of traffic by time slot could be shared with partner restaurants to help them better manage their peak hours? | Sofía Alcalá | 4 | 3 | Gives partner restaurants their busiest days and hours so they can plan staff and stock, which could be offered to them as a service. |
+
+
+## c. Eventual connectivity
+
+### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Search | Always offline + save locally and sync | Searching only needs the restaurant list stored on the phone, so it works the same without internet. Zero-result searches that cannot be sent go to a queue and are sent when the connection returns, so no analytics data is lost. |
+| Saved | Network falling back to cache + save locally and sync | Without internet, the user still sees their saved restaurants from the last sync and the time of that sync. Saving or removing a place offline is applied on the phone and queued, and the queue is sent in order when the connection returns. |
+| Restaurant detail | Save locally and sync | The save button keeps working offline and tells the user that the change will sync later. The occupancy events of my Type 2 BQ are also queued if they cannot be sent. |
+
+All three views show a banner with a specific message about what the user can still do there, and a `ConnectivityService` listens to the connectivity Stream to send everything automatically when the phone is back online.
+
+### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Recently Viewed | Cache then network + save locally and sync | The view shows the history saved on the phone first and then updates it from the backend, so it never appears empty offline. Views, removals and clearing the history are applied right away and queued with their real time, and they are sent in order when the connection returns, before downloading the list again so pending changes are not overwritten. |
+
+## d. Local storage
+
+### Sprint 3
+| Storage | What | Why |
+|---|---|---|
+| sqflite (relational database) | Saved restaurants and the pending saved changes | A set of records with a primary key: no duplicates, ordered queries, and a transaction to replace the list without leaving it half-written. Pending changes have an auto-increment id so they are sent in order. |
+| SharedPreferences | Time of the last sync ("Synced at") | A single simple value, so a table would be unnecessary. |
+| Hive | Queue of analytics events that could not be sent | Each event is a separate object that does not need queries or relations, and Hive stores maps directly without defining tables. |
+
+### Sprint 4
+| Storage | What | Why |
+|---|---|---|
+| File (JSON with `path_provider`) | The viewing history, its last update time and its pending changes | The history is a small list that is always read and saved as a whole, in the same JSON shape the backend sends, so a database would add tables without any benefit. It is written to a temporary file and then renamed, so it is never left half-written, and it is deleted on logout. |
+
+## e. Multi-threading
+
+### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Search filtering | Isolate (`Isolate.run`) | Comparing the text with every restaurant is CPU work, so it runs in another isolate and typing never freezes the screen. A 250 ms debounce avoids starting one isolate per letter, and a search counter discards answers from older searches. |
+| Sending zero-result searches | Future with `.then` / `.catchError` and async/await | Sending to the backend is waiting, not computing, so a Future is enough. The screen keeps working, and if the request fails the search goes to the queue. |
+| Connection changes | Stream (`connectivity_plus`) | The phone notifies the app every time the connection changes, so the app reacts without checking repeatedly. |
+
+### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Recently Viewed | Long-lived worker isolate (`Isolate.spawn` with `SendPort`/`ReceivePort`) | Reading and writing the history file and grouping it by day are frequent, small CPU tasks. A worker created once and reused avoids paying the cost of a new isolate on every task, unlike `Isolate.run` in Sprint 3. Each request carries an id so answers are matched to the right request. |
+
+## f. Caching
+
+### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Search results | LRU cache in memory (20 searches) | Users repeat searches often, so a repeated search is answered without starting a new isolate. The least recently used search is removed when the cache is full, and the cache is cleared when a new restaurant list arrives. |
+
+### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Recently Viewed history | Time-based cache (TTL, 2 minutes) with shared requests | The history is requested when the app opens, when the view opens and from Saved. Within two minutes the same answer is reused and no request is sent, and two simultaneous requests share one call. Pulling the list down forces a refresh, and the cache is skipped while there are pending offline changes. |
 
 # Eventual Connectivity Strategies
 ## Recently Viewed offline – Sofía Alcalá
