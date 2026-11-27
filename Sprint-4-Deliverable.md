@@ -441,7 +441,11 @@ The strategy avoids blocked UI, endless progress, non-informative messages, lost
 
 Data fetching uses launch-time loading, background fetch, pull on demand and configurable expiration. Push was not implemented: FCM would require client and backend configuration and credentials, while existing refresh mechanisms already cover the freshness requirements.
 
-**[INSERT NEW SCREEN CAPTURES — offline ranking, queued refresh and reconnection; not supplied]**
+<img width="372" height="768" alt="image" src="https://github.com/user-attachments/assets/aafc7267-c967-4541-a00b-23ea2ca96612" />
+<img width="377" height="782" alt="image" src="https://github.com/user-attachments/assets/7553efd9-82bd-4e22-b868-429be93b2fbc" />
+<img width="368" height="786" alt="image" src="https://github.com/user-attachments/assets/78930a00-2071-485d-9475-95f7a49c039c" />
+<img width="361" height="777" alt="image" src="https://github.com/user-attachments/assets/530aed94-4d59-4a9c-952c-9ee44650f4b5" />
+
 
 # Local Storage Strategies
 ## Viewing history in a file – Sofía Alcalá
