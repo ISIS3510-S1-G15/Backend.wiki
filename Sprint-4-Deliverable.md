@@ -715,7 +715,7 @@ I implemented five memory-oriented optimizations following the course material o
 
 **Result.** The documented heap dumps showed 11 Bitmap objects and 2,559,392 native bytes in both versions. No measurable improvement is claimed; Coil may already have decoded to the target size.
 
-**[INSERT NEW SCREEN CAPTURES — before/after Bitmap heap dumps; not supplied]**
+
 
 ### 2. Primitive accumulators instead of boxing (O2)
 
