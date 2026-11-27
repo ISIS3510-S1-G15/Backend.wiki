@@ -515,7 +515,7 @@ Generation 0 represents the current ranking and generation 1 the previous rankin
 
 `RankingMovement.apply` compares current positions against the appropriate previous generation; restaurants without a baseline do not display movement. Public snapshots survive logout but are removed by Clear cache. This is relational local storage because the feature needs keyed queries and atomic updates rather than an unstructured preferences value.
 
-**[INSERT NEW SCREEN CAPTURE — Database Inspector, ranking_snapshots generations 0 and 1; not supplied]**
+
 
 # Multi-threading Strategies
 ## Long-lived worker isolate – Sofía Alcalá
@@ -562,7 +562,7 @@ Since this coroutine is tied to the Compose lifecycle, the loop suspends with `d
 
 `RankingViewModel.load` cancels the previous Job when users change criteria or windows. WorkManager handles deferred refresh independently of screen lifetime. The ranking engine tests check consistency between individual and parallel criteria, ranking order, fallback rules and cancellation.
 
-**[INSERT NEW SCREEN CAPTURE — Ranking Logcat timing or CPU Profiler; not supplied]**
+
 
 # Caching Strategies
 ## Time-based cache for the viewing history – Sofía Alcalá
