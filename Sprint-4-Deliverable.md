@@ -373,7 +373,8 @@ Top Ranking is opened through the trophy button beside the avatar in Discover. I
 - Refresh button and last-update, offline or queued-refresh status.
 - Tapping a restaurant opens Detail; Back returns to the ranking.
 
-**[INSERT NEW SCREEN CAPTURE — Top Ranking in Kotlin; not supplied]**
+<img width="300" alt="Trophy button next to the avatar in Discover" src="images/camilo-s4-home_ranking_button.png" />
+<img width="300" alt="Top Ranking, Overall, this month" src="images/camilo-s4-ranking_online.png" />
 
 ### How the ranking is calculated
 
