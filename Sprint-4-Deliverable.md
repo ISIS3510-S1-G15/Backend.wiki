@@ -333,7 +333,8 @@ The photos downloaded from `image_url` are stored as files in the app support fo
 
 In the previous iteration of the app, closing the app or leaving the Write Review screen meant losing all progress and starting over. To solve this, I implemented a local draft persistence feature in `ReviewDraftStore.kt` that keep tracks of the progress made in the review saving a JSON file with the following structure:
 
-```{
+```
+{
   "taste": 4,
   "attention": 5,
   "price": 3,
@@ -343,7 +344,8 @@ In the previous iteration of the app, closing the app or leaving the Write Revie
     "Gluten-Free"
   ],
   "comment": "Great lunch combo, fast service."
-}```
+}
+```
 
 Each draft is saved per restaurant `(review_drafts/draft_<id>.json)` inside the app's private internal storage directory using `context.applicationContext.filesDir`, with all file I/O executed off the main thread on `Dispatchers.IO`. When the user returns to the Write Review screen, the app checks for an existing draft, restores the saved ratings, dietary tags, and comment, and displays a banner at the top with a button to discard the draft if they prefer to start fresh.
 
