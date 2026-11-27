@@ -331,9 +331,9 @@ The photos downloaded from `image_url` are stored as files in the app support fo
 
 ## Review Drafts as a file in local directory -  Kevin Hernandez
 
-In the last iteration of the app, when a user closed the app or left the Write Review screen and went back to keep writing they would have to start over. To solve this inconvenience, I implemented a feature where the app would take the information the user had in the review they were writing and create a JSON file with the following structure: 
+In the previous iteration of the app, closing the app or leaving the Write Review screen meant losing all progress and starting over. To solve this, I implemented a local draft persistence feature in `ReviewDraftStore.kt` that keep tracks of the progress made in the review saving a JSON file with the following structure:
 
-`{
+```{
   "taste": 4,
   "attention": 5,
   "price": 3,
@@ -343,13 +343,13 @@ In the last iteration of the app, when a user closed the app or left the Write R
     "Gluten-Free"
   ],
   "comment": "Great lunch combo, fast service."
-}`
+}```
 
-then it would save it on the app private directory using `context.applicationContext.filesDir` where it would sit and wait until the user comes back to finish the review. When the user comes back, the app will look for a draft and fill up the information previously input by the user giving the option to discard the draft with a button in the upper part of the screen.
+Each draft is saved per restaurant `(review_drafts/draft_<id>.json)` inside the app's private internal storage directory using `context.applicationContext.filesDir`, with all file I/O executed off the main thread on `Dispatchers.IO`. When the user returns to the Write Review screen, the app checks for an existing draft, restores the saved ratings, dietary tags, and comment, and displays a banner at the top with a button to discard the draft if they prefer to start fresh.
 
 <img width="250" height="550" alt="Write Review Screen showing the Discard draft banner" src="https://github.com/user-attachments/assets/eca59058-d52e-4511-a605-4892527cc691" />
 
-To ensure data privacy, the app erases the draft when the user logs out using the `clearAll()` function on `ReviewDraftStore.kt`. Following the same logic, if a session expires, a new user can't access the draft since we make sure to check whether that user is the author of the data or not when we execute `AppServices.ensureDataOwner(userId)`
+To protect user privacy, all saved drafts are recursively deleted on logout via `ReviewDraftStore.clearAll()` inside `AppServices.purgeUserData()`. Similarly, if a session expires and a different account logs in, `AppServices.ensureDataOwner(userId)` detects the account mismatch and wipes any leftover drafts before loading the UI.
 
 ---
 # Multi-threading Strategies
