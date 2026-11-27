@@ -13,6 +13,10 @@
 ---
 # Value proposition of our app
 
+Campus Eats helps students discover and compare campus restaurants using location, food preferences, reviews and occupancy information. The application extends this experience with saved places, viewing history and rankings by multiple criteria. Offline access, local storage and synchronization allow students to continue using available information during connectivity interruptions. These features support more informed dining decisions and provide aggregated interaction data that can guide product improvements.
+
+<!-- Team: verify this summary against the original value proposition before submission. -->
+
 ---
 # List of all functionalities
 
@@ -200,6 +204,112 @@ All three views show a banner with a specific message about what the user can st
 | Restaurant photos | Two-level cache: memory, then disk, then network | Each photo is downloaded once and parallel requests share one download. |
 
 ---
+## Functionalities and design details – Jerónimo Vásquez
+
+### a. Features
+
+#### Sprint 2
+| Feature | Category | Description |
+|---|---|---|
+| Authentication | Authentication | Backend-connected authentication and session management. |
+| Least Interactions | Business question | Tracks interaction with app sections to identify the least-used sections. |
+| Backend integration | External services | Kotlin integration with the backend and migration to Railway; restaurant information and analytics across Home, Search, Map, Saved, Profile and Detail. |
+
+#### Sprint 3
+| Feature | Description |
+|---|---|
+| Offline-first repositories | Persistent local data and queued user operations allow the application to remain useful offline. |
+| Settings, cache & sync | Configurable Wi-Fi-only sync, background prefetch, data saver, cache size, disk persistence, freshness and Home preferences. |
+| Secure session | Encrypted session storage and account-specific data cleanup. |
+| Automatic recovery | Validated connectivity observation, background sync, retries and pending-change preservation. |
+
+#### Sprint 4
+| Feature | Description |
+|---|---|
+| Top Ranking | Native Kotlin screen ranking restaurants by Overall, Taste, Service, Value or Less crowded, for the last 30 days or all time. |
+| Ranking movement | Gold, silver and bronze positions and movement arrows based on persisted ranking history. |
+| Offline ranking | Saved snapshots, local computation, automatic revalidation and deferred refresh with WorkManager. |
+| Memory optimizations | Five optimizations addressing thumbnails, boxing, temporary objects, collection structures and repeated UI allocations. |
+
+### b. Business questions
+
+| BQ | Author | Type | Sprint | Rationale |
+|---|---|---|---|---|
+| Which sections receive the least interaction? | Jerónimo Vásquez | 3 (provisional classification) | 2 | Identifies underused sections so the team can prioritize usability improvements. |
+
+<!-- Sprint 4 BQ: pending confirmation of the assigned question and implementation evidence; do not claim completion. -->
+
+### c. Eventual connectivity
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Reviews, saved places, occupancy and profile | Save locally and sync later | Keeps pending changes across connection failures. |
+| Repositories | Cache then network | Displays saved content while revalidating. |
+| Background sync | WorkManager, exponential backoff | Executes pending operations when network constraints are met. |
+| Authentication | Network only | Authentication requires a server response. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Top Ranking | Cache then network | Displays a Room snapshot immediately and refreshes stale data. |
+| Manual refresh | Network falling back to cache | Retains saved ranking if refresh fails. |
+| Offline refresh | WorkManager deferred refresh | Runs once connectivity is available. |
+| Empty offline state | Generic fallback | Explains why no ranking can be displayed. |
+
+### d. Local storage
+
+#### Sprint 3
+| Storage | What | Why |
+|---|---|---|
+| Room v3 | Reviews, occupancy, saved places, recent searches, profile, outbox and cache documents | Persistent relational data and transactions. |
+| Preferences DataStore | Cache, sync and Home settings | Simple preferences exposed through Flow. |
+| EncryptedSharedPreferences | Session token | Protects authentication information. |
+| App-specific files | Offline map tiles | Keeps downloaded map information offline. |
+| Coil disk cache | Images | Avoids repeated image downloads. |
+
+#### Sprint 4
+| Storage | What | Why |
+|---|---|---|
+| Room v4 (`ranking_snapshots`) | Current and previous ranking generations | Preserves ranking history and movement across restarts. |
+| Room (`cache_documents`) | `ranking_last_refresh` | Records actual successful network refresh time. |
+
+### e. Multi-threading
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Network and Room | `Dispatchers.IO` | Moves I/O away from the UI thread. |
+| Home filtering and recommendation | `Dispatchers.Default` | Moves CPU work off the UI thread. |
+| Review refresh | `async` / `awaitAll` with `Semaphore(4)` | Bounds concurrent network requests. |
+| Initialization | Background warm-up | Avoids blocking the first frame with service initialization. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Ranking engine | Structured concurrency, `async(Dispatchers.Default)` | Computes five criteria concurrently. |
+| Input gathering | `async(Dispatchers.IO)` | Reads independent sources in parallel. |
+| Filter changes | Job cancellation and `ensureActive()` | Prevents stale computations from replacing the current selection. |
+| Offline refresh | CoroutineWorker | Runs deferred work outside the active screen. |
+
+### f. Caching
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Repositories | In-memory LRU with TTL and in-flight deduplication | Avoids repeated requests and parsing. |
+| Documents | Memory then Room | Combines fast access and persistent availability. |
+| Images | Coil memory and disk cache | Avoids repeated downloads. |
+| Cache settings | Configurable expiration and memory trimming | Adapts freshness and memory use to user preferences and system pressure. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Top Ranking | Size-aware `android.util.LruCache` and fingerprint | Reuses computed rankings and invalidates them when inputs change. |
+| Ranking snapshots | Room disk cache | Makes ranking available immediately after restart. |
+| Ranking freshness | 30-minute configurable TTL | Avoids redundant network refreshes. |
+| Thumbnails | Coil explicit target size | Requests image decoding at the displayed size. |
+
 # New screens for this Sprint
 ## My Reviews - Kevin Hernandez
 
@@ -252,6 +362,27 @@ The screen is opened with the orange trophy button next to the avatar in Discove
 The screen never talks to the backend, the database or the isolate directly. It asks `RankingRepository` (Repository pattern, `lib/ranking/ranking_repository.dart`), which decides where each ranking comes from: first the last ranking saved in SQLite (instant, also offline), then the memory LRU cache, and only on a miss the isolate. The ranking logic lives in `RankingEngine` as pure functions, so it can run in an isolate and be unit tested. The data comes read-only from the services of my teammates (`ReviewService` and `OccupancyService`), so the ranking uses exactly the same reviews and crowding reports the rest of the app shows.
 
 ---
+## Top Ranking – Jerónimo Vásquez (Kotlin)
+
+Top Ranking is opened through the trophy button beside the avatar in Discover. It uses existing endpoints (`/restaurants`, `/reviews/summary`, `/restaurants/{id}/reviews`, `/occupancy`), without adding a backend endpoint.
+
+### What the user sees
+
+- Overall, Taste, Service, Value and Less crowded chips; This month and All time filters.
+- Restaurant thumbnails, scores, rating counts, top-three medals and position movement arrows.
+- Refresh button and last-update, offline or queued-refresh status.
+- Tapping a restaurant opens Detail; Back returns to the ranking.
+
+**[INSERT NEW SCREEN CAPTURE — Top Ranking in Kotlin; not supplied]**
+
+### How the ranking is calculated
+
+Bayesian smoothing uses `score = (n * average + 3 * globalAverage) / (n + 3)`. Overall combines four review dimensions; Taste, Service and Value use `taste`, `attention` and `price`. Less crowded uses `6 - averageOccupancy`, or 3 without reports. The monthly window covers 30 days; restaurants without recent reviews are placed below those with recent reviews, using historical data. Ties use review count and then name. Movement is previous position minus current position.
+
+### How it is built
+
+`RankingView` → `RankingViewModel` → `RankingRepository` → `RankingEngine`, using restaurant, review and occupancy repositories, `RankingCache` and `LocalStore`. The ViewModel exposes UI state and cancels obsolete work; the repository manages data retrieval and snapshots.
+
 # Eventual Connectivity Strategies
 ## Recently Viewed offline – Sofía Alcalá
 
@@ -290,6 +421,27 @@ When offline the users can still access both My Reviews and Review List screens 
 <img width="250" height="550" alt="Review List Screen while offline showing the yellow banner" src="https://github.com/user-attachments/assets/236de890-240e-4cf6-9f58-3ef2525f8ae1" />
 
 ---
+## Top Ranking offline – Jerónimo Vásquez
+
+**Cache then network.** `RankingViewModel.open()` restores a Room snapshot first, recalculates locally, and refreshes from the backend if connectivity is validated and the data is stale.
+
+**Deferred refresh.** `RankingRefreshWorker` is scheduled as unique work `ranking-refresh` using `ExistingWorkPolicy.KEEP`, `CONNECTED` or `UNMETERED` constraints, exponential backoff and up to five attempts. It refreshes both windows and saves snapshots. The UI observes the work and reloads when it completes.
+
+| Event | System response | Caching + retrieving | Storage |
+|---|---|---|---|
+| Open offline | Shows saved ranking and timestamp | Cache then network (#5) | Room |
+| Refresh offline | Keeps ranking and shows `Refresh queued · it will update when you're back online` | Network falling back to cache (#3) | WorkManager |
+| Reconnect | Automatically revalidates stale data | Cached on network response (#4) | Room and memory |
+| Change criterion | Reuses memory result or computes locally | Cache falling back to network (#1) | LRU and Room |
+| No data and no connection | Shows `You're offline and there is no saved data to rank` | Generic fallback (#6) | APK resources |
+| Captive portal | Treats unvalidated connectivity as offline | Network falling back to cache (#3) | Connectivity state |
+
+The strategy avoids blocked UI, endless progress, non-informative messages, lost content and unavailable functionality after reconnection. `ranking_last_refresh` is updated only after a successful network refresh, so local calculation does not falsely mark stale information as fresh.
+
+Data fetching uses launch-time loading, background fetch, pull on demand and configurable expiration. Push was not implemented: FCM would require client and backend configuration and credentials, while existing refresh mechanisms already cover the freshness requirements.
+
+**[INSERT NEW SCREEN CAPTURES — offline ranking, queued refresh and reconnection; not supplied]**
+
 # Local Storage Strategies
 ## Viewing history in a file – Sofía Alcalá
 
@@ -354,6 +506,16 @@ Each draft is saved per restaurant `(review_drafts/draft_<id>.json)` inside the 
 To protect user privacy, all saved drafts are recursively deleted on logout via `ReviewDraftStore.clearAll()` inside `AppServices.purgeUserData()`. Similarly, if a session expires and a different account logs in, `AppServices.ensureDataOwner(userId)` detects the account mismatch and wipes any leftover drafts before loading the UI.
 
 ---
+## Ranking snapshots in Room – Jerónimo Vásquez
+
+`RankingSnapshotEntity` stores `criterionName`, `windowName`, `generation`, `position`, `restaurantId`, `score`, `reviewCount` and `computedAt`. The composite primary key is `(criterionName, windowName, generation, position)`.
+
+Generation 0 represents the current ranking and generation 1 the previous ranking. Migration `MIGRATION_3_4` creates `ranking_snapshots` without deleting existing information. `LocalStore.saveRankingSnapshot` performs the rotation in a transaction: deletes generation 1, moves generation 0 to 1 and inserts the new generation 0. History rotates only when restaurant order changes. This preserves movement arrows across repeated openings and restarts.
+
+`RankingMovement.apply` compares current positions against the appropriate previous generation; restaurants without a baseline do not display movement. Public snapshots survive logout but are removed by Clear cache. This is relational local storage because the feature needs keyed queries and atomic updates rather than an unstructured preferences value.
+
+**[INSERT NEW SCREEN CAPTURE — Database Inspector, ranking_snapshots generations 0 and 1; not supplied]**
+
 # Multi-threading Strategies
 ## Long-lived worker isolate – Sofía Alcalá
 For this sprint, the Recently Viewed feature uses a long-lived worker isolate to do its background work. In Sprint 3 I had used `Isolate.run`, which creates a new isolate for one task and destroys it when the task finishes. This time I used a different approach: an isolate that is created once with `Isolate.spawn`, stays alive while the app is open, and receives several tasks through messages.
@@ -385,6 +547,22 @@ In the previous iteration of the app, cached data was only revalidated when the 
 Since this coroutine is tied to the Compose lifecycle, the loop suspends with `delay()` instead of blocking a thread and cancels automatically whenever the user backgrounds the app or goes offline. On each tick, `refreshStale(force = false)` runs independent repository checks concurrently via `coroutineScope { launch { ... } }`, fetching the data base only for resources whose TTL has expired. Finally, I separated the concurrency lock (`syncInFlight`) from the UI spinner state (`refreshing`) so silent background refreshes cannot overlap outbox flushes and never trigger the pull-to-refresh animation.
 
 ---
+## Top Ranking: structured concurrency – Jerónimo Vásquez
+
+### Strategy 1: CPU parallelism
+
+`RankingEngine.computeAll` uses `coroutineScope` and five `async(Dispatchers.Default)` tasks, one per criterion. Input review aggregation is shared. Structured concurrency propagates cancellation and failures; `ensureActive()` inside loops prevents obsolete work from continuing unnecessarily.
+
+### Strategy 2: Parallel I/O
+
+`RankingRepository.gatherInputs` reads restaurants, summaries, reviews and occupancy concurrently using `Dispatchers.IO`. `refreshSources` revalidates independent sources concurrently and reuses bounded review requests. CPU and I/O dispatchers are separated to avoid blocking the UI or occupying I/O threads with computation.
+
+### Strategy 3: Lifecycle and cancellation
+
+`RankingViewModel.load` cancels the previous Job when users change criteria or windows. WorkManager handles deferred refresh independently of screen lifetime. The ranking engine tests check consistency between individual and parallel criteria, ranking order, fallback rules and cancellation.
+
+**[INSERT NEW SCREEN CAPTURE — Ranking Logcat timing or CPU Profiler; not supplied]**
+
 # Caching Strategies
 ## Time-based cache for the viewing history – Sofía Alcalá
 
@@ -421,6 +599,30 @@ For example, the student opens Top Ranking (miss: the isolate computes the 10 ra
 The restaurant photos also use a cache: memory first, then disk, then network (explained in the Sprint 3 corrections).
 
 ---
+## Size-aware LRU and ranking memoization – Jerónimo Vásquez
+
+Sprint 3 cached network responses; Sprint 4 additionally caches computation results. The final implementation uses `android.util.LruCache`, behind `CacheBacking`, with a budget of one eighth of the maximum heap in KB, capped at 4096 KB. `sizeOf` estimates row memory at 192 bytes per row. The cache key combines criterion, window and an input fingerprint. Changed inputs produce a new key; old entries are evicted by LRU. `onTrimMemory` trims or clears cached results.
+
+| Source | Meaning | Debug indicator |
+|---|---|---|
+| MEMORY | Fingerprint-validated LRU hit | Green |
+| DISK | Room snapshot | Blue |
+| NETWORK | Computation after network refresh | Red |
+| LOCAL | Computation from local inputs | Gray |
+
+| Course strategy | Implementation |
+|---|---|
+| Cache falling back to network | Memory lookup, local computation, repository fetching when required. |
+| Cached on network response | Stores computed rankings, snapshots and successful refresh timestamp. |
+| Cache then network | Displays disk snapshot first, then revalidates. |
+| Network falling back to cache | Preserves existing data on failed manual refresh. |
+| Generic fallback | Informative empty state or image placeholder. |
+| Network only | Reserved for authentication, not ranking. |
+
+TTL is 30 minutes, scaled by the user's freshness preference. The hierarchy is inspired by Glide/Picasso; the debug indicators help identify the source. Coil provides image memory and disk caching. The final implementation replaces the preliminary fixed-entry AndroidX LRU design with a memory-budgeted Android LRU.
+
+**[INSERT NEW SCREEN CAPTURE — Ranking cache HIT/MISS Logcat and colored source indicators; not supplied]**
+
 # Micro-optimization strategies
 
 ## Map match score: fewer isolates – Camilo Tellez
@@ -503,6 +705,123 @@ For Recently Viewed the difference is much bigger: `historyRowsBefore` used 15.2
 Both tools agree: the search takes around 40% less time and preparing the Recently Viewed rows is almost free after the optimization. In the real app the catalog is still small, so the user does not notice it yet, but the work now grows much more slowly as the number of restaurants and the history grow.
 
 ---
+## Top Ranking memory optimizations – Jerónimo Vásquez
+
+I implemented five memory-oriented optimizations following the course material on Performance Bugs and Caching DS. The controlled benchmark uses 200 synthetic restaurants and 10,000 reviews, 15 warm-up runs and 25 measured runs, with three before and three after executions. It measures allocated bytes across threads and elapsed time. Android Studio Profiler recordings use Full Java/Kotlin allocation tracking on the Android 17 emulator. A temporary `RankingStress` harness exercises the same engine; it is not part of the delivered app. UI measurements use 14 chip changes.
+
+### 1. Decode thumbnails at the displayed size (O1)
+
+**Problem.** Restaurant images were requested without explicitly specifying thumbnail dimensions. **Change.** `RestaurantImage` accepts `thumbnailSize`; `RankingView` supplies `52.dp` and Coil receives `size(Size(px, px))`. This makes the intended decoding size explicit.
+
+**Result.** The documented heap dumps showed 11 Bitmap objects and 2,559,392 native bytes in both versions. No measurable improvement is claimed; Coil may already have decoded to the target size.
+
+**[INSERT NEW SCREEN CAPTURES — before/after Bitmap heap dumps; not supplied]**
+
+### 2. Primitive accumulators instead of boxing (O2)
+
+**Problem.** `reviews.map { valueOf(it, criterion) }` created boxed `Double` values and intermediate collections. **Change.** A shared `Accumulator` uses `DoubleArray` and primitive counts in one pass; each candidate holds a primitive `score: Double`.
+
+**Illustrative before/after pattern (not a verbatim source excerpt):**
+```kotlin
+// Before
+val values = reviews.map { valueOf(it, criterion) }
+val average = values.average()
+// After: primitive accumulation pattern
+var sum = 0.0
+for (i in reviews.indices) sum += valueOf(reviews[i], criterion)
+val average = sum / reviews.size
+```
+
+The technical report records 95,876 boxed `java.lang.Double` allocations before and none afterward in the stress recording. The corresponding screenshots have not been supplied here.
+
+**[INSERT NEW SCREEN CAPTURES — Double before/after; not supplied]**
+
+### 3. Avoid temporary objects and use indexed loops (O3)
+
+**Problem.** Chains of `filter`, `groupBy`, `map`, sorting and `mapIndexed` created intermediate lists, iterators and `Pair` objects. **Change.** Indexed loops, pre-sized arrays, a reusable `CANDIDATE_ORDER` comparator and `Arrays.sort` replace repeated temporary allocations. The fingerprint combines occupancy entries commutatively rather than constructing a sorted map.
+
+| Class | Before allocations | After allocations |
+|---|---:|---:|
+| `ArrayList$Itr` | 56,264 | 4 |
+| `kotlin.Pair` | 30,305 | 196 |
+
+**[INSERT IMAGE 4 — Before: iterators]**
+
+**[INSERT IMAGE 14 — After: iterators]**
+
+**[INSERT IMAGE 5 — Before: Pair]**
+
+**[INSERT IMAGE 15 — After: Pair]**
+
+### 4. Memory-friendly data structures (O4)
+
+**Problem.** `groupBy`, `associate` and `associateBy` used `LinkedHashMap` with entry objects and boxed values. **Change.** `ArrayMap` is used for small restaurant-ID indexes, `MutableObjectIntMap<String>` stores primitive positions and `EnumMap` stores ranking results by criterion. These structures reduce allocation overhead for the expected collection sizes.
+
+| Class | Before allocations | After allocations |
+|---|---:|---:|
+| `LinkedHashMap$Entry` | 13,458 | 196 |
+| `androidx.collection.ArrayMap` | Not listed | 152 |
+| `EnumMap` | Not listed | 153 |
+
+**[INSERT IMAGE 6 — Before: Map]**
+
+**[INSERT IMAGE 16 — After: Map]**
+
+### 5. Avoid repeated UI objects and expensive formatting (O5)
+
+**Problem.** Recomposition created `RoundedCornerShape`, `SimpleDateFormat` and `String.format` objects repeatedly. **Change.** `PillShape`, `RowShape` and `ThumbnailShape` are reused; time and row text use `remember` with appropriate keys. The repository constructs the cutoff date using Calendar fields and a pre-sized StringBuilder.
+
+```kotlin
+// Illustrative reuse pattern
+private val ThumbnailShape = RoundedCornerShape(8.dp)
+// In a composable, reuse the shape rather than allocating it per row.
+```
+
+| Class | Before | After reported in technical documentation |
+|---|---:|---:|
+| RoundedCornerShape | 154 | Not listed |
+| Outline$Rounded | 31 | 9 |
+| SimpleDateFormat | 22 | Not listed |
+| Formatter | 26 | Not listed |
+| Formatter-related group | 150 | Not listed |
+
+**[INSERT IMAGE 1 — Before: RoundedCornerShape]**
+
+**[INSERT IMAGE 2 — Before: SimpleDateFormat]**
+
+**[INSERT IMAGE 3 — Before: Formatter]**
+
+**[VERIFY BEFORE INSERTING IMAGE 10 — Rounded results; project label says App_Kotlin_before]**
+
+**[VERIFY BEFORE INSERTING IMAGE 13 — No matches for forma; project label says App_Kotlin_before]**
+
+### Results
+
+| Operation | Time before | Time after | Allocated memory before | Allocated memory after |
+|---|---:|---:|---:|---:|
+| `computeAll` | 4.704 ms | 3.201 ms (-32%) | 1174.5 KB | 122.0 KB (-90%) |
+| `RankingFingerprint.of` | 1.536 ms | 0.834 ms (-46%) | 8.5 KB | 0.5 KB (-94%) |
+| `RankingMovement.apply` | 0.313 ms | 0.220 ms (-30%) | 32.8 KB | 12.6 KB (-62%) |
+| `RankingSnapshots.restore` | 0.495 ms | 0.304 ms (-39%) | 59.2 KB | 23.7 KB (-60%) |
+
+The Android emulator runtime-stat measurements reported in the technical document use equal workloads:
+
+| Workload | Metric | Before | After |
+|---|---|---:|---:|
+| 300 computeAll runs, no profiler | Time | 15.8 s | 6.9 s |
+| | Allocated bytes | 320 MB | 38 MB |
+| | GC events | 52 | 4 |
+| 150 computeAll runs, profiler | Time | 289.9 s | 132.2–164.2 s |
+| | Allocated bytes | 153 MB | 17 MB |
+| | GC events | 14 | 2 |
+| 3000 fingerprint runs, no profiler | Time | 4.9 s | 3.9 s |
+| | Allocated bytes (reported precision) | 18 MB | 0 MB |
+| | GC events | 1 | 0 |
+
+The JFR report also records 668 → 277 allocation samples and 350 → 256 CPU samples. These are sampling counts, not exact allocation totals. The benchmark and runtime-stat results are reported by the technical documentation; the raw logs were not supplied in this chat.
+
+**Interpretation and limitations.** Fewer temporary objects reduce allocation overhead and garbage-collection pressure. The stress recordings differ in duration, so their class counts illustrate the change in object types and order of magnitude rather than a controlled rate comparison. The equal-workload benchmarks provide the quantitative performance comparison. The production dataset is much smaller, so the real-world benefit is expected to be smaller. O1 is not claimed as a measured improvement. The O5 candidate screenshots require build verification because they show the before project label. No memory-leak claim is made from allocation counts alone.
+
 # Sprint 3 Corrections
 ## Business questions
 
@@ -549,4 +868,16 @@ With the data in the database, 83 recommendations were shown and 33 ended in a d
 
  
 ---
+## Other Sprint 3 corrections – Jerónimo Vásquez
+
+The corrections were integrated in `master` through branch `Fix-Sprint3`, PR #46, commit `f92bd39`. The technical report records 140 passing tests at integration and 171 after Sprint 4, with no failures and successful `assembleDebug`.
+
+- **Caching:** added thread-safe `MemoryCache` with per-entry TTL, LRU eviction, request deduplication and observable hit/miss statistics. `TieredDocumentCache` promotes disk reads to memory and respects disk persistence preferences. Coil uses a 64 MB disk cache and data-saving rules. Repositories use stale-while-revalidate.
+- **Local storage:** Room v3 migrations preserve reviews, occupancy, saved places, profile and outbox. DataStore replaces SharedPreferences for Home filters and settings. Encrypted session storage handles Keystore recovery. `ensureDataOwner` and `purgeUserData` prevent cross-account data leakage.
+- **Eventual connectivity:** `ConnectivityObserver` requires validated internet, handles captive portals and exposes metered connections. Persistent outbox retries transient errors, preserves pending data on 401 and sends an idempotency key (duplicate protection depends on backend support). Profile changes sync upon reconnection. WorkManager executes deferred writes and periodic prefetch (every three hours when enabled). Pending saved and occupancy changes are reapplied over downloaded data.
+- **Multi-threading:** network and Room use IO; CPU filtering uses Default; review refresh uses bounded concurrent requests; service initialization runs off the main thread.
+- **UI and reliability:** informative offline/error messages, automatic recovery, lifecycle-aware state collection, saved navigation state on rotation, map detachment and reuse of pin bitmaps, and prevention of overlapping refresh operations.
+
+<!-- Release APK, Firebase distribution and Sprint 4 BQ completion were not verified in the supplied evidence. -->
+
 # Application Releases & APKs
