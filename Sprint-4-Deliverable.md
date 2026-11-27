@@ -379,6 +379,11 @@ To refresh, the repository needs the restaurant list, the rating summaries and t
 
 For example, with 4 restaurants the logs show "Ranking: refresh done, 4/4 restaurants answered" followed by "cache=MISS … compute=…ms" the first time, and "cache=HIT" when the user switches to Taste and back.
 
+## Lifecycle-aware foreground cache refresh - Kevin Hernandez
+In the previous iteration of the app, cached data was only revalidated when the user manually pulled to refresh, refocused the app, or reconnected to the internet. To keep information such as crowding reports, restaurant ratings, and reviews fresh automatically without blocking the UI thread or wasting battery, I implemented a lifecycle-aware foreground coroutine watcher in `MainActivity.kt` that checks cache TTLs every 60 seconds while the app is online and in focus.
+
+Since this coroutine is tied to the Compose lifecycle, the loop suspends with `delay()` instead of blocking a thread and cancels automatically whenever the user backgrounds the app or goes offline. On each tick, `refreshStale(force = false)` runs independent repository checks concurrently via `coroutineScope { launch { ... } }`, fetching the data base only for resources whose TTL has expired. Finally, I separated the concurrency lock (`syncInFlight`) from the UI spinner state (`refreshing`) so silent background refreshes cannot overlap outbox flushes and never trigger the pull-to-refresh animation.
+
 ---
 # Caching Strategies
 ## Time-based cache for the viewing history – Sofía Alcalá
