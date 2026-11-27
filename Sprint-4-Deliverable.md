@@ -310,6 +310,98 @@ All three views show a banner with a specific message about what the user can st
 | Ranking freshness | 30-minute configurable TTL | Avoids redundant network refreshes. |
 | Thumbnails | Coil explicit target size | Requests image decoding at the displayed size. |
 
+## Functionalities and design details – Kevin Hernandez
+
+### a. Features
+
+#### Sprint 2
+| Feature | Category | Description |
+|---|---|---|
+| Core screens & unidirectional state flow | UI / Architecture | Built the initial Kotlin Compose screens with unidirectional data flow and state hoisting coordinated through `CampusEatsMainScreen` in `MainActivity.kt`, keeping `ui/` presentation separated from `data/` models and persistence. |
+| Filter-chip usage tracking | Answers a Type 2 BQ | Logs an analytics event every time a user taps a category chip on Discover or a quick-filter tag on Search, sending it to the backend to rank the most-used filters. |
+| Real-time Open/Closed filtering | Context aware | Evaluates each restaurant's opening hours against the phone's current time in `SearchView` to show live Open/Closed status and enable dynamic "Open Now" filtering. |
+| Campus Map with OpenStreetMap | External services | Integrated OpenStreetMap (OSM) in `MapView` and restaurant details to dynamically fetch and render map tiles of the Universidad de los Andes campus, showing nearby restaurants, their Open/Closed status, and their location relative to the user's GPS position when permission is granted. |
+
+#### Sprint 3
+| Feature | Description |
+|---|---|
+| Authentication bug fixes & testing | Fixed a bug preventing newly registered users from completing the initial onboarding survey on first access, and tested authentication flows across emulators and physical devices. |
+| Encrypted session storage | Upgraded `SessionStore` from plain-text `SharedPreferences` to `EncryptedSharedPreferences` backed by the Android Keystore, removing legacy plain-text session files under a zero-trust policy. |
+| Safe offline logout | Added an offline logout safeguard in `AuthViewModel` and `ProfileView` that warns users with an `AlertDialog` when pending outbox changes would be lost before confirming logout. |
+| Optimistic UI for pending reviews | Merged queued offline reviews from the Room outbox into `ReviewsListView` with a `"Pending sync"` indicator so users get immediate feedback before synchronization. |
+| Manual pull-to-refresh & freshness banner | Added Material 3 pull-to-refresh in `HomeView` to force cache revalidation, persisted `last_sync` timestamps in Room for relative offline staleness notices, and upgraded connectivity checks with `NET_CAPABILITY_VALIDATED` and `LocalWindowInfo.current.isWindowFocused`. |
+| Parallel outbox synchronization | Refactored `OutboxFlusher` to process different `OutboxKind` domains concurrently while keeping strict sequential order within each domain. |
+| Destination tag tracking (Type 5 BQ) | Replaced the earlier Type 5 BQ with anonymous tracking of restaurant tags whenever a user taps "Get directions", sending tag counts to the FastAPI backend. |
+| Version consolidation | Consolidated team branches and strengthened existing caching, storage, connectivity, and threading strategies across the Kotlin app. |
+
+#### Sprint 4
+| Feature | Description |
+|---|---|
+| My Reviews (new view & endpoint) | Added a dedicated screen accessible from Profile displaying a review summary (total count and average rating) and a newest-first list of the user's own reviews with category ratings, dietary tags, comments, and navigation to restaurant details, backed by `GET /me/reviews`. |
+| Review drafts persistence | Added `ReviewDraftStore` to automatically save in-progress reviews per restaurant as JSON files in app-private storage, restore them on return with a "Discard draft" banner, and delete them on logout or account switch. |
+| Foreground TTL cache watcher | Added a 60-second lifecycle-aware coroutine loop in `MainActivity.kt` that silently revalidates expired caches while the app is online and in focus without triggering the pull-to-refresh spinner. |
+| Tag-visit BQ Power BI integration (Sprint 3 correction) | Connected `POST /analytics/tag-click` and `GET /analytics/tag-clicks` to a live Power BI dashboard showing top tags, visit share, and ranked breakdown. |
+| Bug fixes, TTL tuning & design consolidation (Sprint 3 corrections) | Fixed the `MapView` OSM crash and Login/Register scrolling issues, tuned TTLs for Reviews, Occupancy, and Review Summaries, adjusted caching to network-first falling back to cache, and consolidated UI design consistency between the Kotlin and Flutter apps. |
+
+### b. Business questions
+
+| BQ | Author | Type | Sprint | Rationale |
+|---|---|---|---|---|
+| Which filters (diet, budget, distance, available time) are most commonly used when searching for a place to eat? | Kevin Hernandez | 2 | 2 | Reveals whether students prioritize dietary restrictions, convenience, or cuisine types when searching, helping the team optimize default sorting and highlight the most in-demand filters. |
+| What are the main tags restaurants have when a user decides to visit it? | Kevin Hernandez | 5 | 3 (Power BI dashboard connected in 4) | Identifies which restaurant attributes actually motivate visits (tracked anonymously on "Get directions"), helping the team prioritize high-impact categories and giving partner restaurants insight into what students value most. |
+
+### c. Eventual connectivity
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Profile logout | Safe offline logout guard | Intercepts logout when offline with pending outbox items and displays an `AlertDialog` so users do not accidentally discard unsynchronized reviews, favorites, or analytics. |
+| Reviews list | Optimistic UI + save locally and sync | Reads pending `OutboxKind.REVIEW` entries from Room and merges them at the top of `ReviewsListView` with a `"Pending sync"` badge until the outbox flusher confirms delivery. |
+| Home & connectivity monitoring | Validated connectivity detection + freshness transparency | Uses `NET_CAPABILITY_VALIDATED` and `LocalWindowInfo.current.isWindowFocused` to detect real internet access without false positives and display the relative age of cached data from `last_sync`. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| My Reviews & Reviews List | Network falling back to cache + Optimistic UI | Both screens remain usable offline with a yellow banner showing how long ago reviews were fetched from the backend, and `MyReviewsView` merges pending offline reviews with a `"Pending sync"` tag that automatically syncs and updates once online. |
+
+### d. Local storage
+
+#### Sprint 3
+| Storage | What | Why |
+|---|---|---|
+| `EncryptedSharedPreferences` (Android Keystore) | Session JWT token and user credentials (`SessionStore`) | Protects sensitive authentication data with AES256-GCM encryption and permanently removes legacy plain-text preference files on initialization so exposed tokens cannot remain valid. |
+| Room (`cache_documents`) | `last_sync` timestamp | Persists the last successful network refresh time alongside cached data so offline freshness banners survive app restarts. |
+
+#### Sprint 4
+| Storage | What | Why |
+|---|---|---|
+| App-specific internal files (JSON in `filesDir/review_drafts/`) | In-progress review drafts per restaurant (`draft_<id>.json`) | Each draft is a small per-restaurant form state always read and written as a single JSON object without relational queries; saving in `context.applicationContext.filesDir` keeps it private to the app, and `clearAll()` deletes all drafts on logout (`AppServices.purgeUserData`) or account switch (`AppServices.ensureDataOwner`). |
+
+### e. Multi-threading
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Outbox synchronization (`OutboxFlusher`) | Concurrent coroutines per `OutboxKind` (`coroutineScope`) + `Mutex` and `Collections.synchronizedSet` | Synchronizes independent domains (reviews, favorites, occupancy, analytics) in parallel while preserving sequential order within each domain, reducing total reconnection sync time and isolating domain-specific failures. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Foreground cache freshness watcher (`MainActivity`) | Lifecycle-aware `LaunchedEffect` coroutine loop (`delay(60_000L)`) + `coroutineScope { launch { ... } }` + decoupled `syncInFlight` lock | Checks cache TTLs every 60 seconds while online and focused without blocking a thread, cancels automatically when backgrounded or offline, runs independent repository checks concurrently, and prevents silent refreshes from overlapping flushes or triggering the pull-to-refresh spinner. |
+| Review draft persistence (`ReviewDraftStore`) | `withContext(Dispatchers.IO)` | Moves JSON serialization and disk reads/writes off the main thread so editing or leaving `WriteReviewView` never blocks the UI. |
+
+### f. Caching
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Home & repositories | Manual cache invalidation (pull-to-refresh) + staleness tracking | Lets users bypass TTL policies on demand with `force = true` while online and displays the relative age of cached data via `DateUtils` whenever offline. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| My Reviews & restaurant reviews (`ReviewRepository`) | Reused two-tier TTL cache (`MemoryCache` + `DocumentCache` with `CachePolicy` and `CacheTtl.REVIEWS`) | Caches `/me/reviews` and per-restaurant reviews in memory and Room, skips network requests while TTLs are fresh, reuses `fetchedAt` metadata (`myReviewsLastSync()` and `documentCache.fetchedAt`) for offline banners without duplicate keys, and clears personal review caches on logout or account switch via `clearMyReviewsCache()`. |
+
 # New screens for this Sprint
 ## My Reviews - Kevin Hernandez
 
