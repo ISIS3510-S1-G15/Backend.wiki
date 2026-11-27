@@ -852,6 +852,18 @@ With the data in the database, 83 recommendations were shown and 33 ended in a d
 
 <img width="900" alt="Power BI dashboard of the BQ Type 5 connected to the PostgreSQL database" src="images/camilo-s4-bq5-dashboard-db.png" />
 
+
+### Kevin Hernandez. What are the main tags restaurants have when a user decides to visit it? (Type 5)
+
+**Feedback:** In the last Sprint there wasn't an integration for this business question even when it was implemented in the app. 
+
+To answer the business question, I implemented an analytics pipeline that connects the app to the backend and feeds a live Power BI dashboard. Whenever a user taps the “Get directions” button—signaling an actual decision to visit—the app sends that restaurant’s tags to `POST /analytics/tag-click`, which initializes or increments a visit counter for each tag in the database. Then, `GET /analytics/tag-clicks` returns all registered tags ordered from most to least visited, and the Power BI dashboard consumes this endpoint directly so the information updates every time it is refreshed.
+
+In the dashboard, top summary cards highlight the leading tags, their share of total visits, and the overall visit volume, while a ranked bar chart and a breakdown table compare how much each individual tag contributes to total decisions. This answers the business question by revealing which restaurant attributes genuinely motivate users to visit rather than just browse. For example, if a small set of tags consistently captures a large share of visits, the team can prioritize those categories on the Home screen or in default filters, while third-party restaurants gain clear insight into the qualities students value most when deciding where to eat.
+
+<img width="900" alt="What are the main tags restaurants have when a user decides to visit it? (Type 5) PowerBI board" src="https://github.com/user-attachments/assets/745998ab-0657-46a6-8f82-3bab6fd5df1d" />
+
+
 ## Other Sprint 3 corrections – Camilo Tellez
 
 **Multi-threading: the Map isolate could never return.** Fixed with the `CoalescingRunner` and the 50 m throttle, explained and measured in the Micro-optimization section.
@@ -864,7 +876,8 @@ With the data in the database, 83 recommendations were shown and 33 ended in a d
 
 <img width="300" alt="Cosechas photo loaded from image_url" src="images/camilo-s4-cosechas_photo.png" />
 
-### Kevin Hernandez
+## Other Sprint 3 Corrections - Kevin Hernandez
+
 * Fixed a bug where the app would crash when accesing the Map View due to incorrect configuration of OSM
 * Fixed a bug causing the Log In and Sign In screens to not be scrollable when they should be
 * Updated TTL for Reviews, Occupancy and Review Summaries for them to reflect real life better
