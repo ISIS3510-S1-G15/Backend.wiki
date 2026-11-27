@@ -13,7 +13,28 @@
 ---
 # Value proposition of our app
 
-Campus Eats helps students discover and compare campus restaurants using location, food preferences, reviews and occupancy information. The application extends this experience with saved places, viewing history and rankings by multiple criteria. Offline access, local storage and synchronization allow students to continue using available information during connectivity interruptions. These features support more informed dining decisions and provide aggregated interaction data that can guide product improvements.
+**Campus Eats helps Uniandes students decide where to eat on campus quickly and with confidence: what is open, how crowded it is right now, what fits their budget and diet, and what other students think, all in one free app that keeps working when the connection fails.**
+
+### The problem we solve
+There are many restaurants, cafés and snack spots around Universidad de los Andes, but the information to choose between them is scattered across Instagram, WhatsApp groups, Google Maps and word of mouth. Students have short breaks between classes, so they often walk to a place that turns out to be packed, closed or without options for their diet, or they end up repeating the same place because comparing takes too long.
+
+### Who gets value and how
+| Who | Their pain | How Campus Eats creates value |
+|---|---|---|
+| **Students** (main users) | Little time between classes, tight budgets, dietary restrictions, uncertainty about crowds | Find and compare every campus option in one place; see the **real-time crowding level** reported by other students before walking there; get recommendations that match their survey answers, location and the time of day; read and write reviews by category (taste, service, value, diet options) |
+| **Students in a hurry** | Spending minutes comparing before deciding | **Today's Pick** (best rated place open right now), the personalized **match score** on the Map, **Top Ranking** by criteria and **Quick Pick**, a one-tap shortcut to the place the student usually chooses at that meal moment, shown only when they take longer than other students to decide |
+| **Students with bad connectivity** | Campus Wi-Fi and mobile data are unreliable inside buildings | Reviews, saved places, history, rankings and the map keep working offline. Reviews, saves and other changes made without internet are kept on the phone and sent automatically when the connection returns, and the app always says clearly what is pending |
+| **Partner restaurants** | Hard to reach students through generic channels; no visibility of their peak hours | Targeted visibility to a high-volume, repeat-visit student audience, aggregated and anonymous insights such as traffic by time slot and review summaries, and honest feedback from categorized reviews |
+| **Our product team** (analytics persona) | Not knowing which features help students decide | An analytics pipeline (FastAPI + PostgreSQL + Power BI) that answers business questions about real usage, for example how long students take to choose a place and whether our shortcuts reduce that time |
+
+### What makes it different from the current alternatives
+- **Campus-specific and live:** Google Maps does not know how crowded a campus café is *right now*; Campus Eats does, because students report it and the level is averaged over the last hour.
+- **Built around the student's constraints:** budget, diet, meal moment and walking distance shape what the app shows first.
+- **Designed for real campus conditions:** offline-first features, so the app is still useful in a basement classroom or with no data plan.
+- **Same experience on every phone:** two native mirror apps (Flutter and Kotlin) that share one backend and one design.
+
+### Business model
+The app is **free for students**: charging them would block adoption in a budget-constrained audience. Revenue comes from **standard in-app advertising** aimed at food businesses and other advertisers interested in the student population (Sprint 1 decision). Ads are clearly separated from recommendations: Today's Pick, the match score, Top Ranking and Quick Pick are calculated only from ratings, opening hours, crowding and the student's own choices, never from payments. In the future, aggregated and anonymous insights could be offered to partner restaurants as an additional service.
 
 <!-- Team: verify this summary against the original value proposition before submission. -->
 
