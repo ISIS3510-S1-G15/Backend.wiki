@@ -283,6 +283,12 @@ For example, a student checks the ranking at 11:13 with internet. Later, in a cl
 
 <img width="300" alt="Top Ranking offline: refresh queued" src="images/camilo-s4-ranking_offline_queued.png" />
 
+## My Reviews and Review List offline - Kevin Hernandez
+When offline the users can still access both My Reviews and Review List screens but they will be shown a yellow banner in the upper part of the screen indicating how long ago the data was last retrieved from the backend. Additionally, same as in the Review List view, in the new My Reviews screen users will also be able to see the reviews they wrote while offline with a different style and a tag indicating they are Pending to Sync. Once online, the reviews will be automatically push to the data base and will change their appearance to the standard.
+
+<img width="250" height="550" alt="My Reviews offline with a Pending to Sync review and the yellow banner" src="https://github.com/user-attachments/assets/031a905b-7d53-4157-9fee-c6b57d35b4e7" />
+<img width="250" height="550" alt="Review List Screen while offline showing the yellow banner" src="https://github.com/user-attachments/assets/236de890-240e-4cf6-9f58-3ef2525f8ae1" />
+
 ---
 # Local Storage Strategies
 ## Viewing history in a file – Sofía Alcalá
@@ -322,6 +328,28 @@ The data is relational: many rows with the same columns, always read by criterio
 For example, Cosechas was 2nd yesterday and today new reviews move it to 1st. The new order is saved in slot 0, yesterday's order goes to slot 1, and the card of Cosechas shows "▲ 1". If the student opens the screen offline tomorrow, both versions are still in the database, so the ranking and its arrows show the same.
 
 The photos downloaded from `image_url` are stored as files in the app support folder (explained in the Sprint 3 corrections).
+
+## Review Drafts as a file in local directory -  Kevin Hernandez
+
+In the last iteration of the app, when a user closed the app or left the Write Review screen and went back to keep writing they would have to start over. To solve this inconvenience, I implemented a feature where the app would take the information the user had in the review they were writing and create a JSON file with the following structure: 
+
+`{
+  "taste": 4,
+  "attention": 5,
+  "price": 3,
+  "options": 4,
+  "dietary_options": [
+    "Vegetarian",
+    "Gluten-Free"
+  ],
+  "comment": "Great lunch combo, fast service."
+}`
+
+then it would save it on the app private directory using `context.applicationContext.filesDir` where it would sit and wait until the user comes back to finish the review. When the user comes back, the app will look for a draft and fill up the information previously input by the user giving the option to discard the draft with a button in the upper part of the screen.
+
+<img width="250" height="550" alt="Write Review Screen showing the Discard draft banner" src="https://github.com/user-attachments/assets/eca59058-d52e-4511-a605-4892527cc691" />
+
+To ensure data privacy, the app erases the draft when the user logs out using the `clearAll()` function on `ReviewDraftStore.kt`. Following the same logic, if a session expires, a new user can't access the draft since we make sure to check whether that user is the author of the data or not when we execute `AppServices.ensureDataOwner(userId)`
 
 ---
 # Multi-threading Strategies
