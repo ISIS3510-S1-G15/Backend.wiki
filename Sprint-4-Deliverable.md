@@ -734,7 +734,9 @@ val average = sum / reviews.size
 
 The technical report records 95,876 boxed `java.lang.Double` allocations before and none afterward in the stress recording. The corresponding screenshots have not been supplied here.
 
-**[INSERT NEW SCREEN CAPTURES — Double before/after; not supplied]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/26b5eb4b-d9ae-4b94-8cc8-812653ed4d58" />
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/4384ff2f-8c67-4529-80c3-3e783b986f99" />
+
 
 ### 3. Avoid temporary objects and use indexed loops (O3)
 
@@ -745,13 +747,13 @@ The technical report records 95,876 boxed `java.lang.Double` allocations before 
 | `ArrayList$Itr` | 56,264 | 4 |
 | `kotlin.Pair` | 30,305 | 196 |
 
-**[INSERT IMAGE 4 — Before: iterators]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/a40c2ef2-0129-4aa6-a29e-d82fcf0c87a8" />
 
-**[INSERT IMAGE 14 — After: iterators]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/8926d1af-4899-4392-8637-1801f28d7ffc" />
 
-**[INSERT IMAGE 5 — Before: Pair]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/2682767b-f2bf-4a3c-9c58-43dedcb66d8d" />
 
-**[INSERT IMAGE 15 — After: Pair]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/545d2526-0717-467f-893a-54140c86035c" />
 
 ### 4. Memory-friendly data structures (O4)
 
@@ -763,9 +765,9 @@ The technical report records 95,876 boxed `java.lang.Double` allocations before 
 | `androidx.collection.ArrayMap` | Not listed | 152 |
 | `EnumMap` | Not listed | 153 |
 
-**[INSERT IMAGE 6 — Before: Map]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/80cb9f2b-580a-428d-b1b5-f111e0f2edad" />
 
-**[INSERT IMAGE 16 — After: Map]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/c1a34a49-a8ab-415b-9ff6-5a8a83bd78f9" />
 
 ### 5. Avoid repeated UI objects and expensive formatting (O5)
 
@@ -785,15 +787,14 @@ private val ThumbnailShape = RoundedCornerShape(8.dp)
 | Formatter | 26 | Not listed |
 | Formatter-related group | 150 | Not listed |
 
-**[INSERT IMAGE 1 — Before: RoundedCornerShape]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/2b7c5585-e04a-4d80-9faa-94f021355cc8" />
 
-**[INSERT IMAGE 2 — Before: SimpleDateFormat]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/d0f06681-953f-4e99-8f99-f55a47dfed41" />
 
-**[INSERT IMAGE 3 — Before: Formatter]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/f4c0a82c-e4bb-42ea-b59d-9737eb959886" />
 
-**[VERIFY BEFORE INSERTING IMAGE 10 — Rounded results; project label says App_Kotlin_before]**
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/fac47740-6a55-4ae2-a1b2-0fae13d54c23" />
 
-**[VERIFY BEFORE INSERTING IMAGE 13 — No matches for forma; project label says App_Kotlin_before]**
 
 ### Results
 
