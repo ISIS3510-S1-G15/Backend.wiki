@@ -622,7 +622,6 @@ Sprint 3 cached network responses; Sprint 4 additionally caches computation resu
 
 TTL is 30 minutes, scaled by the user's freshness preference. The hierarchy is inspired by Glide/Picasso; the debug indicators help identify the source. Coil provides image memory and disk caching. The final implementation replaces the preliminary fixed-entry AndroidX LRU design with a memory-budgeted Android LRU.
 
-**[INSERT NEW SCREEN CAPTURE — Ranking cache HIT/MISS Logcat and colored source indicators; not supplied]**
 
 # Micro-optimization strategies
 
