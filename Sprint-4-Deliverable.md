@@ -626,6 +626,8 @@ Sprint 3 cached network responses; Sprint 4 additionally caches computation resu
 
 TTL is 30 minutes, scaled by the user's freshness preference. The hierarchy is inspired by Glide/Picasso; the debug indicators help identify the source. Coil provides image memory and disk caching. The final implementation replaces the preliminary fixed-entry AndroidX LRU design with a memory-budgeted Android LRU.
 
+## Reusing the Existing Cache for Reviews & Freshness- Kevin Hernandez
+Rather than building a new caching mechanism, I reused the app's existing `DocumentCache`, `MemoryCache`, and `CachePolicy` already wired into `ReviewRepository.kt` to cache both per-restaurant reviews and the user's own reviews (`my_reviews`). When fetching `/me/reviews`, `myReviews()` saves the response in memory and on disk with `policy.now()`, while `cachedMyReviews()` and `revalidateMyReviews(force)` read from that cache and skip network calls whenever `CacheTtl.REVIEWS` is still fresh. To power the offline freshness banners without creating extra timestamp keys in LocalStore, I reused the `fetchedAt` metadata already saved by DocumentCache. I added `myReviewsLastSync()` in `ReviewRepository.kt` for MyReviews View and queried `services.documentCache.fetchedAt(CacheKeys.reviews(restaurantId))` in `MainActivity.kt` for ReviewsList View, falling back to the global `lastSyncTime` when needed. Finally, `clearMyReviewsCache()` is called inside `AppServices.purgeUserData()` and `AppServices.ensureDataOwner(userId)` so cached personal reviews are cleared on logout or when switching accounts. 
 
 # Micro-optimization strategies
 
