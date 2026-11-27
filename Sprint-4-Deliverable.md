@@ -201,7 +201,21 @@ All three views show a banner with a specific message about what the user can st
 
 ---
 # New screens for this Sprint
-## My Reviews: A Screen that shows all the user's reviews if they have written any.
+## My Reviews - Kevin Hernandez
+
+Ever since the first design, the team didn't considered the users would want a way to effectively see their own reviews since it wasn't in the scope of the value we wanted the app to provide. However, it could become impossible to know if you had written a review since the Restaurants' review list doesn't display a clear distinction between reviews, meaning every review regardless of its author was effectively the same. That's why we decided it could be useful for the user to be able to have a dedicated screen where they could see their reviews and a summary of those to better track them.
+
+### What the user sees
+To access this new screen you must go to the bottom of the Profile screen and press the "My Reviews" button. This will direct users to a new view where they'll be welcomed by an overview of their reviews, indicating how many they have written and the average rating of all the reviews followed by a list where they can scroll through their written reviews if they have any. The reviews are organized from newer to older and you can tap on any of the reviews to go directly to the restaurant details screen. Each review features the Restaurant's name followed by the general rating, the 4 categories to rate (Taste, Service, Value and Dietary options) and their star ratings, the dietary options tags if the user selected any when writing the review and finally the text input in the review.
+
+In order to retrieve an user's reviews we exposed a new endpoint on the backend `GET /me/reviews` that fetches the logged user reviews so that we can comfortably render them on the screen. 
+
+When the user is offline they will see a yellow banner indicating how long ago the reviews where brought from the backend and they will also be able to see any reviews they have written while offline but they will have a tag under the restaurant's name indicating it is Pending to sync.
+
+<img width="240" height="550" alt="My Reviews Screen without reviews" src="https://github.com/user-attachments/assets/37001a92-537e-4700-aac6-8ce77f4bad11" />
+<img width="240" height="550" alt="My Reviews Screen with some reviews while online" src="https://github.com/user-attachments/assets/f3943733-4682-4b05-a8f8-2ea575f34c6d" />
+<img width="240" height="550" alt="My Reviews Screen offline featuring a pending review" src="https://github.com/user-attachments/assets/a39fca51-dc84-46eb-a0bc-89884e496395" />
+
 ## Recently Viewed – Sofía Alcalá
 
 Before this sprint, the "Recently Viewed" section in the Saved screen did not show what the user had actually viewed. It simply listed the first four restaurants that were not saved, in the order of the catalog, so a restaurant the user had opened many times could never appear there. I replaced it with a new view that shows the real history of restaurants the user has opened.
