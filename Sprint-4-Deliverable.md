@@ -735,6 +735,7 @@ data/local/AppDatabase.kt
 Single source of truth with reactive reads and atomic writes. The UI never keeps its own copy of the history: both the Saved preview and the History screen observe a Room Flow, so any change (a new view, a removal, a server sync) is reflected immediately on both screens. Writes are executed inside transactions, so incrementing a counter can never lose a view even if two openings happen at the same time.
 
 data/local/AppDao.kt
+
 <img width="583" height="73" alt="image" src="https://github.com/user-attachments/assets/65c4c809-91e6-4379-8d07-1ec2d0137fb3" />
 
 data/local/LocalStore.kt
