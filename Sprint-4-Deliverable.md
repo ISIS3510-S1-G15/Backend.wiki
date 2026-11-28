@@ -921,6 +921,30 @@ Since this coroutine is tied to the Compose lifecycle, the loop suspends with `d
 
 
 # Caching Strategies
+
+
+## Two-Level TTL Cache (Memory → Room → Network) with Request De-duplication for History Sync - Alejandro Franco
+Where and why. Applied to the synchronization of the history with GET /me/recent-views. Before this strategy, the app requested the full history from the server every time the Saved tab or the History screen was opened and also every 60 seconds from the periodic refresh, even if nothing had changed. Since the history only changes through actions already applied locally, most of those requests were redundant: they consumed mobile data, battery and backend capacity.
+Two-level cache with TTL (memory → Room → network). A freshness TTL of 2 minutes was added to the app's existing CacheTtl policy, and it is scaled by the user's cache freshness preference (short / normal / long). The lookup goes first to an in-memory MemoryCache (L1), then to the last sync timestamp persisted in Room (L2, survives restarts) and only goes to the network when both are stale.
+
+data/cache/CachePolicy.kt
+<img width="433" height="45" alt="image" src="https://github.com/user-attachments/assets/622a1454-b61f-406d-a2cf-e4f69c8b2a27" />
+
+data/remote/RecentViewsRepository.kt
+<img width="931" height="185" alt="image" src="https://github.com/user-attachments/assets/6f2f5283-033c-47dc-a796-e9c0e6824d5f" />
+
+Request de-duplication and correct invalidation. MemoryCache.getOrLoad shares a single in-flight request: if the Saved tab, the History screen and the periodic refresh ask at the same time, only one network call is made and all of them receive its result. The cache is invalidated when it could become wrong: on Clear cache, on logout and on account change, so a new user never gets another user's history marked as fresh.
+
+AppServices.kt
+<img width="407" height="160" alt="image" src="https://github.com/user-attachments/assets/c9e6cec5-8ee2-4717-bf40-278a99b92596" />
+
+Visible state and manual override. The History screen shows Updated at HH:mm · cached when the data comes from cache, and a Refresh action that bypasses the cache (force = true). The behaviour was verified with automated checks: first open → network; reopen within 2 minutes → memory hit (0 requests); after 2 minutes → network; restart → disk hit; 3 concurrent calls → 1 request; TTL multiplier respected.
+
+ui/RecentlyViewedView.kt
+<img width="685" height="103" alt="image" src="https://github.com/user-attachments/assets/ec95ee16-b799-4906-a2e4-796084956a08" />
+
+
+
 ## Time-based cache for the viewing history – Sofía Alcalá
 
 For this sprint, the Recently Viewed feature uses a time-based cache (TTL, time to live) for the history that comes from the backend. In Sprint 3 I implemented an LRU cache for search results, which removes entries when the cache is full, based on how recently they were used. This time the cache is different: entries are not limited by size but by time, so the history is reused for two minutes and then considered stale.
