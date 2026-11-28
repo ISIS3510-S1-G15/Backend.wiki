@@ -1322,6 +1322,53 @@ Related micro-optimizations from the Performance class: #7 flatter layouts inste
 
 **What the numbers show.** The new version was faster in all 3 runs, 6% on average. The gain in time is moderate because most of the cost of a card is the rest of its content (texts, stars, chips and the comment), and the grid was only one part of it. The structural change is the important one: mounting 200 cards now creates **1 scrollable instead of 201**, so 200 viewports, scroll positions and gesture detectors are no longer created, laid out and kept in memory. The times vary between runs (from 12.1 s to 15.1 s before), which is normal on a phone with other apps and the screen on; this is why before and after are alternated inside each run and the comparison is made run by run. In the real app each restaurant has few reviews today, so the student does not notice it yet, but the old version would get slower with every review, because the Reviews list builds all its cards at once.
 
+## APK & Bundle Size Reduction and Unused Resource Removal - Kevin Hernandez
+
+Following the course performance guidelines (*Micro-Optimizations* #8 **Use linters and code analyzers**, #10 **Reduce APK and bundle size**, and #11 **Remove unused resources**), I audited and optimized the release build of the Android application (`com.uniandes.campuseats`) to reduce binary footprint, download size, and DEX loading overhead.
+
+### 1. Baseline Analysis (Before)
+
+Using Android Studio's **Build → Analyze APK...** tool on the unoptimized `release` build (`assembleRelease`), we identified the primary contributors to the **15.8 MB** APK (**15.2 MB** estimated download size):
+
+* **DEX bytecode (90.4% of download size):** Three uncompressed DEX files totaling `49.4 MB` raw (`13.8 MB` compressed) — `classes.dex` (`7.1 MB`), `classes2.dex` (`3.6 MB`), and `classes3.dex` (`3.1 MB`) — caused by disabled R8 shrinking and large transitive dependencies such as `material-icons-extended`, Jetpack Compose, Room, Coil, and `osmdroid`.
+* **Resources & locale tables (8.8% of download size):** `res/` (`1.2 MB`) and `resources.arsc` (`491.3 KB`), inflated by default unused XML resources and 80+ locale string tables bundled by AndroidX/Material libraries.
+* **Debug artifacts in release:** `DebugProbesKt.bin` (`1.7 KB` raw), a `kotlinx.coroutines` debugging file not needed in production builds.
+* **Native libraries (`lib/`):** Only `58.9 KB` (`0.2%`), confirming that ABI splitting was unnecessary compared to code and resource shrinking.
+
+<img width="1460" height="560" alt="Baseline APK Analyzer breakdown before optimizations" src="https://github.com/user-attachments/assets/215009e2-3a93-40da-a176-312c69502c7a" />
+
+---
+
+### 2. Applied Micro-Optimizations
+
+1. **R8 Code & Resource Shrinking (`app/build.gradle.kts`, `app/proguard-rules.pro`):**
+   * Enabled `isMinifyEnabled = true` and `isShrinkResources = true` in the `release` build type using `proguard-android-optimize.txt` and a dedicated `app/proguard-rules.pro`.
+   * Added `-dontwarn com.google.errorprone.annotations.**` in `proguard-rules.pro` to handle compile-time Error Prone annotations referenced by Google Tink (`androidx.security:security-crypto:1.1.0`) without disabling strict R8 checks.
+   * Removed unreachable classes, methods, and unused vector icons from `material-icons-extended` and other dependencies, consolidating bytecode from 3 DEX files down to 1.
+
+2. **Library Locale Filtering (`app/build.gradle.kts`):**
+   * Configured `androidResources { localeFilters += listOf("en", "es") }` to strip unused third-party translation tables from `resources.arsc`, keeping only English and Spanish.
+
+3. **Release Packaging Cleanup (`app/build.gradle.kts`):**
+   * Excluded `DebugProbesKt.bin` via `packaging { resources { excludes += "DebugProbesKt.bin" } }` so coroutine debug metadata is omitted from release builds.
+
+4. **Static Analysis & Unused Resource Removal (Android Lint):**
+   * Ran Android Studio's **Refactor → Remove Unused Resources...** inspection (Android Lint), which detected **7 unused template color declarations** (`purple_200`, `purple_500`, `purple_700`, `teal_200`, `teal_700`, `black`, `white`) in `app/src/main/res/values/colors.xml`, and removed them cleanly.
+
+<img width="1822" height="785" alt="Android Lint unused resource detection in colors.xml" src="https://github.com/user-attachments/assets/9295bd88-5cca-44b7-9099-8368e51e931c" />
+
+---
+
+### 3. Results (Before vs. After)
+
+Comparing the baseline release APK against the optimized release APK using Android Studio's **Compare with previous APK...** tool yielded an **80.4% total APK size reduction**:
+
+<img width="741" height="672" alt="APK Analyzer side-by-side comparison before and after optimization" src="https://github.com/user-attachments/assets/505d5639-69bf-427b-9b15-866280985db9" />
+
+
+#### 4. Runtime Verification
+
+The minified `release` APK was installed and verified end-to-end across core flows — Authentication (`EncryptedSharedPreferences`), Home feed, OpenStreetMap (`osmdroid`), My Reviews, Write Review drafts (Room persistence), and Top Ranking — confirming that R8 shrinking and obfuscation preserved all runtime functionality with zero crashes.
 
 # Sprint 3 Corrections
 ## Business questions
