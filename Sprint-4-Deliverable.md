@@ -727,21 +727,17 @@ Where and why. Applied to the persistence of the Recently Viewed history. Initia
 Dedicated table with index and safe migration. A recent_views table was added with the restaurant id as primary key and an index on lastViewedAt, which is the column used for ordering and pruning. The database version was increased from 4 to 5 with an explicit migration, so existing users keep all their data (no destructive migration). Any history previously saved as a JSON document is imported automatically into the new table on first launch.
 
 data/local/Entities.kt
-
 <img width="773" height="190" alt="image" src="https://github.com/user-attachments/assets/4b5e211c-17be-4833-8cef-58a4e587a38a" />
 
 data/local/AppDatabase.kt
-
 <img width="1050" height="191" alt="image" src="https://github.com/user-attachments/assets/74462239-f617-4549-a24b-3d26cf3cf6c1" />
 
 Single source of truth with reactive reads and atomic writes. The UI never keeps its own copy of the history: both the Saved preview and the History screen observe a Room Flow, so any change (a new view, a removal, a server sync) is reflected immediately on both screens. Writes are executed inside transactions, so incrementing a counter can never lose a view even if two openings happen at the same time.
 
 data/local/AppDao.kt
-
 <img width="583" height="73" alt="image" src="https://github.com/user-attachments/assets/65c4c809-91e6-4379-8d07-1ec2d0137fb3" />
 
 data/local/LocalStore.kt
-
 <img width="840" height="240" alt="image" src="https://github.com/user-attachments/assets/a453e47c-8a3a-406d-8e75-3880a612c4ce" />
 
 Retention and data lifecycle. To keep storage bounded, only the last 50 places from the last 30 days are kept (pruned on every write, on every sync and on app start). The history is user data and not cache: the Clear cache action in Settings does not delete it, while logout or an account change wipes it so another user never sees someone else's history.
