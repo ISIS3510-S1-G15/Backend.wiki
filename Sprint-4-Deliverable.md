@@ -642,6 +642,29 @@ When offline the users can still access both My Reviews and Review List screens 
 <img width="250" height="550" alt="Review List Screen while offline showing the yellow banner" src="https://github.com/user-attachments/assets/236de890-240e-4cf6-9f58-3ef2525f8ae1" />
 
 ---
+## Offline reviews and My Reviews – Juan Felipe Ochoa
+
+In Sprint 3 a review could not be written without internet: the form was kept but "Submit" was disabled. That was corrected in this sprint. Now the student can always submit, nothing they write is lost, and the app is honest about what has and has not been posted ([PR #106](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/106)).
+
+| Id | Event | System response | Anti-patterns avoided | Strategy | Storage | Data |
+|---|---|---|---|---|---|---|
+| JF-2 (corrected) | The student submits a review without internet | The review is saved on the phone. A message and the thank-you screen say it "is saved and will be posted when you're back online"; it appears on top as "Pending sync" in Reviews and in My Reviews; it is sent automatically when the connection returns | #4 lost content, #9 unexpected result from background process | Save locally and sync (queue) | Hive `pending_reviews` | Key-value <restaurantId, review> |
+| JF-8 | The student opens My Reviews without internet | Shows the copy saved on the phone with the pending reviews on top, and "You're offline · N changes waiting to sync" (or the date of the copy) | #3 non-informative message, #4 lost content | Cache then network | Hive `my_reviews` | Key-value <user, saved list> |
+| JF-9 | The student opens My Reviews offline for the first time | Explains that it needs internet once and loads by itself when the connection returns | #7 unavailable after recovery, #8 unclear behavior | Cache then network | — | — |
+| JF-10 | The connection returns with pending reviews | "Syncing N changes…", the reviews are sent and the ratings refreshed; if the server rejects one, the student is told | #9 unexpected result from background process | Sync on reconnection | Hive | — |
+
+Design decisions:
+- **One pending review per restaurant.** The backend keeps one review per student and restaurant, so writing twice offline for the same place replaces the first review instead of sending two.
+- **Only connection problems are queued.** A timeout or a server error (5xx) is retried later; a review rejected by the server (4xx) keeps the form open with the error, because retrying would never work.
+- **Pending reviews belong to one account.** They are only sent with their owner's session. If the student logs out offline with pending reviews, the app warns that they will be lost.
+
+<img width="437" height="1015" alt="my reviews offline" src="https://github.com/user-attachments/assets/6a3b0709-0b26-4b5a-9beb-6fb81f8adcf8" />
+<img width="417" height="978" alt="offline-write-review png" src="https://github.com/user-attachments/assets/319261a6-01c3-4fad-a51b-fa717131f821" />
+<img width="440" height="1012" alt="send a review offline" src="https://github.com/user-attachments/assets/95b5b2f8-d2a3-489e-a640-a0464d57a3ea" />
+<img width="412" height="648" alt="offline-reviews-saved png" src="https://github.com/user-attachments/assets/bbf76b72-4550-49c3-b541-0a1940252bf3" />
+
+_My Reviews offline with the pending review first, and the same screen a few seconds after the connection returned._
+---
 ## Top Ranking offline – Jerónimo Vásquez
 
 **Cache then network.** `RankingViewModel.open()` restores a Room snapshot first, recalculates locally, and refreshes from the backend if connectivity is validated and the data is stale.
