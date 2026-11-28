@@ -605,6 +605,9 @@ Bayesian smoothing uses `score = (n * average + 3 * globalAverage) / (n + 3)`. O
 `RankingView` → `RankingViewModel` → `RankingRepository` → `RankingEngine`, using restaurant, review and occupancy repositories, `RankingCache` and `LocalStore`. The ViewModel exposes UI state and cancels obsolete work; the repository manages data retrieval and snapshots.
 
 # Eventual Connectivity Strategies
+
+
+
 ## Offline-First Recently Viewed History with a Persistent Outbox and Server Reconciliation - Alejandro Franco 
 Where and why. Applied to the recording, removal and clearing of recently viewed restaurants. Students open restaurant details while walking around campus, often with weak or no signal (basements, elevators, crowded food courts). Without a strategy, every view opened offline would be lost and the history would show stale or missing data. The goal was that every action works the same with or without internet and reaches the backend (POST /analytics/restaurant-view, DELETE /me/recent-views/{id}, DELETE /me/recent-views) as soon as connectivity returns.
 
@@ -718,6 +721,8 @@ Data fetching uses launch-time loading, background fetch, pull on demand and con
 
 
 # Local Storage Strategies
+
+
 
 ## Room-Backed Recently Viewed History with Reactive Reads, Safe Migration and Retention Rules - Alejandro Franco 
 Where and why. Applied to the persistence of the Recently Viewed history. Initially the history only lived in memory / a JSON blob, so it disappeared when the process died and could not be queried efficiently. A history is structured data (one row per restaurant with a counter and a timestamp) that needs ordering, upserts, deletions and limits, so a relational table in Room (already used by the app for reviews, saved places and the outbox) was the right fit instead of SharedPreferences or files.
@@ -835,6 +840,8 @@ Generation 0 represents the current ranking and generation 1 the previous rankin
 
 
 # Multi-threading Strategies
+
+
 
 ## Background UI Model, Mutex-Protected Sync and Bounded Parallel Image Prefetch - Alejandro Franco
 Where and why. Applied to three points of the feature where work was either blocking the main thread or exposed to race conditions: (1) building the History UI model, (2) synchronizing the history with the server while new views are being recorded, and (3) downloading the restaurant images of the history. Kotlin coroutines with explicit dispatchers were used because they are already the concurrency model of the app and support structured cancellation.
