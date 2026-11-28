@@ -1481,7 +1481,7 @@ The suggestion is based only on the student's own choices and other students' ch
 ## Kotlin
 Release: The release for sprint 4 is [here](https://github.com/ISIS3510-S1-G15/App_Kotlin/releases/tag/4.0.0)
 
-APK: The APK and invitation link for sprint 4 is 
+APK: The APK and invitation link for sprint 4 is [here as the release on Firebase](https://appdistribution.firebase.google.com/testerapps/1:481002583069:android:d711079114e7ff167c02f4/releases/051clpc9h3h7g?utm_source=firebase-console)
 
 ## Flutter
 Release: The release for sprint 4 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v4.0.0).  
