@@ -533,27 +533,36 @@ When the user is offline, a dark banner at the top of the History screen indicat
 
 Entry point in the Saved tab – "Recently Viewed" row with "See all" 
 app/src/main/java/com/uniandes/campuseats/ui/SavedView.kt
+<img width="387" height="406" alt="image" src="https://github.com/user-attachments/assets/456f9516-a81a-4623-b313-d9bb2118892c" />
 
 
 Navigation – new overlay opened from "See all" and back to the history from the detail 
 app/src/main/java/com/uniandes/campuseats/MainActivity.kt
+<img width="822" height="387" alt="image" src="https://github.com/user-attachments/assets/2a8790d6-d82c-4a3b-b627-5fdfdd1814bd" />
+
 
 
 Recording a view every time a restaurant detail is opened 
 app/src/main/java/com/uniandes/campuseats/MainActivity.kt
+<img width="847" height="228" alt="image" src="https://github.com/user-attachments/assets/7b89a874-730a-4482-b4f3-c0810b477cb4" />
+
 
 
 History screen – header with back button and trash icon 
 app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+<img width="727" height="197" alt="image" src="https://github.com/user-attachments/assets/bf7b02c4-1615-4d3d-9e72-14b670181954" />
+
 
 
 History screen – list grouped by day and history card 
 app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+<img width="577" height="330" alt="image" src="https://github.com/user-attachments/assets/9e96dd9e-c18a-4f36-ac05-338a5a7a7674" />
 
 
 
 Managing the history – remove one place (long‑press) or clear everything (trash) 
 app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+<img width="873" height="280" alt="image" src="https://github.com/user-attachments/assets/fd2f9107-a855-4b07-bd6d-8b9ef8430913" />
 
 
 Sync state and offline feedback 
