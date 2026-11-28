@@ -559,6 +559,15 @@ app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
 Sync state and offline feedback 
 app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
 
+
+App - backend contract 
+app/src/main/java/com/uniandes/campuseats/data/remote/RecentViewsRepository.kt
+
+
+Backend  
+app/routers/recent_views.py
+
+
 ## My Reviews - Kevin Hernandez
 
 Ever since the first design, the team didn't considered the users would want a way to effectively see their own reviews since it wasn't in the scope of the value we wanted the app to provide. However, it could become impossible to know if you had written a review since the Restaurants' review list doesn't display a clear distinction between reviews, meaning every review regardless of its author was effectively the same. That's why we decided it could be useful for the user to be able to have a dedicated screen where they could see their reviews and a summary of those to better track them.
