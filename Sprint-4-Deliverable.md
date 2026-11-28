@@ -1027,6 +1027,24 @@ Rather than building a new caching mechanism, I reused the app's existing `Docum
 
 # Micro-optimization strategies
 
+## Faster History Rendering with a Low-Allocation Presenter, Memoization and Compose Skipping - Alejandro Franco
+
+Where and why. Applied to the hot path of the History screen and the Saved preview: the function that builds the UI model (executed on every data change and every minute) and the rows of the LazyColumn (executed on every scroll and recomposition). The original version allocated a new Calendar for every entry, created new SimpleDateFormat objects on every call, re-sorted a list that Room already returns sorted, built intermediate collections with groupBy, searched the removal candidate with a linear scan, decoded full-size images for 96 dp thumbnails and recomputed opening hours during composition.
+Optimizations in the presenter and repository. A single reusable Calendar, thread-safe reused formatters (ThreadLocal), memoized day labels, skipping the sort when the input is already ordered, pre-sized ArrayList/HashMap, a single pass with StringBuilder instead of groupBy + string templates, an O(1) byId map, and memoization of the whole result when the inputs did not change (same instance → no recomposition). In the repository, the offline merge went from O(n·m) (filtering the list on every pending request) to O(n+m) with a LinkedHashMap.
+
+ui/RecentlyViewedPresenter.kt
+<img width="881" height="247" alt="image" src="https://github.com/user-attachments/assets/160d40e5-fd9a-4e10-a421-1bd5da99eea2" />
+
+Optimizations in Compose. @Immutable on the UI models so Compose can skip unchanged rows; contentType in the LazyColumn so header and item compositions are reused while scrolling; shapes hoisted to top-level constants instead of being allocated on every recomposition; images decoded at thumbnail size (thumbnailSize = 96.dp in the History, 150.dp in the Saved preview) instead of full resolution; and the Saved preview now uses the precomputed isOpen instead of parsing the opening hours on every recomposition.
+
+ui/RecentlyViewedView.kt
+<img width="810" height="122" alt="image" src="https://github.com/user-attachments/assets/2900934a-8d07-445a-8ddb-99664668b353" />
+
+Performance evaluation (before vs. after). The presenter was benchmarked on the JVM (Kotlin 2.2.10, warm-up of 30 runs, average of 2,000 runs for 50 items and 60 runs for 5,000 items), comparing the previous and the optimized implementation over the same input. Equivalence was also verified: on 30 random datasets (sorted and unsorted) the optimized output is identical to the previous one.
+
+<img width="945" height="228" alt="image" src="https://github.com/user-attachments/assets/d48ac477-a4ba-4221-8fa4-c3aa6d517870" />
+
+
 ## Map match score: fewer isolates – Camilo Tellez
 
 **Problem.** In Sprint 3 the Map started a new isolate to compute the match score every time the GPS sent a new position, and each run had a number so older results were ignored. The feedback was that, while the user is moving, a new position can arrive before the isolate finishes, so the result of every run is discarded and the banner may never update. Even when it did update, the app was recomputing the same scores for positions only a few meters apart.
