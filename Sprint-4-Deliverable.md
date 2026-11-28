@@ -1460,3 +1460,6 @@ The suggestion is based only on the student's own choices and other students' ch
 <img width="900" alt="BQ Type 2 dashboard: decision time with and without Quick Pick" src="⟨jf-s4-bq2-dashboard.png⟩" />
 
 # Application Releases & APKs
+## Flutter
+Release: The release for sprint 3 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v3.0.0).
+APK: The APK and invitation link for sprint 4 is [here](https://appdistribution.firebase.dev/i/ce3b9982ad1d6561).
