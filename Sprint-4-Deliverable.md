@@ -11,7 +11,7 @@
 - [Application Releases & APKs](#application-releases--apks)
 
 
-### Disclaimer: all of our Business Questions were implemented on Sprint 3. In this Sprint we corrected some issues but we did not implement any new ones since there were no new Business Questions to implement. To se the corrections skip to Sprint 3 Corrections.
+#### Disclaimer: all of our Business Questions were implemented on Sprint 3. In this Sprint we corrected some issues but we did not implement any new ones since there were no new Business Questions to implement. To see the corrections skip to Sprint 3 Corrections.
 ---
 # Value proposition of our app
 
