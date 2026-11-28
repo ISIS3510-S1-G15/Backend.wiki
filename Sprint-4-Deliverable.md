@@ -225,6 +225,100 @@ All three views show a banner with a specific message about what the user can st
 | Restaurant photos | Two-level cache: memory, then disk, then network | Each photo is downloaded once and parallel requests share one download. |
 
 ---
+## Functionalities and design details – Juan Felipe Ochoa
+
+### a. Features
+
+#### Sprint 2
+| Feature | Category | Description |
+|---|---|---|
+| Login, registration and session | Authentication | Students register and log in with their institutional email. The backend stores the password only as a bcrypt hash and returns a JWT, and the session is restored when the app starts. |
+| Discover adapts to the time of day | Context aware | The app reads the phone's clock to choose the greeting, the meal moment and "Today's Pick", the best rated place that is open right now. |
+| Weekly app opens | Answers a Type 1 BQ | Every open by a logged-in user is sent to the backend to know how many times a student opens the app in an academic week. |
+
+#### Sprint 3
+| Feature | Category | Description |
+|---|---|---|
+| Reviews and crowding in the backend | Smart feature (crowding) | Reviews and crowding reports moved from each phone to the FastAPI backend, so every phone shows the same level. The level is the average of the last hour, counting only the newest report of each user. |
+| Reviews available offline | Local storage, caching and multi-threading | Reviews already opened are stored in SQLite, kept in an LRU memory cache, and their summary is calculated in a background isolate. |
+| Offline-aware views | Eventual connectivity | Login, Write review, the crowding report and the rating labels react to the connection before the user acts. |
+| In-app directions with live GPS | Uses a sensor (GPS) | "Get directions" opens a route inside the app that follows the student's position. The GPS listener is paused in the background and cancelled when the screen closes. |
+| Crowding update time and decision time | Answers a Type 1 and a Type 2 BQ | How long the crowding indicator takes to update on other phones, and how long a student takes from opening the app to choosing a place. |
+
+#### Sprint 4
+| Feature | Description |
+|---|---|
+| My Reviews (new view, Flutter mirror of the Kotlin screen) | Opened with the "My Reviews" button in Profile. Shows how many reviews the student wrote, the average rating they gave and every review, newest first. Tapping a review opens that restaurant. |
+| Write a review without internet (Sprint 3 correction) | The review is saved on the phone, the app says that it has not been posted yet, it appears as "Pending sync" in Reviews and My Reviews, and it is sent automatically when the connection returns. |
+| Review drafts | While the student fills in a review, the answers are saved on the phone. If they leave or the app closes, the form is restored with "Draft restored from device" and a Discard option, the same as in Kotlin. |
+| Quick Pick (BQ Type 2 correction) | If the student takes longer than other students to decide at this meal moment, Discover shows the place they usually choose then, and one tap opens the route. After using it, the app shows how long this decision took. |
+| Lighter review cards (micro-optimization) | The category grid of every review card no longer creates a hidden scrollable list (details in Micro-optimization strategies). |
+
+### b. Business questions
+
+| BQ | Author | Type | Sprint | Rationale |
+|---|---|---|---|---|
+| On average, how many times does a user open the app during a typical academic week? | Juan Felipe Ochoa | 1 | 2 | Tells the team whether students make the app part of their weekly routine or open it only occasionally. |
+| How long does it take for the real-time occupancy indicator to update after a place reports its status? | Juan Felipe Ochoa | 1 | 3 | The crowding indicator is the core of the value proposition and is only useful if it is recent; this measures if it really is "real time". |
+| How long does it take, on average, for a user to go from opening the app to selecting a place to eat? | Juan Felipe Ochoa | 2 | 3 (corrected in 4) | Since Sprint 4 the answer acts for the user: if they take longer than other students at a meal moment, Discover offers Quick Pick, and the backend measures whether the shortcut reduces the decision time. |
+
+### c. Eventual connectivity
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Reviews of a restaurant | Network falling back to cache + cached on network response | Without internet, the reviews already opened are shown from the phone with the date they were saved. |
+| Write a review | Network only | Kept the form and disabled Submit offline. *Corrected in Sprint 4: now the review is queued (see below).* |
+| Crowding report, login | Network only | A crowding report is only useful in real time and the login needs the server, so the app explains it and enables the action again when the connection returns. |
+| Ratings, decision time, directions | Generic fallback / network falling back to cache | "—" instead of a false "New", the last decision time with its age, and directions with cached map tiles and the live GPS. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| Write a review | Save locally and sync (queue in Hive) | The student never loses what they wrote. The app says the review is saved but not posted, and the queue is sent when the connection returns. |
+| My Reviews | Cache then network | The copy on the phone is shown at once (also offline), with the pending reviews on top, and then replaced by the backend's answer. |
+| Quick Pick | Network falling back to cache | Offline, Discover shows the last suggestion saved for this student and meal moment; a selection made offline is queued with the time measured at the tap. |
+
+### d. Local storage
+
+#### Sprint 3
+| Storage | What | Why |
+|---|---|---|
+| sqflite (relational database) | Reviews and rating summaries already opened | Structured data (one restaurant, many reviews with the same fields) read by restaurant and ordered by date; saved in one transaction and deleted on logout. |
+| SharedPreferences | The student's last decision time | A single small value per user. |
+
+#### Sprint 4
+| Storage | What | Why |
+|---|---|---|
+| Hive, typed box with a hand-written `TypeAdapter` | Review drafts, one per restaurant | Stores a Dart object in binary, without parsing JSON, and updates one draft per key without rewriting the others. A version byte lets the format evolve. |
+| Hive boxes (maps) | Offline review queue and the copy of My Reviews | Support the eventual connectivity strategies above; both belong to the logged-in student and are cleared on logout. |
+
+### e. Multi-threading
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Reviews summary | Isolate (`Isolate.run`) | Decoding the reviews and calculating the 4 averages and top diets is CPU work, done in one pass outside the main thread. |
+| Requests | Futures with async/await | Waiting for the network never blocks the screen. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| My Reviews | Stream (`async*`) + subscription lifecycle + shared Future for the sync | The data arrives in two moments (phone copy, then network), so a Stream fits better than a single Future. The screen cancels its subscription when it closes, and the review sync is shared so it never runs twice at the same time. |
+
+### f. Caching
+
+#### Sprint 3
+| Where | Strategy | Why |
+|---|---|---|
+| Reviews of a restaurant | LRU memory cache (3 restaurants) with a 2-minute TTL | Other students change these reviews at any time, so the cache expires by time and by size. |
+
+#### Sprint 4
+| Where | Strategy | Why |
+|---|---|---|
+| My Reviews | In-memory `HashMap` with event-based invalidation (write-through) | Only the student changes their own reviews, so the app knows exactly when they change: the review answered by the server is written into the cache and the Hive copy. Reopening My Reviews reads no disk and sends no request. |
+
+
 ## Functionalities and design details – Jerónimo Vásquez
 
 ### a. Features
