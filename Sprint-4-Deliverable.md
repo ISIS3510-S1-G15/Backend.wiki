@@ -849,6 +849,7 @@ Where and why. Applied to three points of the feature where work was either bloc
 Background UI model with cancellation (Dispatchers.Default). Joining the history with the restaurant catalog, grouping by day, evaluating opening hours (isOpen) and formatting every label used to run on the main thread during composition, on every recomposition. Now a presenter computes the whole model on Dispatchers.Default through produceState; when the data changes while a computation is running, the stale computation is cancelled ("latest wins"), and the model is refreshed every minute so the Open/Closed state stays correct.
 
 MainActivity.kt
+
 <img width="632" height="116" alt="image" src="https://github.com/user-attachments/assets/8a325ce2-0b8e-4b29-a196-aadf617d8729" />
 
 Mutex to remove a real race condition. A view recorded while a sync was in progress could be lost: the sync read the pending queue, the new view was written, and then the sync replaced the whole table with a snapshot that did not include it. A Mutex now makes "write to Room + enqueue in the outbox" and "read pending + replace the table" mutually exclusive. The network call stays outside the lock, so nothing waits on the internet, and JSON parsing / merging run on Dispatchers.Default.
@@ -928,6 +929,7 @@ Where and why. Applied to the synchronization of the history with GET /me/recent
 Two-level cache with TTL (memory → Room → network). A freshness TTL of 2 minutes was added to the app's existing CacheTtl policy, and it is scaled by the user's cache freshness preference (short / normal / long). The lookup goes first to an in-memory MemoryCache (L1), then to the last sync timestamp persisted in Room (L2, survives restarts) and only goes to the network when both are stale.
 
 data/cache/CachePolicy.kt
+
 <img width="433" height="45" alt="image" src="https://github.com/user-attachments/assets/622a1454-b61f-406d-a2cf-e4f69c8b2a27" />
 
 data/remote/RecentViewsRepository.kt
@@ -936,11 +938,13 @@ data/remote/RecentViewsRepository.kt
 Request de-duplication and correct invalidation. MemoryCache.getOrLoad shares a single in-flight request: if the Saved tab, the History screen and the periodic refresh ask at the same time, only one network call is made and all of them receive its result. The cache is invalidated when it could become wrong: on Clear cache, on logout and on account change, so a new user never gets another user's history marked as fresh.
 
 AppServices.kt
+
 <img width="407" height="160" alt="image" src="https://github.com/user-attachments/assets/c9e6cec5-8ee2-4717-bf40-278a99b92596" />
 
 Visible state and manual override. The History screen shows Updated at HH:mm · cached when the data comes from cache, and a Refresh action that bypasses the cache (force = true). The behaviour was verified with automated checks: first open → network; reopen within 2 minutes → memory hit (0 requests); after 2 minutes → network; restart → disk hit; 3 concurrent calls → 1 request; TTL multiplier respected.
 
 ui/RecentlyViewedView.kt
+
 <img width="685" height="103" alt="image" src="https://github.com/user-attachments/assets/ec95ee16-b799-4906-a2e4-796084956a08" />
 
 
