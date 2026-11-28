@@ -10,6 +10,8 @@
 - [Sprint 3 Corrections](#sprint-3-corrections)
 - [Application Releases & APKs](#application-releases--apks)
 
+
+### Disclaimer: all of our Business Questions were implemented on Sprint 3. In this Sprint we corrected some issues but we did not implement any new ones since there were no new Business Questions to implement. To se the corrections skip to Sprint 3 Corrections.
 ---
 # Value proposition of our app
 
@@ -588,6 +590,11 @@ Removing a restaurant does not delete the rows from the database. Instead, an Al
 
 In the app, a new `RecentViewsService` keeps the list of recent views. Every time the detail screen opens, it calls `RecentViewsService.recordView()`, which moves that restaurant to the top of the list and sends the view to the backend. The new `RecentlyViewedScreen` listens to that list, groups it by day and joins each item with the restaurant catalog to show its name, photo and opening state. The Saved screen reads the same list for its "Recently Viewed" section, so both always show the same history.
 
+<img width="456" height="1015" alt="image" src="https://github.com/user-attachments/assets/8781abc1-4450-46db-a2cd-c0ff672a0cd3" />
+<img width="450" height="1017" alt="image" src="https://github.com/user-attachments/assets/09030534-4269-4ca6-b86f-ef9df3b23b42" />
+
+
+
 ## Top Ranking – Camilo Tellez
 
 Top Ranking is the Flutter mirror of the screen Jerónimo built in the Kotlin app. Both apps use the same rules, the same criteria and the button in the same place, and I ported the Kotlin unit tests to Dart (`test/ranking_test.dart`) so both apps are checked to rank in the same order.
@@ -913,8 +920,7 @@ Creating an isolate has a cost since Dart has to start a new thread with its own
 
 The worker lives in `lib/services/history_worker.dart`. The first time it is needed, the main isolate creates a `ReceivePort` and starts the worker with `Isolate.spawn`, giving it the port's `SendPort`. The worker creates its own `ReceivePort` and sends its `SendPort` back, so both isolates can send messages to each other. Isolates do not share memory, so they only exchange simple data such as strings, numbers, lists and maps.
 Each request the main isolate sends is a small list with an id, the name of the task and its data, for example `[3, 'group', data]`. The worker runs the task (`decode`, `encode` or `group`) and answers with the same id and the result. On the main side, every request waits on a `Completer` saved under its id, so when an answer arrives it is delivered to the request that asked for it, even if several requests are being processed at the same time. To the rest of the app this is hidden behind three simple async functions: `HistoryWorker.decode()`, `HistoryWorker.encode()` and `HistoryWorker.group()`, which the history service and the screen call with `await`.
-The grouping logic itself lives in `lib/utils/history_grouping.dart` as a top-level function that only receives data and returns data, without touching the screen or any shared state. That is what allows it to run inside the worker. Because the screen groups the history asynchronously, it uses a counter so that if the list changes again before an answer arrives, the outdated answer is discarded and only the newest one is shown.
-correctly.
+The grouping logic itself lives in `lib/utils/history_grouping.dart` as a top-level function that only receives data and returns data, without touching the screen or any shared state. That is what allows it to run inside the worker. Because the screen groups the history asynchronously, it uses a counter so that if the list changes again before an answer arrives, the outdated answer is discarded and only the newest one is shown correctly.
 
 <img width="594" height="24" alt="image" src="https://github.com/user-attachments/assets/1b8d1e21-16ed-440f-bc33-e35a470a8d62" />
 
@@ -1120,6 +1126,7 @@ With only four real restaurants, both versions take a few microseconds and the d
 
 I ran it on a real phone in profile mode (`flutter run --profile -t profiling/main.dart`), which behaves like the release app, and recorded it with the DevTools CPU Profiler. I also ran the benchmark three times and took the average. Finally, `test/micro_optimizations_test.dart` checks that the old and the new code return exactly the same results, so the optimizations do not change what the user sees.
 
+### 1. Search: precomputed search index
 Before, every search converted the name, category, location and every tag of every restaurant to lowercase before comparing them with the text. Each `toLowerCase()` creates a new string, so a single search over 2,000 restaurants created thousands of strings that were thrown away right after, and this happened again on every search even though the restaurants had not changed.
 
 <img width="650" height="500" alt="image" src="https://github.com/user-attachments/assets/a4a43293-0507-4554-a970-c23af5811bd8" />
@@ -1319,13 +1326,13 @@ Related micro-optimizations from the Performance class: #7 flatter layouts inste
 # Sprint 3 Corrections
 ## Business questions
 
-### Sofia Alcalá. What places are saved as favorites but rarely viewed in detail again over the past 2 weeks? - Type 3  
+### Sofia Alcalá. What places are saved as favorites but rarely viewed in detail again within 14 days of being saved? - Type 3  
 
 To answer the Type 3 business question “What places are saved as favorites but rarely viewed in detail again?”, I implemented an analytics pipeline that connects the app to the FastAPI backend and combines two sources of data. The first is the list of saved restaurants: when a user taps the bookmark icon on a restaurant’s detail screen, the app now stores it in the backend (PUT /me/saved/{restaurant_id}) instead of keeping it only on the phone, so each saved place is recorded together with the user, taken from the session token, and the moment it was saved. The second is the detail views: every time a user opens a restaurant’s detail screen, the app sends an event to a new endpoint (POST /analytics/restaurant-view), which stores the user, the restaurant and a timestamp in the team’s PostgreSQL database. Finally, a GET endpoint (/analytics/saved-rarely-viewed) crosses both tables within a fixed time window: for every saved place, it counts how many times that same user opened its detail during the first 14 days after saving it, and marks the save as "rarely viewed" when that number is at or below a threshold (by default, once or less). Using the same 14-day window for every save makes old and recent saves comparable, since otherwise older saves would have had more time to collect views. The window can be adjusted with the window_days parameter, the threshold with max_views, and min_days_saved excludes saves that are too recent to be evaluated. This answers the business question by showing which restaurants users save “just in case” but then ignore. For example, if many users save a place but almost none open it again, the team could remind users about it on the Home screen when it is open, or review whether its information in the app is useful enough. The results can also be exported as a CSV report.
 
 In the analytics pipeline, the Flutter app captures the saves and detail views, the backend stores them in the saved_restaurants and restaurant_views tables, the GET endpoint processes them, and the analytics dashboard shows which restaurants have the highest percentage of saves that are rarely viewed again.  
 
-<img width="707" height="383" alt="image" src="https://github.com/user-attachments/assets/a36ab20d-e622-4295-9f75-6e076a767b69" />
+<img width="1144" height="643" alt="image" src="https://github.com/user-attachments/assets/a77d5e1c-aed5-4301-98d9-2c309c892596" />
 
 ### Camilo Tellez. How does a place's real-time occupancy level relate to how often users end up choosing an alternative recommended place? - Type 5
 
