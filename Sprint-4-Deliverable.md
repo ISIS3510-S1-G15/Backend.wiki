@@ -1461,5 +1461,5 @@ The suggestion is based only on the student's own choices and other students' ch
 
 # Application Releases & APKs
 ## Flutter
-Release: The release for sprint 3 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v3.0.0).
+Release: The release for sprint 4 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v4.0.0).
 APK: The APK and invitation link for sprint 4 is [here](https://appdistribution.firebase.dev/i/ce3b9982ad1d6561).
