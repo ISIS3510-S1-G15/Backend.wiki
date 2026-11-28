@@ -1114,10 +1114,12 @@ Optimizations in Compose. @Immutable on the UI models so Compose can skip unchan
 ui/RecentlyViewedView.kt
 <img width="810" height="122" alt="image" src="https://github.com/user-attachments/assets/2900934a-8d07-445a-8ddb-99664668b353" />
 
-Performance evaluation (before vs. after). The presenter was benchmarked on the JVM (Kotlin 2.2.10, warm-up of 30 runs, average of 2,000 runs for 50 items and 60 runs for 5,000 items), comparing the previous and the optimized implementation over the same input. Equivalence was also verified: on 30 random datasets (sorted and unsorted) the optimized output is identical to the previous one.
+Performance evaluation (before vs. after). The presenter was benchmarked on the JVM (Kotlin 2.2.10, warm-up of 30 runs, median of 4 complete runs), comparing the previous and the optimized implementation over the same input. Equivalence was also verified: on 30 random datasets (sorted and unsorted) the optimized output is identical to the previous one.
 
-<img width="945" height="228" alt="image" src="https://github.com/user-attachments/assets/d48ac477-a4ba-4221-8fa4-c3aa6d517870" />
-
+| Scenario | Before | After | Improvement |
+|---|---|---|---|
+| Build History model – 50 places (normal case) | 94.0 µs | 64.2 µs | **1.5× faster** |
+| Build History model – 5,000 places (stress) | 12,725.0 µs | 7,103.9 µs | **1.8× faster** |
 
 
 
