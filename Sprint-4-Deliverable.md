@@ -569,6 +569,19 @@ The screen is opened with the orange trophy button next to the avatar in Discove
 The screen never talks to the backend, the database or the isolate directly. It asks `RankingRepository` (Repository pattern, `lib/ranking/ranking_repository.dart`), which decides where each ranking comes from: first the last ranking saved in SQLite (instant, also offline), then the memory LRU cache, and only on a miss the isolate. The ranking logic lives in `RankingEngine` as pure functions, so it can run in an isolate and be unit tested. The data comes read-only from the services of my teammates (`ReviewService` and `OccupancyService`), so the ranking uses exactly the same reviews and crowding reports the rest of the app shows.
 
 ---
+## My Reviews (Flutter) – Juan Felipe Ochoa
+
+I built the Flutter version of My Reviews as a mirror of Kotlin screen: same entry point (the "My Reviews" button in Profile), same summary card (reviews written and average rating given), same cards and the same order, newest first. The data comes from the same endpoint, `GET /me/reviews`, and each review is joined with the restaurant list to show its name. Tapping a review opens that restaurant's detail ([PR #106](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/106)).
+
+The screen follows the app's MVC structure: `MyReviewsService` is the only place that reads the reviews (network, phone copy and memory), the screen's `State` acts as the controller, and `MyReviewCard` draws each review. Because of this, the offline copy, the cache and the Stream described in the next sections were added without rewriting the screen.
+
+If the request fails and there is nothing saved, the screen shows an error with "Retry" instead of "No reviews yet", so a student is never told that their reviews do not exist when the app simply could not load them.
+
+<img width="452" height="967" alt="my reviews profile" src="https://github.com/user-attachments/assets/2d37ee53-1e7a-4e66-954d-1cb3029bddb2" />
+
+<img width="415" height="1007" alt="my reviews screen" src="https://github.com/user-attachments/assets/d2d8ebed-09c5-468f-8131-aae679bd605e" />
+
+---
 ## Top Ranking – Jerónimo Vásquez (Kotlin)
 
 Top Ranking is opened through the trophy button beside the avatar in Discover. It uses existing endpoints (`/restaurants`, `/reviews/summary`, `/restaurants/{id}/reviews`, `/occupancy`), without adding a backend endpoint.
