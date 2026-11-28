@@ -722,6 +722,37 @@ Data fetching uses launch-time loading, background fetch, pull on demand and con
 
 
 # Local Storage Strategies
+
+
+
+
+## Room-Backed Recently Viewed History with Reactive Reads, Safe Migration and Retention Rules - Alejandro Franco 
+Where and why. Applied to the persistence of the Recently Viewed history. Initially the history only lived in memory / a JSON blob, so it disappeared when the process died and could not be queried efficiently. A history is structured data (one row per restaurant with a counter and a timestamp) that needs ordering, upserts, deletions and limits, so a relational table in Room (already used by the app for reviews, saved places and the outbox) was the right fit instead of SharedPreferences or files.
+
+Dedicated table with index and safe migration. A recent_views table was added with the restaurant id as primary key and an index on lastViewedAt, which is the column used for ordering and pruning. The database version was increased from 4 to 5 with an explicit migration, so existing users keep all their data (no destructive migration). Any history previously saved as a JSON document is imported automatically into the new table on first launch.
+
+data/local/Entities.kt
+<img width="773" height="190" alt="image" src="https://github.com/user-attachments/assets/4b5e211c-17be-4833-8cef-58a4e587a38a" />
+
+data/local/AppDatabase.kt
+<img width="1050" height="191" alt="image" src="https://github.com/user-attachments/assets/74462239-f617-4549-a24b-3d26cf3cf6c1" />
+
+Single source of truth with reactive reads and atomic writes. The UI never keeps its own copy of the history: both the Saved preview and the History screen observe a Room Flow, so any change (a new view, a removal, a server sync) is reflected immediately on both screens. Writes are executed inside transactions, so incrementing a counter can never lose a view even if two openings happen at the same time.
+
+data/local/AppDao.kt
+
+<img width="583" height="73" alt="image" src="https://github.com/user-attachments/assets/65c4c809-91e6-4379-8d07-1ec2d0137fb3" />
+
+data/local/LocalStore.kt
+<img width="840" height="240" alt="image" src="https://github.com/user-attachments/assets/a453e47c-8a3a-406d-8e75-3880a612c4ce" />
+
+Retention and data lifecycle. To keep storage bounded, only the last 50 places from the last 30 days are kept (pruned on every write, on every sync and on app start). The history is user data and not cache: the Clear cache action in Settings does not delete it, while logout or an account change wipes it so another user never sees someone else's history.
+
+data/local/AppDao.kt
+<img width="961" height="107" alt="image" src="https://github.com/user-attachments/assets/182b816d-82ca-4363-be2b-ba57f1f081c6" />
+
+
+
 ## Viewing history in a file – Sofía Alcalá
 
 For this sprint, I stored the viewing history in a JSON file on the phone. In Sprint 3 I had already used a relational database (sqflite), SharedPreferences and Hive, so this time I used the remaining type of local storage: files.
@@ -811,6 +842,29 @@ Generation 0 represents the current ranking and generation 1 the previous rankin
 
 
 # Multi-threading Strategies
+
+
+
+## Background UI Model, Mutex-Protected Sync and Bounded Parallel Image Prefetch - Alejandro Franco
+Where and why. Applied to three points of the feature where work was either blocking the main thread or exposed to race conditions: (1) building the History UI model, (2) synchronizing the history with the server while new views are being recorded, and (3) downloading the restaurant images of the history. Kotlin coroutines with explicit dispatchers were used because they are already the concurrency model of the app and support structured cancellation.
+
+Background UI model with cancellation (Dispatchers.Default). Joining the history with the restaurant catalog, grouping by day, evaluating opening hours (isOpen) and formatting every label used to run on the main thread during composition, on every recomposition. Now a presenter computes the whole model on Dispatchers.Default through produceState; when the data changes while a computation is running, the stale computation is cancelled ("latest wins"), and the model is refreshed every minute so the Open/Closed state stays correct.
+
+MainActivity.kt
+
+<img width="632" height="116" alt="image" src="https://github.com/user-attachments/assets/8a325ce2-0b8e-4b29-a196-aadf617d8729" />
+
+Mutex to remove a real race condition. A view recorded while a sync was in progress could be lost: the sync read the pending queue, the new view was written, and then the sync replaced the whole table with a snapshot that did not include it. A Mutex now makes "write to Room + enqueue in the outbox" and "read pending + replace the table" mutually exclusive. The network call stays outside the lock, so nothing waits on the internet, and JSON parsing / merging run on Dispatchers.Default.
+
+data/remote/RecentViewsRepository.kt
+<img width="838" height="307" alt="image" src="https://github.com/user-attachments/assets/61ba704b-9723-4fd7-b986-279dbfc14825" />
+
+Bounded parallel image prefetch (Dispatchers.IO + Semaphore). While online (and with Data Saver off), the images of the history are downloaded in parallel on Dispatchers.IO with at most 3 concurrent downloads, so they are stored in Coil's disk cache and remain visible later without internet, without saturating the network or the I/O pool. The strategy was verified with automated checks: the race test fails when the Mutex is removed and passes with it, and the prefetch completed 12 tasks with a measured peak of exactly 3 concurrent downloads.
+
+ui/RecentlyViewedPresenter.kt
+<img width="757" height="111" alt="image" src="https://github.com/user-attachments/assets/322f8290-0052-4c31-a9fb-8ae084f38090" />
+
+
 ## Long-lived worker isolate – Sofía Alcalá
 For this sprint, the Recently Viewed feature uses a long-lived worker isolate to do its background work. In Sprint 3 I had used `Isolate.run`, which creates a new isolate for one task and destroys it when the task finishes. This time I used a different approach: an isolate that is created once with `Isolate.spawn`, stays alive while the app is open, and receives several tasks through messages.
 
@@ -870,6 +924,34 @@ Since this coroutine is tied to the Compose lifecycle, the loop suspends with `d
 
 
 # Caching Strategies
+
+
+
+## Two-Level TTL Cache (Memory → Room → Network) with Request De-duplication for History Sync - Alejandro Franco
+Where and why. Applied to the synchronization of the history with GET /me/recent-views. Before this strategy, the app requested the full history from the server every time the Saved tab or the History screen was opened and also every 60 seconds from the periodic refresh, even if nothing had changed. Since the history only changes through actions already applied locally, most of those requests were redundant: they consumed mobile data, battery and backend capacity.
+Two-level cache with TTL (memory → Room → network). A freshness TTL of 2 minutes was added to the app's existing CacheTtl policy, and it is scaled by the user's cache freshness preference (short / normal / long). The lookup goes first to an in-memory MemoryCache (L1), then to the last sync timestamp persisted in Room (L2, survives restarts) and only goes to the network when both are stale.
+
+data/cache/CachePolicy.kt
+
+<img width="433" height="45" alt="image" src="https://github.com/user-attachments/assets/622a1454-b61f-406d-a2cf-e4f69c8b2a27" />
+
+data/remote/RecentViewsRepository.kt
+<img width="931" height="185" alt="image" src="https://github.com/user-attachments/assets/6f2f5283-033c-47dc-a796-e9c0e6824d5f" />
+
+Request de-duplication and correct invalidation. MemoryCache.getOrLoad shares a single in-flight request: if the Saved tab, the History screen and the periodic refresh ask at the same time, only one network call is made and all of them receive its result. The cache is invalidated when it could become wrong: on Clear cache, on logout and on account change, so a new user never gets another user's history marked as fresh.
+
+AppServices.kt
+
+<img width="407" height="160" alt="image" src="https://github.com/user-attachments/assets/c9e6cec5-8ee2-4717-bf40-278a99b92596" />
+
+Visible state and manual override. The History screen shows Updated at HH:mm · cached when the data comes from cache, and a Refresh action that bypasses the cache (force = true). The behaviour was verified with automated checks: first open → network; reopen within 2 minutes → memory hit (0 requests); after 2 minutes → network; restart → disk hit; 3 concurrent calls → 1 request; TTL multiplier respected.
+
+ui/RecentlyViewedView.kt
+
+<img width="685" height="103" alt="image" src="https://github.com/user-attachments/assets/ec95ee16-b799-4906-a2e4-796084956a08" />
+
+
+
 ## Time-based cache for the viewing history – Sofía Alcalá
 
 For this sprint, the Recently Viewed feature uses a time-based cache (TTL, time to live) for the history that comes from the backend. In Sprint 3 I implemented an LRU cache for search results, which removes entries when the cache is full, based on how recently they were used. This time the cache is different: entries are not limited by size but by time, so the history is reused for two minutes and then considered stale.
@@ -947,6 +1029,25 @@ Known limitation: a review written from another device appears after the app is 
 Rather than building a new caching mechanism, I reused the app's existing `DocumentCache`, `MemoryCache`, and `CachePolicy` already wired into `ReviewRepository.kt` to cache both per-restaurant reviews and the user's own reviews (`my_reviews`). When fetching `/me/reviews`, `myReviews()` saves the response in memory and on disk with `policy.now()`, while `cachedMyReviews()` and `revalidateMyReviews(force)` read from that cache and skip network calls whenever `CacheTtl.REVIEWS` is still fresh. To power the offline freshness banners without creating extra timestamp keys in LocalStore, I reused the `fetchedAt` metadata already saved by DocumentCache. I added `myReviewsLastSync()` in `ReviewRepository.kt` for MyReviews View and queried `services.documentCache.fetchedAt(CacheKeys.reviews(restaurantId))` in `MainActivity.kt` for ReviewsList View, falling back to the global `lastSyncTime` when needed. Finally, `clearMyReviewsCache()` is called inside `AppServices.purgeUserData()` and `AppServices.ensureDataOwner(userId)` so cached personal reviews are cleared on logout or when switching accounts. 
 
 # Micro-optimization strategies
+
+## Faster History Rendering with a Low-Allocation Presenter, Memoization and Compose Skipping - Alejandro Franco
+
+Where and why. Applied to the hot path of the History screen and the Saved preview: the function that builds the UI model (executed on every data change and every minute) and the rows of the LazyColumn (executed on every scroll and recomposition). The original version allocated a new Calendar for every entry, created new SimpleDateFormat objects on every call, re-sorted a list that Room already returns sorted, built intermediate collections with groupBy, searched the removal candidate with a linear scan, decoded full-size images for 96 dp thumbnails and recomputed opening hours during composition.
+Optimizations in the presenter and repository. A single reusable Calendar, thread-safe reused formatters (ThreadLocal), memoized day labels, skipping the sort when the input is already ordered, pre-sized ArrayList/HashMap, a single pass with StringBuilder instead of groupBy + string templates, an O(1) byId map, and memoization of the whole result when the inputs did not change (same instance → no recomposition). In the repository, the offline merge went from O(n·m) (filtering the list on every pending request) to O(n+m) with a LinkedHashMap.
+
+ui/RecentlyViewedPresenter.kt
+<img width="881" height="247" alt="image" src="https://github.com/user-attachments/assets/160d40e5-fd9a-4e10-a421-1bd5da99eea2" />
+
+Optimizations in Compose. @Immutable on the UI models so Compose can skip unchanged rows; contentType in the LazyColumn so header and item compositions are reused while scrolling; shapes hoisted to top-level constants instead of being allocated on every recomposition; images decoded at thumbnail size (thumbnailSize = 96.dp in the History, 150.dp in the Saved preview) instead of full resolution; and the Saved preview now uses the precomputed isOpen instead of parsing the opening hours on every recomposition.
+
+ui/RecentlyViewedView.kt
+<img width="810" height="122" alt="image" src="https://github.com/user-attachments/assets/2900934a-8d07-445a-8ddb-99664668b353" />
+
+Performance evaluation (before vs. after). The presenter was benchmarked on the JVM (Kotlin 2.2.10, warm-up of 30 runs, average of 2,000 runs for 50 items and 60 runs for 5,000 items), comparing the previous and the optimized implementation over the same input. Equivalence was also verified: on 30 random datasets (sorted and unsorted) the optimized output is identical to the previous one.
+
+<img width="945" height="228" alt="image" src="https://github.com/user-attachments/assets/d48ac477-a4ba-4221-8fa4-c3aa6d517870" />
+
+
 
 ## Map match score: fewer isolates – Camilo Tellez
 
