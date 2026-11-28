@@ -9,6 +9,7 @@
 - [Micro-optimization strategies](#Micro-optimization-strategies)
 - [Sprint 3 Corrections](#sprint-3-corrections)
 - [Application Releases & APKs](#application-releases--apks)
+- [Ethics Video](#ethics-video)
 
 
 #### Disclaimer: all of our Business Questions were implemented on Sprint 3. In this Sprint we corrected some issues but we did not implement any new ones since there were no new Business Questions to implement. To see the corrections skip to Sprint 3 Corrections.
@@ -1518,3 +1519,6 @@ APK: The APK and invitation link for sprint 4 is [here as the release on Firebas
 Release: The release for sprint 4 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v4.0.0).  
 
 APK: The APK and invitation link for sprint 4 is [here](https://appdistribution.firebase.dev/i/ce3b9982ad1d6561).
+
+# Ethics Video
+Here you can find the [link](url) for the Ethics Video
