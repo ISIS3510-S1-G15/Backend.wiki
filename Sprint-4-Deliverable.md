@@ -730,6 +730,21 @@ For example, Cosechas was 2nd yesterday and today new reviews move it to 1st. Th
 
 The photos downloaded from `image_url` are stored as files in the app support folder (explained in the Sprint 3 corrections).
 
+## Review drafts in a typed Hive box – Juan Felipe Ochoa
+
+While the student fills in a review, the answers are saved on the phone, and when they come back to that restaurant's form it is restored with "Draft restored from device" and a "Discard" option ([PR #109](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/109)).
+
+**Why Hive and a typed box.** In Sprint 3 I used sqflite and SharedPreferences, so this strategy is different. The draft is stored as a Dart object (`ReviewDraft`) in a typed box (`Box<ReviewDraft>`) with a hand-written `TypeAdapter`, which writes it in binary in a fixed field order. Compared with a JSON file (Kotlin) or SharedPreferences, there is no manual parsing, the types are respected when reading, and saving one draft never rewrites the others. The adapter writes a version byte first, so if a field is added later, the old drafts can still be read.
+
+| What | Decision |
+|---|---|
+| Key | `restaurantId`: one draft per restaurant |
+| When it is written | 400 ms after the last change (not on every letter), and immediately when the screen closes or the app goes to the background |
+| When it is deleted | When the review is sent or queued, with Discard, when the form is left empty, and on logout |
+| Owner | The draft stores the user id and is never restored for another account |
+
+<img width="436" height="1007" alt="jf-s4-draft-restored" src="https://github.com/user-attachments/assets/7ad519eb-1748-44a5-be2c-1fda3df009c2" />
+
 ## Review Drafts as a file in local directory -  Kevin Hernandez
 
 In the previous iteration of the app, closing the app or leaving the Write Review screen meant losing all progress and starting over. To solve this, I implemented a local draft persistence feature in `ReviewDraftStore.kt` that keep tracks of the progress made in the review saving a JSON file with the following structure:
@@ -789,6 +804,18 @@ Computing a ranking means grouping every review by restaurant, averaging the rig
 To refresh, the repository needs the restaurant list, the rating summaries and the reviews of every restaurant. Requesting them one after another would add the time of every request. `refreshSources()` starts all of them at the same time with `Future.wait`, and the method itself is `async` and waits for the result with `await`. Each review request has its own handlers: `.then` counts the restaurants that really answered from the network (not from their offline copy), and `.catchError` logs the failure of that one restaurant without cancelling the others. If at least one restaurant answered, the time of the refresh is saved for the TTL. This way, if one restaurant fails, the ranking is still computed with the rest instead of showing an error.
 
 For example, with 4 restaurants the logs show "Ranking: refresh done, 4/4 restaurants answered" followed by "cache=MISS … compute=…ms" the first time, and "cache=HIT" when the user switches to Taste and back.
+
+## My Reviews: Stream, subscription lifecycle and shared sync – Juan Felipe Ochoa
+
+Flutter runs the app's Dart code on one main thread with an event loop. In Sprint 3 I used `Isolate.run` for CPU work (the reviews summary) and simple Futures for requests. My Reviews needed something different: its data arrives in **two moments**, the copy on the phone and then the backend's answer.
+
+**1. A Stream that emits twice.** `MyReviewsService.watch()` is an `async*` function: it emits the local copy at once and then the network answer, which also refreshes the copy. A Future returns one value; a Stream returns several over time. After the network answer it reads the pending queue again, because it may have been sent while waiting.
+
+**2. Subscription lifecycle.** The screen subscribes when it opens, subscribes again when the connection returns or the pending queue changes, and cancels the subscription in `dispose()`. A subscription left alive would keep calling `setState` on a closed screen, which is a leak (Performance class, micro-optimization #12).
+
+**3. A shared Future for the sync.** The queue can be sent from three places at almost the same time: on reconnection, when the app opens and on logout. `syncPending()` returns the same Future while a sync is running, so a review is never posted twice, and logout can wait for it to finish.
+
+No new isolate is needed here: this work is waiting for the network and the disk, not computing, and the `await` frees the main thread while the operating system does the I/O.
 
 ## Lifecycle-aware foreground cache refresh - Kevin Hernandez
 In the previous iteration of the app, cached data was only revalidated when the user manually pulled to refresh, refocused the app, or reconnected to the internet. To keep information such as crowding reports, restaurant ratings, and reviews fresh automatically without blocking the UI thread or wasting battery, I implemented a lifecycle-aware foreground coroutine watcher in `MainActivity.kt` that checks cache TTLs every 60 seconds while the app is online and in focus.
@@ -869,6 +896,22 @@ Sprint 3 cached network responses; Sprint 4 additionally caches computation resu
 | Network only | Reserved for authentication, not ranking. |
 
 TTL is 30 minutes, scaled by the user's freshness preference. The hierarchy is inspired by Glide/Picasso; the debug indicators help identify the source. Coil provides image memory and disk caching. The final implementation replaces the preliminary fixed-entry AndroidX LRU design with a memory-budgeted Android LRU.
+
+## My Reviews: event-based in-memory cache (write-through) – Juan Felipe Ochoa
+
+In Sprint 3 my reviews cache was an LRU with a 2-minute TTL, because the reviews of a restaurant are written by any student and the app cannot know when they change. My Reviews is different: **only the student changes their own reviews, and always through the app**. So this cache does not expire by time: it stays exact through events ([PR #110](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/110)).
+
+| | Sprint 3 (reviews of a restaurant) | Sprint 4 (My Reviews) |
+|---|---|---|
+| Who changes the data | Any student | Only the logged-in student |
+| How it stays fresh | Expires after 2 minutes (TTL) | Updated by events (publishing or syncing a review) |
+| When a review is written | The entry is removed and requested again | **Write-through:** the review answered by the server is written into the cache and into the Hive copy; no extra `GET` |
+| Structure | LRU (LinkedHashMap, access order) | `HashMap<restaurantId, Review>`: O(1) get/put |
+| Eviction | By size (3 restaurants) | None: one review per restaurant, so the size is bounded by the catalog |
+
+Effects: reopening My Reviews in the same session reads no disk and sends no request; after publishing a review, My Reviews shows it without downloading the list again; and when an offline review is synced, its card changes from "Pending sync" to normal without flickering. The cache is filled only from a complete network answer, never from one single review, so it can never show a partial list. It is cleared on logout.
+
+Known limitation: a review written from another device appears after the app is restarted, because the cache lives in memory for the session.
 
 ## Reusing the Existing Cache for Reviews & Freshness- Kevin Hernandez
 Rather than building a new caching mechanism, I reused the app's existing `DocumentCache`, `MemoryCache`, and `CachePolicy` already wired into `ReviewRepository.kt` to cache both per-restaurant reviews and the user's own reviews (`my_reviews`). When fetching `/me/reviews`, `myReviews()` saves the response in memory and on disk with `policy.now()`, while `cachedMyReviews()` and `revalidateMyReviews(force)` read from that cache and skip network calls whenever `CacheTtl.REVIEWS` is still fresh. To power the offline freshness banners without creating extra timestamp keys in LocalStore, I reused the `fetchedAt` metadata already saved by DocumentCache. I added `myReviewsLastSync()` in `ReviewRepository.kt` for MyReviews View and queried `services.documentCache.fetchedAt(CacheKeys.reviews(restaurantId))` in `MainActivity.kt` for ReviewsList View, falling back to the global `lastSyncTime` when needed. Finally, `clearMyReviewsCache()` is called inside `AppServices.purgeUserData()` and `AppServices.ensureDataOwner(userId)` so cached personal reviews are cleared on logout or when switching accounts. 
@@ -1072,6 +1115,9 @@ The Android emulator runtime-stat measurements reported in the technical documen
 The JFR report also records 668 → 277 allocation samples and 350 → 256 CPU samples. These are sampling counts, not exact allocation totals. The benchmark and runtime-stat results are reported by the technical documentation; the raw logs were not supplied in this chat.
 
 **Interpretation and limitations.** Fewer temporary objects reduce allocation overhead and garbage-collection pressure. The stress recordings differ in duration, so their class counts illustrate the change in object types and order of magnitude rather than a controlled rate comparison. The equal-workload benchmarks provide the quantitative performance comparison. The production dataset is much smaller, so the real-world benefit is expected to be smaller. O1 is not claimed as a measured improvement. The O5 candidate screenshots require build verification because they show the before project label. No memory-leak claim is made from allocation counts alone.
+---
+
+
 
 # Sprint 3 Corrections
 ## Business questions
