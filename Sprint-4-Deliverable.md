@@ -518,6 +518,45 @@ All three views show a banner with a specific message about what the user can st
 | My Reviews & restaurant reviews (`ReviewRepository`) | Reused two-tier TTL cache (`MemoryCache` + `DocumentCache` with `CachePolicy` and `CacheTtl.REVIEWS`) | Caches `/me/reviews` and per-restaurant reviews in memory and Room, skips network requests while TTLs are fresh, reuses `fetchedAt` metadata (`myReviewsLastSync()` and `documentCache.fetchedAt`) for offline banners without duplicate keys, and clears personal review caches on logout or account switch via `clearMyReviewsCache()`. |
 
 # New screens for this Sprint
+
+##Recently Viewed History – Quickly Returning to the Restaurants Already Explored (Kotlin) - Alejandro Franco 
+
+Since the first design, the Saved tab only covered places explicitly bookmarked by the user. However, most decisions in a campus food app happen in short sessions: a restaurant is opened, compared with others, and the choice is postponed until later. Without a history, finding that place again meant searching it manually or scrolling through Discover, and the old "Recently Viewed" row of the Saved tab only showed a fixed list of restaurants that were not related to the user's real activity. For that reason, a dedicated Recently Viewed history was added: a quick preview inside the Saved tab and a full screen that records every restaurant detail opened by the user, how many times it was viewed and when, so going back to a place considered earlier takes one tap.
+
+What the user sees: The entry point is at the bottom of the Saved tab, right below the user's saved spots: a Recently Viewed row shows horizontal cards with the restaurant's photo, an Open/Closed badge, its name and its rating, ordered from the most recent view. Tapping a card opens the restaurant detail directly, and the orange See all button opens the full History screen. Under the header HISTORY · Recently viewed the user finds a line with the last synchronization time (Updated at 08:37, plus · cached when the data comes from the cache) and a Refresh action, followed by the places grouped by day (TODAY, YESTERDAY or the date, e.g. MONDAY, NOV 23). Each card shows the photo, the name, whether it is open right now, its category and location (Asian · Calle 20) and how many times and when it was last viewed (Viewed 2 times · last at 18:49). Tapping a card opens the restaurant detail, and the back button returns to the history. The history can also be managed from the same screen: a long‑press on a card asks for confirmation and removes only that place, while the trash icon in the header clears the whole history after a confirmation dialog. When there is no history yet, an empty state explains that the restaurants opened by the user will appear there. The history is stored on the phone with a limit of the last 50 places from the last 30 days, and it is deleted when the user logs out, so another account never sees someone else's activity. 
+
+To keep the history consistent across devices and sessions, the backend exposes the endpoints of app/routers/recent_views.py: GET /me/recent-views returns, for the logged user, one row per restaurant with its view count and last view time; DELETE /me/recent-views/{restaurant_id} removes one place and DELETE /me/recent-views clears the whole history (both hide the rows with a hidden_at timestamp instead of deleting them, so the analytics of the business questions are not lost). Each time a restaurant detail is opened, the app sends POST /analytics/restaurant-view with the real time of the visit.
+
+When the user is offline, a dark banner at the top of the History screen indicates that the history shown is the one saved on the phone and that removed places will sync when the connection returns. Views, removals and clears made offline are applied immediately on the screen and an orange label shows how many changes are waiting to sync (3 changes waiting to sync); once the device is online again, they are sent automatically and the history is refreshed with the server.
+
+Entry point in the Saved tab – "Recently Viewed" row with "See all" 
+app/src/main/java/com/uniandes/campuseats/ui/SavedView.kt
+
+
+Navigation – new overlay opened from "See all" and back to the history from the detail 
+app/src/main/java/com/uniandes/campuseats/MainActivity.kt
+
+
+Recording a view every time a restaurant detail is opened 
+app/src/main/java/com/uniandes/campuseats/MainActivity.kt
+
+
+History screen – header with back button and trash icon 
+app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+
+
+History screen – list grouped by day and history card 
+app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+
+
+
+Managing the history – remove one place (long‑press) or clear everything (trash) 
+app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+
+
+Sync state and offline feedback 
+app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+
 ## My Reviews - Kevin Hernandez
 
 Ever since the first design, the team didn't considered the users would want a way to effectively see their own reviews since it wasn't in the scope of the value we wanted the app to provide. However, it could become impossible to know if you had written a review since the Restaurants' review list doesn't display a clear distinction between reviews, meaning every review regardless of its author was effectively the same. That's why we decided it could be useful for the user to be able to have a dedicated screen where they could see their reviews and a summary of those to better track them.
