@@ -1120,6 +1120,60 @@ Performance evaluation (before vs. after). The presenter was benchmarked on the 
 
 
 
+
+**Typical operations: before vs. after**
+
+<img width="1350" height="780" alt="summary_typical" src="https://github.com/user-attachments/assets/606f436e-1a68-422f-a12d-662e1fc55c9e" />
+
+This chart compares the four most common operations of the Recently Viewed feature before and after the micro-optimizations (median of 4 runs). Building the History model for a typical history of 50 places went from 94.0 µs to 64.2 µs (1.5× faster), and parsing 200 dates received from the server went from 335.5 µs to 267.3 µs (1.3× faster) thanks to the reused `ThreadLocal` formatters.
+
+The biggest gains appear in the two cases that happen most often in real use. Rebuilding the model when the data did not change (the 60-second refresh or reopening the screen) dropped from 77.5 µs to 2.4 µs (32× faster), because memoization returns the same instance and Compose skips the recomposition. Merging 50 pending offline changes dropped from 33.0 µs to 1.9 µs (17.5× faster) after replacing the list filtering with a `LinkedHashMap`.
+
+**Building the History model: time per build**
+
+<img width="1350" height="780" alt="presenter_time" src="https://github.com/user-attachments/assets/e1587272-abcc-4626-87a4-50ca5ab41fae" />
+
+This chart shows how long it takes to build the History model as the number of places grows from 10 to 5,000 (logarithmic scales). The optimized version is faster at every size, and the gap widens as the history grows: with 5,000 places the build goes from 12,725 µs to 7,104 µs (1.8× faster), because the per-entry `Calendar`, the repeated formatting and the extra sort no longer scale with the size of the list.
+
+With 25 places the two lines almost touch (57.0 µs vs. 52.9 µs), which shows that for very small histories the fixed cost of the build dominates. Even in that case, the next chart shows that memory still improves.
+
+**Building the History model: memory allocated per build**
+
+<img width="1350" height="780" alt="presenter_alloc" src="https://github.com/user-attachments/assets/d2a953ec-96ba-4940-a9ee-a4e36e0d8a7f" />
+
+This chart shows the memory allocated each time the History model is built. It is the most consistent improvement: the optimized version allocates between 31 % and 47 % less memory at every size, for example 126.6 KB vs. 87.5 KB with 50 places and 17,180 KB vs. 9,021 KB with 5,000 places. The reduction comes from removing short-lived objects (one `Calendar` per entry, new `SimpleDateFormat` instances, and the intermediate lists created by `groupBy`, `filter` and string templates).
+
+Less temporary memory means less work for the garbage collector. On a phone, garbage-collector pauses on the main thread are what users notice as stutter while scrolling, so this reduction directly helps the History list stay smooth, especially on low-end devices.
+
+**Merging pending offline changes over the server list**
+
+<img width="1350" height="780" alt="merge_time" src="https://github.com/user-attachments/assets/82b3ee51-4596-4553-ac41-ebabd669eeb9" />
+
+
+This chart measures the merge that replays the changes made offline on top of the list returned by the server, with a history of 50 places and from 10 to 1,000 pending changes. Before the optimization the merge was O(n·m): every pending change scanned and copied the whole list, so the time grew quickly, reaching 1,166 µs with 1,000 changes.
+
+After switching to a single `LinkedHashMap` the merge became O(n+m), and the line stays almost flat: 25.5 µs with 1,000 changes, 45.7× faster. This matters right after the device reconnects, when many changes made offline are synchronized at once and the merge must finish quickly so the history is updated without delay.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Map match score: fewer isolates – Camilo Tellez
 
 **Problem.** In Sprint 3 the Map started a new isolate to compute the match score every time the GPS sent a new position, and each run had a number so older results were ignored. The feedback was that, while the user is moving, a new position can arrive before the isolate finishes, so the result of every run is discarded and the banner may never update. Even when it did update, the app was recomputing the same scores for positions only a few meters apart.
