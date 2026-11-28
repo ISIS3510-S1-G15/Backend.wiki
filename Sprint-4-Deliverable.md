@@ -1139,9 +1139,9 @@ Related micro-optimizations from the Performance class: #7 flatter layouts inste
 | 2 | 15,132.97 ms | 13,973.34 ms | 7.7% |
 | 3 | 13,723.15 ms | 12,794.26 ms | 6.8% |
 
-<img width="720" height="1650" alt="microopt-1" src="https://github.com/user-attachments/assets/f4102f09-dd76-40b1-959d-ce4f4bd00ce6" />
-<img width="720" height="1650" alt="microopt-2" src="https://github.com/user-attachments/assets/f8781a7e-1d76-4b6d-9c35-b22a3418eda6" />
-<img width="720" height="1650" alt="microopt-3" src="https://github.com/user-attachments/assets/c97e0590-4eef-4ca6-9d4b-0409ad2e0848" />
+<img width="250" alt="microopt-1" src="https://github.com/user-attachments/assets/f4102f09-dd76-40b1-959d-ce4f4bd00ce6" />
+<img width="250" alt="microopt-2" src="https://github.com/user-attachments/assets/f8781a7e-1d76-4b6d-9c35-b22a3418eda6" />
+<img width="250" alt="microopt-3" src="https://github.com/user-attachments/assets/c97e0590-4eef-4ca6-9d4b-0409ad2e0848" />
 
 **What the numbers show.** The new version was faster in all 3 runs, 6% on average. The gain in time is moderate because most of the cost of a card is the rest of its content (texts, stars, chips and the comment), and the grid was only one part of it. The structural change is the important one: mounting 200 cards now creates **1 scrollable instead of 201**, so 200 viewports, scroll positions and gesture detectors are no longer created, laid out and kept in memory. The times vary between runs (from 12.1 s to 15.1 s before), which is normal on a phone with other apps and the screen on; this is why before and after are alternated inside each run and the comparison is made run by run. In the real app each restaurant has few reviews today, so the student does not notice it yet, but the old version would get slower with every review, because the Reviews list builds all its cards at once.
 
