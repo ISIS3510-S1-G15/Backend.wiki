@@ -625,7 +625,8 @@ data/remote/RecentViewsRepository.kt
 Transparent feedback to the user. The History screen shows an offline banner, the number of changes waiting to sync, and an Updated at HH:mm label that only changes when the server really answers (offline actions never fake a sync time). When connectivity returns, the outbox is flushed first and the history is refreshed afterwards.
 
 ui/RecentlyViewedView.kt
-<img width="540" height="108" alt="image" src="https://github.com/user-attachments/assets/311b16d3-544a-4d9c-befd-ba94db20f8cc" />
+
+<img width="640" height="128" alt="image" src="https://github.com/user-attachments/assets/311b16d3-544a-4d9c-befd-ba94db20f8cc" />
 
 MainActivity.kt
 <img width="795" height="51" alt="image" src="https://github.com/user-attachments/assets/53c912f7-187e-4e82-801b-e362dc7f480f" />
