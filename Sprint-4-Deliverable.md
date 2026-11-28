@@ -837,6 +837,27 @@ Generation 0 represents the current ranking and generation 1 the previous rankin
 
 
 # Multi-threading Strategies
+
+## Background UI Model, Mutex-Protected Sync and Bounded Parallel Image Prefetch - Alejandro Franco
+
+Where and why. Applied to three points of the feature where work was either blocking the main thread or exposed to race conditions: (1) building the History UI model, (2) synchronizing the history with the server while new views are being recorded, and (3) downloading the restaurant images of the history. Kotlin coroutines with explicit dispatchers were used because they are already the concurrency model of the app and support structured cancellation.
+
+Background UI model with cancellation (Dispatchers.Default). Joining the history with the restaurant catalog, grouping by day, evaluating opening hours (isOpen) and formatting every label used to run on the main thread during composition, on every recomposition. Now a presenter computes the whole model on Dispatchers.Default through produceState; when the data changes while a computation is running, the stale computation is cancelled ("latest wins"), and the model is refreshed every minute so the Open/Closed state stays correct.
+
+MainActivity.kt
+<img width="632" height="116" alt="image" src="https://github.com/user-attachments/assets/8a325ce2-0b8e-4b29-a196-aadf617d8729" />
+
+Mutex to remove a real race condition. A view recorded while a sync was in progress could be lost: the sync read the pending queue, the new view was written, and then the sync replaced the whole table with a snapshot that did not include it. A Mutex now makes "write to Room + enqueue in the outbox" and "read pending + replace the table" mutually exclusive. The network call stays outside the lock, so nothing waits on the internet, and JSON parsing / merging run on Dispatchers.Default.
+
+data/remote/RecentViewsRepository.kt
+<img width="838" height="307" alt="image" src="https://github.com/user-attachments/assets/61ba704b-9723-4fd7-b986-279dbfc14825" />
+
+Bounded parallel image prefetch (Dispatchers.IO + Semaphore). While online (and with Data Saver off), the images of the history are downloaded in parallel on Dispatchers.IO with at most 3 concurrent downloads, so they are stored in Coil's disk cache and remain visible later without internet, without saturating the network or the I/O pool. The strategy was verified with automated checks: the race test fails when the Mutex is removed and passes with it, and the prefetch completed 12 tasks with a measured peak of exactly 3 concurrent downloads.
+
+ui/RecentlyViewedPresenter.kt
+<img width="757" height="111" alt="image" src="https://github.com/user-attachments/assets/322f8290-0052-4c31-a9fb-8ae084f38090" />
+
+
 ## Long-lived worker isolate – Sofía Alcalá
 For this sprint, the Recently Viewed feature uses a long-lived worker isolate to do its background work. In Sprint 3 I had used `Isolate.run`, which creates a new isolate for one task and destroys it when the task finishes. This time I used a different approach: an isolate that is created once with `Isolate.spawn`, stays alive while the app is open, and receives several tasks through messages.
 
