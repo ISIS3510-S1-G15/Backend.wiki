@@ -663,7 +663,8 @@ Design decisions:
 <img width="440" height="1012" alt="send a review offline" src="https://github.com/user-attachments/assets/95b5b2f8-d2a3-489e-a640-a0464d57a3ea" />
 <img width="412" height="648" alt="offline-reviews-saved png" src="https://github.com/user-attachments/assets/bbf76b72-4550-49c3-b541-0a1940252bf3" />
 
-_My Reviews offline with the pending review first, and the same screen a few seconds after the connection returned._
+My Reviews offline with the pending review first, and the same screen a few seconds after the connection returned.
+
 ---
 ## Top Ranking offline – Jerónimo Vásquez
 
