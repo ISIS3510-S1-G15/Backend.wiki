@@ -44,6 +44,126 @@ The app is **free for students**: charging them would block adoption in a budget
 ---
 # List of all functionalities
 
+
+
+
+
+
+
+## Functionalities and design details – Alejandro Franco
+
+#### a. Features
+
+**Sprint 2**
+
+| Feature | Category | Description |
+|---|---|---|
+| Occupancy indicators on restaurant cards | Answers a Type 2 BQ | The cards of Home, Map and Saved show the crowding status and the Open/Closed badge next to each restaurant, so students can check how busy a place is before deciding where to go. These indicators are the touchpoint used to measure whether occupancy is checked before going. |
+| Interactive Campus Map & Location Status | External services (OpenStreetMap) | Campus map backed by OpenStreetMap with a pin for each restaurant. The markers and their info windows show the real Open/Closed status, so students can see nearby options and their state at a glance. |
+
+**Sprint 3**
+
+| Feature | Category | Description |
+|---|---|---|
+| Anonymous partner report (backend) | Answers a Type 4 BQ | `partner_report.py` adds `GET /analytics/partner-report/{restaurant_id}` and a CSV export, restricted to the emails in `ANALYTICS_ADMIN_EMAILS`. For 7, 30 or 90 days it returns visit volume (detail views, unique visitors and "went there" decisions vs. the previous period), overall sentiment and recurring complaints grouped into seven themes. It never returns names, emails, user ids or comment text, and hides complaints with fewer than three reviews. |
+| Partner report screen (Kotlin) | New view | A "Partner report" button in the restaurant detail opens `PartnerReportView`, with a period selector, highlights, the three blocks of the report and a "Refresh" button. Accounts outside the allowed list see a clear access message. *(This screen was removed from the Kotlin app during the Sprint 4 build fixes.)* |
+
+In Sprint 3 I also added one strategy for each technical requirement where it solved a real problem: an offline campus map, persistent Home filters, "Today's Pick" calculated in the background, and a cache for the partner report (sections c to f).
+
+**Sprint 4**
+
+| Feature | Description |
+|---|---|
+| Recently Viewed (new view) | Replaces a Saved section that only showed fixed restaurants. The Saved tab shows a "Recently Viewed" row with photo, Open/Closed badge, name and rating, and "See all" opens the full History screen. The history groups places by Today, Yesterday and the date, and shows the category, location, how many times each place was viewed and when. |
+| Recording views | Every time a restaurant detail is opened, the view is saved on the phone and sent to the backend (`POST /analytics/restaurant-view`) with the real time of the visit. |
+| Managing the history | A long-press on a card removes that place and the trash icon clears the whole history, both with a confirmation dialog. The app consumes `GET /me/recent-views`, `DELETE /me/recent-views/{restaurant_id}` and `DELETE /me/recent-views`. |
+| Sync status and Refresh | The History screen shows "Updated at HH:mm" (with "· cached" when it comes from the cache), the number of changes waiting to sync, an offline banner and a "Refresh" action. |
+| Micro-optimizations | The History model is built with fewer allocations and memoization, the offline merge went from O(n·m) to O(n+m), and Compose skips unchanged rows (`@Immutable`, `contentType`). |
+
+#### b. Business questions
+
+| BQ | Author | Type | Sprint | Rationale |
+|---|---|---|---|---|
+| How often do users check or inquire about a restaurant's occupancy level before deciding to go? | Alejandro Franco (corrected by Sofía Alcalá in Sprint 3) | 2 | 2 | Measures whether the occupancy indicators actually influence where students decide to eat, which justifies keeping and improving them. |
+| What type of report based on anonymous reviews (visit volume, recurring complaints, overall sentiment) would be most valuable to offer partner restaurants? | Alejandro Franco | 4 | 3 | Defines an anonymous report per restaurant with visit volume, sentiment and recurring complaints, which could be offered to partner restaurants as a service without exposing any student. |
+
+#### c. Eventual connectivity
+
+**Sprint 3**
+
+| Where | Strategy | Why |
+|---|---|---|
+| Campus map | Network falling back to cache + prefetch while online | The map was the only feature without connectivity handling: offline it turned gray and kept waiting for timeouts. `OfflineMap` keeps the tiles in a persistent cache (14 days, 100 MB), downloads the campus area while there is internet, switches to cache-only mode when the connection is lost and shows "Offline · showing saved map areas". |
+| Partner report | Network falling back to cache | If the request fails and there is a saved copy, the screen shows it with "Offline · showing saved data from X ago" instead of an error. |
+
+**Sprint 4**
+
+| Where | Strategy | Why |
+|---|---|---|
+| Recently Viewed | Save locally and sync (outbox) + reconciliation with pending changes | Students open restaurants with weak signal around campus. Views, removals and clearing the history are applied on the phone first and queued in the persistent outbox with their real time; WorkManager sends them when the connection returns. Before saving the server list, the pending changes are replayed on top of it, so a removed place never comes back and an offline view is never lost. An offline banner and a "changes waiting to sync" label keep the user informed. |
+
+#### d. Local storage
+
+**Sprint 3**
+
+| Storage | What | Why |
+|---|---|---|
+| SharedPreferences (`HomeFilterStore`) | Home filters: category, "Open now", "Saved only", price range and minimum rating | The filters were lost when the app closed or the user changed tabs. They are a few small values always read and replaced together, so a Room table would add an entity and a migration for no benefit. They fall back to "All" if the category no longer exists and are cleared on logout. |
+
+**Sprint 4**
+
+| Storage | What | Why |
+|---|---|---|
+| Room (table `recent_views`, database version 5) | The viewing history: restaurant, view count and last view time, plus the last sync time | The history needs ordering, upserts, deletions and limits, so a relational table fits better than preferences or files. An explicit migration from version 4 keeps existing data, the screens observe a Room `Flow` so both views update at once, writes run in transactions, and only the last 50 places from the last 30 days are kept. It is deleted on logout and is not removed by "Clear cache". |
+
+#### e. Multi-threading
+
+**Sprint 3**
+
+| Where | Strategy | Why |
+|---|---|---|
+| Today's Pick on Home | Kotlin coroutines with `Dispatchers.Default` (`produceState`) | The recommendation was calculated on the main thread on every recomposition, so the screen could stutter. It now runs on a background thread, the previous calculation is cancelled when its inputs change, and reviews and crowding are copied before being sent to the other thread to avoid race conditions. |
+
+**Sprint 4**
+
+| Where | Strategy | Why |
+|---|---|---|
+| Building the History model | Coroutines with `Dispatchers.Default` (`produceState`) | Grouping by day, evaluating opening hours and formatting labels ran on the main thread during composition. It now runs in the background, stale work is cancelled ("latest wins") and the model refreshes every minute. |
+| History sync | `Mutex` | A view recorded during a sync could be lost when the sync replaced the table. The lock makes "write + enqueue" and "read pending + replace" mutually exclusive, while the network call stays outside the lock. |
+| History images | Parallel prefetch on `Dispatchers.IO` limited by a `Semaphore` (3) | While online, the history images are downloaded in parallel so they stay visible offline, without saturating the network. |
+
+#### f. Caching
+
+**Sprint 3**
+
+| Where | Strategy | Why |
+|---|---|---|
+| Partner report | Disk cache with TTL (15 minutes) + stale-while-revalidate | The report is an expensive aggregation. The saved copy is shown first and a new one is requested only when it is older than 15 minutes or the user taps "Refresh". The key includes user, restaurant and period, so another account can never read a restricted report. |
+
+**Sprint 4**
+
+| Where | Strategy | Why |
+|---|---|---|
+| Recently Viewed history | Two-level cache (memory → Room) with TTL (2 minutes) and shared requests | The history was requested every time Saved or History opened and every 60 seconds. Within two minutes the same answer is reused, the TTL follows the user's cache-freshness setting, and simultaneous requests share a single call. "Refresh" bypasses the cache, and it is cleared on "Clear cache", logout or account change. |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Functionalities and design details – Sofía Alcalá
 
 ### a. Features
