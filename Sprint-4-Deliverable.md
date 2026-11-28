@@ -605,35 +605,6 @@ Bayesian smoothing uses `score = (n * average + 3 * globalAverage) / (n + 3)`. O
 `RankingView` → `RankingViewModel` → `RankingRepository` → `RankingEngine`, using restaurant, review and occupancy repositories, `RankingCache` and `LocalStore`. The ViewModel exposes UI state and cancels obsolete work; the repository manages data retrieval and snapshots.
 
 # Eventual Connectivity Strategies
-
-
-
-## Offline-First Recently Viewed History with a Persistent Outbox and Server Reconciliation - Alejandro Franco 
-Where and why. Applied to the recording, removal and clearing of recently viewed restaurants. Students open restaurant details while walking around campus, often with weak or no signal (basements, elevators, crowded food courts). Without a strategy, every view opened offline would be lost and the history would show stale or missing data. The goal was that every action works the same with or without internet and reaches the backend (POST /analytics/restaurant-view, DELETE /me/recent-views/{id}, DELETE /me/recent-views) as soon as connectivity returns.
-
-Local-first writes + persistent outbox. Every change is applied first on the device and then enqueued in the existing persistent outbox (Room table outbox), which survives app restarts and is flushed in order with exponential backoff; when the device is offline, WorkManager schedules the flush in the background. The Room write and the enqueue are executed together, so the UI updates instantly regardless of the network.
-
-MainActivity.kt
-<img width="1021" height="261" alt="image" src="https://github.com/user-attachments/assets/b3e2c971-a2c3-4e41-ad66-15220d6e225d" />
-
-data/remote/RecentViewsRepository.kt
-<img width="717" height="182" alt="image" src="https://github.com/user-attachments/assets/bc5f2053-1d7b-44f0-90dd-33446bb496de" />
-
-Reconciliation without losing offline changes. When the server answers, its list does not yet contain the actions still waiting in the outbox. To avoid "resurrecting" a removed place or losing an offline view, the pending requests are replayed on top of the server snapshot (clear → remove → increment) before saving it. The original viewed_at timestamp travels with each view, so the backend stores the real moment of the visit and not the moment of the sync.
-
-data/remote/RecentViewsRepository.kt
-<img width="897" height="145" alt="image" src="https://github.com/user-attachments/assets/67c2df05-941b-4ada-9bed-7aab265edf0d" />
-
-Transparent feedback to the user. The History screen shows an offline banner, the number of changes waiting to sync, and an Updated at HH:mm label that only changes when the server really answers (offline actions never fake a sync time). When connectivity returns, the outbox is flushed first and the history is refreshed afterwards.
-
-ui/RecentlyViewedView.kt
-
-<img width="640" height="128" alt="image" src="https://github.com/user-attachments/assets/311b16d3-544a-4d9c-befd-ba94db20f8cc" />
-
-MainActivity.kt
-<img width="795" height="51" alt="image" src="https://github.com/user-attachments/assets/53c912f7-187e-4e82-801b-e362dc7f480f" />
-
-
 ## Recently Viewed offline – Sofía Alcalá
 
 The Recently Viewed view keeps working without internet. The user can still see their history, open restaurants and remove places from the list. The app explains what is happening, and everything done offline is sent to the backend automatically when the connection comes back. The strategy combines two patterns: cache then network to show the history, and save locally and sync for the changes the user makes.
@@ -721,36 +692,6 @@ Data fetching uses launch-time loading, background fetch, pull on demand and con
 
 
 # Local Storage Strategies
-
-
-
-## Room-Backed Recently Viewed History with Reactive Reads, Safe Migration and Retention Rules - Alejandro Franco 
-Where and why. Applied to the persistence of the Recently Viewed history. Initially the history only lived in memory / a JSON blob, so it disappeared when the process died and could not be queried efficiently. A history is structured data (one row per restaurant with a counter and a timestamp) that needs ordering, upserts, deletions and limits, so a relational table in Room (already used by the app for reviews, saved places and the outbox) was the right fit instead of SharedPreferences or files.
-
-Dedicated table with index and safe migration. A recent_views table was added with the restaurant id as primary key and an index on lastViewedAt, which is the column used for ordering and pruning. The database version was increased from 4 to 5 with an explicit migration, so existing users keep all their data (no destructive migration). Any history previously saved as a JSON document is imported automatically into the new table on first launch.
-
-data/local/Entities.kt
-<img width="773" height="190" alt="image" src="https://github.com/user-attachments/assets/4b5e211c-17be-4833-8cef-58a4e587a38a" />
-
-data/local/AppDatabase.kt
-<img width="1050" height="191" alt="image" src="https://github.com/user-attachments/assets/74462239-f617-4549-a24b-3d26cf3cf6c1" />
-
-Single source of truth with reactive reads and atomic writes. The UI never keeps its own copy of the history: both the Saved preview and the History screen observe a Room Flow, so any change (a new view, a removal, a server sync) is reflected immediately on both screens. Writes are executed inside transactions, so incrementing a counter can never lose a view even if two openings happen at the same time.
-
-data/local/AppDao.kt
-
-<img width="583" height="73" alt="image" src="https://github.com/user-attachments/assets/65c4c809-91e6-4379-8d07-1ec2d0137fb3" />
-
-data/local/LocalStore.kt
-<img width="840" height="240" alt="image" src="https://github.com/user-attachments/assets/a453e47c-8a3a-406d-8e75-3880a612c4ce" />
-
-Retention and data lifecycle. To keep storage bounded, only the last 50 places from the last 30 days are kept (pruned on every write, on every sync and on app start). The history is user data and not cache: the Clear cache action in Settings does not delete it, while logout or an account change wipes it so another user never sees someone else's history.
-
-data/local/AppDao.kt
-<img width="961" height="107" alt="image" src="https://github.com/user-attachments/assets/182b816d-82ca-4363-be2b-ba57f1f081c6" />
-
-
-
 ## Viewing history in a file – Sofía Alcalá
 
 For this sprint, I stored the viewing history in a JSON file on the phone. In Sprint 3 I had already used a relational database (sqflite), SharedPreferences and Hive, so this time I used the remaining type of local storage: files.
@@ -840,29 +781,6 @@ Generation 0 represents the current ranking and generation 1 the previous rankin
 
 
 # Multi-threading Strategies
-
-
-
-## Background UI Model, Mutex-Protected Sync and Bounded Parallel Image Prefetch - Alejandro Franco
-Where and why. Applied to three points of the feature where work was either blocking the main thread or exposed to race conditions: (1) building the History UI model, (2) synchronizing the history with the server while new views are being recorded, and (3) downloading the restaurant images of the history. Kotlin coroutines with explicit dispatchers were used because they are already the concurrency model of the app and support structured cancellation.
-
-Background UI model with cancellation (Dispatchers.Default). Joining the history with the restaurant catalog, grouping by day, evaluating opening hours (isOpen) and formatting every label used to run on the main thread during composition, on every recomposition. Now a presenter computes the whole model on Dispatchers.Default through produceState; when the data changes while a computation is running, the stale computation is cancelled ("latest wins"), and the model is refreshed every minute so the Open/Closed state stays correct.
-
-MainActivity.kt
-
-<img width="632" height="116" alt="image" src="https://github.com/user-attachments/assets/8a325ce2-0b8e-4b29-a196-aadf617d8729" />
-
-Mutex to remove a real race condition. A view recorded while a sync was in progress could be lost: the sync read the pending queue, the new view was written, and then the sync replaced the whole table with a snapshot that did not include it. A Mutex now makes "write to Room + enqueue in the outbox" and "read pending + replace the table" mutually exclusive. The network call stays outside the lock, so nothing waits on the internet, and JSON parsing / merging run on Dispatchers.Default.
-
-data/remote/RecentViewsRepository.kt
-<img width="838" height="307" alt="image" src="https://github.com/user-attachments/assets/61ba704b-9723-4fd7-b986-279dbfc14825" />
-
-Bounded parallel image prefetch (Dispatchers.IO + Semaphore). While online (and with Data Saver off), the images of the history are downloaded in parallel on Dispatchers.IO with at most 3 concurrent downloads, so they are stored in Coil's disk cache and remain visible later without internet, without saturating the network or the I/O pool. The strategy was verified with automated checks: the race test fails when the Mutex is removed and passes with it, and the prefetch completed 12 tasks with a measured peak of exactly 3 concurrent downloads.
-
-ui/RecentlyViewedPresenter.kt
-<img width="757" height="111" alt="image" src="https://github.com/user-attachments/assets/322f8290-0052-4c31-a9fb-8ae084f38090" />
-
-
 ## Long-lived worker isolate – Sofía Alcalá
 For this sprint, the Recently Viewed feature uses a long-lived worker isolate to do its background work. In Sprint 3 I had used `Isolate.run`, which creates a new isolate for one task and destroys it when the task finishes. This time I used a different approach: an isolate that is created once with `Isolate.spawn`, stays alive while the app is open, and receives several tasks through messages.
 
@@ -922,33 +840,6 @@ Since this coroutine is tied to the Compose lifecycle, the loop suspends with `d
 
 
 # Caching Strategies
-
-
-## Two-Level TTL Cache (Memory → Room → Network) with Request De-duplication for History Sync - Alejandro Franco
-Where and why. Applied to the synchronization of the history with GET /me/recent-views. Before this strategy, the app requested the full history from the server every time the Saved tab or the History screen was opened and also every 60 seconds from the periodic refresh, even if nothing had changed. Since the history only changes through actions already applied locally, most of those requests were redundant: they consumed mobile data, battery and backend capacity.
-Two-level cache with TTL (memory → Room → network). A freshness TTL of 2 minutes was added to the app's existing CacheTtl policy, and it is scaled by the user's cache freshness preference (short / normal / long). The lookup goes first to an in-memory MemoryCache (L1), then to the last sync timestamp persisted in Room (L2, survives restarts) and only goes to the network when both are stale.
-
-data/cache/CachePolicy.kt
-
-<img width="433" height="45" alt="image" src="https://github.com/user-attachments/assets/622a1454-b61f-406d-a2cf-e4f69c8b2a27" />
-
-data/remote/RecentViewsRepository.kt
-<img width="931" height="185" alt="image" src="https://github.com/user-attachments/assets/6f2f5283-033c-47dc-a796-e9c0e6824d5f" />
-
-Request de-duplication and correct invalidation. MemoryCache.getOrLoad shares a single in-flight request: if the Saved tab, the History screen and the periodic refresh ask at the same time, only one network call is made and all of them receive its result. The cache is invalidated when it could become wrong: on Clear cache, on logout and on account change, so a new user never gets another user's history marked as fresh.
-
-AppServices.kt
-
-<img width="407" height="160" alt="image" src="https://github.com/user-attachments/assets/c9e6cec5-8ee2-4717-bf40-278a99b92596" />
-
-Visible state and manual override. The History screen shows Updated at HH:mm · cached when the data comes from cache, and a Refresh action that bypasses the cache (force = true). The behaviour was verified with automated checks: first open → network; reopen within 2 minutes → memory hit (0 requests); after 2 minutes → network; restart → disk hit; 3 concurrent calls → 1 request; TTL multiplier respected.
-
-ui/RecentlyViewedView.kt
-
-<img width="685" height="103" alt="image" src="https://github.com/user-attachments/assets/ec95ee16-b799-4906-a2e4-796084956a08" />
-
-
-
 ## Time-based cache for the viewing history – Sofía Alcalá
 
 For this sprint, the Recently Viewed feature uses a time-based cache (TTL, time to live) for the history that comes from the backend. In Sprint 3 I implemented an LRU cache for search results, which removes entries when the cache is full, based on how recently they were used. This time the cache is different: entries are not limited by size but by time, so the history is reused for two minutes and then considered stale.
@@ -1026,24 +917,6 @@ Known limitation: a review written from another device appears after the app is 
 Rather than building a new caching mechanism, I reused the app's existing `DocumentCache`, `MemoryCache`, and `CachePolicy` already wired into `ReviewRepository.kt` to cache both per-restaurant reviews and the user's own reviews (`my_reviews`). When fetching `/me/reviews`, `myReviews()` saves the response in memory and on disk with `policy.now()`, while `cachedMyReviews()` and `revalidateMyReviews(force)` read from that cache and skip network calls whenever `CacheTtl.REVIEWS` is still fresh. To power the offline freshness banners without creating extra timestamp keys in LocalStore, I reused the `fetchedAt` metadata already saved by DocumentCache. I added `myReviewsLastSync()` in `ReviewRepository.kt` for MyReviews View and queried `services.documentCache.fetchedAt(CacheKeys.reviews(restaurantId))` in `MainActivity.kt` for ReviewsList View, falling back to the global `lastSyncTime` when needed. Finally, `clearMyReviewsCache()` is called inside `AppServices.purgeUserData()` and `AppServices.ensureDataOwner(userId)` so cached personal reviews are cleared on logout or when switching accounts. 
 
 # Micro-optimization strategies
-
-## Faster History Rendering with a Low-Allocation Presenter, Memoization and Compose Skipping - Alejandro Franco
-
-Where and why. Applied to the hot path of the History screen and the Saved preview: the function that builds the UI model (executed on every data change and every minute) and the rows of the LazyColumn (executed on every scroll and recomposition). The original version allocated a new Calendar for every entry, created new SimpleDateFormat objects on every call, re-sorted a list that Room already returns sorted, built intermediate collections with groupBy, searched the removal candidate with a linear scan, decoded full-size images for 96 dp thumbnails and recomputed opening hours during composition.
-Optimizations in the presenter and repository. A single reusable Calendar, thread-safe reused formatters (ThreadLocal), memoized day labels, skipping the sort when the input is already ordered, pre-sized ArrayList/HashMap, a single pass with StringBuilder instead of groupBy + string templates, an O(1) byId map, and memoization of the whole result when the inputs did not change (same instance → no recomposition). In the repository, the offline merge went from O(n·m) (filtering the list on every pending request) to O(n+m) with a LinkedHashMap.
-
-ui/RecentlyViewedPresenter.kt
-<img width="881" height="247" alt="image" src="https://github.com/user-attachments/assets/160d40e5-fd9a-4e10-a421-1bd5da99eea2" />
-
-Optimizations in Compose. @Immutable on the UI models so Compose can skip unchanged rows; contentType in the LazyColumn so header and item compositions are reused while scrolling; shapes hoisted to top-level constants instead of being allocated on every recomposition; images decoded at thumbnail size (thumbnailSize = 96.dp in the History, 150.dp in the Saved preview) instead of full resolution; and the Saved preview now uses the precomputed isOpen instead of parsing the opening hours on every recomposition.
-
-ui/RecentlyViewedView.kt
-<img width="810" height="122" alt="image" src="https://github.com/user-attachments/assets/2900934a-8d07-445a-8ddb-99664668b353" />
-
-Performance evaluation (before vs. after). The presenter was benchmarked on the JVM (Kotlin 2.2.10, warm-up of 30 runs, average of 2,000 runs for 50 items and 60 runs for 5,000 items), comparing the previous and the optimized implementation over the same input. Equivalence was also verified: on 30 random datasets (sorted and unsorted) the optimized output is identical to the previous one.
-
-<img width="945" height="228" alt="image" src="https://github.com/user-attachments/assets/d48ac477-a4ba-4221-8fa4-c3aa6d517870" />
-
 
 ## Map match score: fewer isolates – Camilo Tellez
 
@@ -1242,8 +1115,35 @@ The Android emulator runtime-stat measurements reported in the technical documen
 The JFR report also records 668 → 277 allocation samples and 350 → 256 CPU samples. These are sampling counts, not exact allocation totals. The benchmark and runtime-stat results are reported by the technical documentation; the raw logs were not supplied in this chat.
 
 **Interpretation and limitations.** Fewer temporary objects reduce allocation overhead and garbage-collection pressure. The stress recordings differ in duration, so their class counts illustrate the change in object types and order of magnitude rather than a controlled rate comparison. The equal-workload benchmarks provide the quantitative performance comparison. The production dataset is much smaller, so the real-world benefit is expected to be smaller. O1 is not claimed as a measured improvement. The O5 candidate screenshots require build verification because they show the before project label. No memory-leak claim is made from allocation counts alone.
----
 
+## Review cards: flat category grid – Juan Felipe Ochoa
+
+**Problem.** Every review card (Reviews list and My Reviews) drew its 2x2 category grid with `GridView.count(shrinkWrap: true, physics: NeverScrollableScrollPhysics())`. Even if it never scrolls, every GridView is a full scrollable: a `Scrollable`, a viewport, a `ScrollPosition`, gesture detectors and semantics nodes, and `shrinkWrap` forces the viewport to lay out all its children to know its size. With 200 reviews there were 200 hidden scrollables inside the main list just to paint 4 fixed cells per card. `reviews_list_screen.dart` also created new `Color` objects with `withOpacity` on every rebuild.
+
+**Change** ([PR #114](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/114)). A new `ReviewCategoryGrid` widget, used by both cards, draws the grid as a `Column` of two `Row`s. Each cell keeps `AspectRatio(4.6)`, so it looks exactly the same (a test compares its size and positions with the old grid). The colors are now compile-time constants, and the `prefer_const_constructors` linter rule was enabled and fixed in my files.
+
+Related micro-optimizations from the Performance class: #7 flatter layouts instead of nested ones, #1 avoid unnecessary objects, #8 use linters.
+
+**How it was measured.** Same method as Sofía: the shared profiling app (`flutter run --profile -t profiling/main.dart`) on a real Android phone. The benchmark mounts 200 review cards at once, the same way the Reviews list builds all its cards, 10 times for each version, alternating before and after so the order does not favor either one, after a warm-up. It also counts the `Scrollable` widgets mounted. It was run 3 times.
+
+### Results
+| Optimization | Before (average of 3 runs) | After (average of 3 runs) | Improvement |
+|---|---|---|---|
+| Review cards (200 mounted × 10) | 13,664.35 ms | 12,843.14 ms | 6.0% less time |
+| Time to mount 200 cards once | 1,366.4 ms | 1,284.3 ms | 82.1 ms less per mount |
+| Scrollables mounted with 200 cards | 201 | 1 | 200 fewer (only the list itself) |
+
+| Run | Cards before | Cards after | Improvement |
+|---|---|---|---|
+| 1 | 12,136.92 ms | 11,761.83 ms | 3.1% |
+| 2 | 15,132.97 ms | 13,973.34 ms | 7.7% |
+| 3 | 13,723.15 ms | 12,794.26 ms | 6.8% |
+
+<img width="720" height="1650" alt="microopt-1" src="https://github.com/user-attachments/assets/f4102f09-dd76-40b1-959d-ce4f4bd00ce6" />
+<img width="720" height="1650" alt="microopt-2" src="https://github.com/user-attachments/assets/f8781a7e-1d76-4b6d-9c35-b22a3418eda6" />
+<img width="720" height="1650" alt="microopt-3" src="https://github.com/user-attachments/assets/c97e0590-4eef-4ca6-9d4b-0409ad2e0848" />
+
+**What the numbers show.** The new version was faster in all 3 runs, 6% on average. The gain in time is moderate because most of the cost of a card is the rest of its content (texts, stars, chips and the comment), and the grid was only one part of it. The structural change is the important one: mounting 200 cards now creates **1 scrollable instead of 201**, so 200 viewports, scroll positions and gesture detectors are no longer created, laid out and kept in memory. The times vary between runs (from 12.1 s to 15.1 s before), which is normal on a phone with other apps and the screen on; this is why before and after are alternated inside each run and the comparison is made run by run. In the real app each restaurant has few reviews today, so the student does not notice it yet, but the old version would get slower with every review, because the Reviews list builds all its cards at once.
 
 
 # Sprint 3 Corrections
@@ -1316,5 +1216,25 @@ The corrections were integrated in `master` through branch `Fix-Sprint3`, PR #46
 - **UI and reliability:** informative offline/error messages, automatic recovery, lifecycle-aware state collection, saved navigation state on rotation, map detachment and reuse of pin bitmaps, and prevention of overlapping refresh operations.
 
 <!-- Release APK, Firebase distribution and Sprint 4 BQ completion were not verified in the supplied evidence. -->
+
+### Juan Felipe Ochoa. How long does it take, on average, for a user to go from opening the app to selecting a place to eat? - Type 2
+
+**Feedback:** the answer was only a number in Profile ("You usually pick a place in about 2 min. Students take about 3 min"). It informed the student but did not improve their experience, which is the point of a Type 2 question.
+
+**Correction:** the question and the capture stay the same (time from opening the app to the first "Get directions"), but now **the answer acts for the student** ([App PR #115](https://github.com/ISIS3510-S1-G15/App_Flutter/pull/115), [Backend PR #39](https://github.com/ISIS3510-S1-G15/Backend/pull/39)):
+1. **Detect.** For the current meal moment, the backend compares the student's average decision time with the other students' (`GET /analytics/time-to-selection/me/quick-pick`). The average counts only decisions made **without** the shortcut, so it does not improve just by using it.
+2. **Help.** If the student takes as long as or longer than the others, Discover shows **Quick Pick**: the place they choose most at that meal moment, only if it is open now. One tap on "Get directions" opens the route directly: no searching, no detail screen, no comparing. A student without history at that moment gets the place students choose most. Students who already decide fast do not see it, and it can be dismissed for today.
+3. **Show the improvement.** After using it, the app shows how long this decision took: "⚡ Picked in 12 s · you usually take about 3 min at lunch". Profile now points to Quick Pick when the student is slower than the campus.
+4. **Measure the effect.** Every selection stores where it came from (`source`: `detail` or `quick_pick`, Alembic migration `0012`), and `GET /analytics/time-to-selection/by-source` compares both. This closes the loop: the answer changes the app, and the app produces the data to answer the question again.
+
+The suggestion is based only on the student's own choices and other students' choices, never on payments.
+
+<img width="250" alt="Quick Pick on Discover" src="⟨jf-s4-quick-pick.png⟩" />
+<img width="250" alt="Feedback after using Quick Pick" src="⟨jf-s4-quick-pick-feedback.png⟩" />
+<img width="250" alt="Decision time in Profile pointing to Quick Pick" src="⟨jf-s4-decision-time-profile.png⟩" />
+
+**Dashboard.** The Power BI dashboard now compares the decision time with and without Quick Pick: ⟨RELLENAR: p. ej. "with Quick Pick the median decision time was X s against Y s without it, and Z% of the selections used the shortcut"⟩. These numbers come from synthetic demonstration data created with `scripts/seed_place_selections.py` plus the team's own tests, because the app has no real users yet.
+
+<img width="900" alt="BQ Type 2 dashboard: decision time with and without Quick Pick" src="⟨jf-s4-bq2-dashboard.png⟩" />
 
 # Application Releases & APKs
