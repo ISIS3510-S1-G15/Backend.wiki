@@ -1368,17 +1368,41 @@ Using Android Studio's **Build → Analyze APK...** tool on the unoptimized `rel
 
 1. **R8 Code & Resource Shrinking (`app/build.gradle.kts`, `app/proguard-rules.pro`):**
    * Enabled `isMinifyEnabled = true` and `isShrinkResources = true` in the `release` build type using `proguard-android-optimize.txt` and a dedicated `app/proguard-rules.pro`.
+   * *Location in `app/build.gradle.kts`:* added inside `android { buildTypes { release { ... } } }`, directly above the `firebaseAppDistribution` configuration block.
    * Added `-dontwarn com.google.errorprone.annotations.**` in `proguard-rules.pro` to handle compile-time Error Prone annotations referenced by Google Tink (`androidx.security:security-crypto:1.1.0`) without disabling strict R8 checks.
    * Removed unreachable classes, methods, and unused vector icons from `material-icons-extended` and other dependencies, consolidating bytecode from 3 DEX files down to 1.
 
+   **`app/proguard-rules.pro`:**
+   ```proguard
+   # CampusEats R8 rules (AndroidX, Room, WorkManager, and Coil bundle their own)
+   # Compile-time Error Prone annotations referenced by Google Tink (security-crypto)
+   -dontwarn com.google.errorprone.annotations.**
+   ```
+
 2. **Library Locale Filtering (`app/build.gradle.kts`):**
    * Configured `androidResources { localeFilters += listOf("en", "es") }` to strip unused third-party translation tables from `resources.arsc`, keeping only English and Spanish.
+   * *Location in `app/build.gradle.kts`:* added as an `androidResources` block directly inside `android { ... }`.
 
 3. **Release Packaging Cleanup (`app/build.gradle.kts`):**
    * Excluded `DebugProbesKt.bin` via `packaging { resources { excludes += "DebugProbesKt.bin" } }` so coroutine debug metadata is omitted from release builds.
+   * *Location in `app/build.gradle.kts`:* added as a `packaging` block directly inside `android { ... }`.
 
 4. **Static Analysis & Unused Resource Removal (Android Lint):**
    * Ran Android Studio's **Refactor → Remove Unused Resources...** inspection (Android Lint), which detected **7 unused template color declarations** (`purple_200`, `purple_500`, `purple_700`, `teal_200`, `teal_700`, `black`, `white`) in `app/src/main/res/values/colors.xml`, and removed them cleanly.
+
+   **`app/src/main/res/values/colors.xml`:**
+   ```diff
+    <?xml version="1.0" encoding="utf-8"?>
+    <resources>
+   -    <color name="purple_200">#FFBB86FC</color>
+   -    <color name="purple_500">#FF6200EE</color>
+   -    <color name="purple_700">#FF3700B3</color>
+   -    <color name="teal_200">#FF03DAC5</color>
+   -    <color name="teal_700">#FF018786</color>
+   -    <color name="black">#FF000000</color>
+   -    <color name="white">#FFFFFFFF</color>
+    </resources>
+   ```
 
 <img width="1822" height="785" alt="Android Lint unused resource detection in colors.xml" src="https://github.com/user-attachments/assets/9295bd88-5cca-44b7-9099-8368e51e931c" />
 
