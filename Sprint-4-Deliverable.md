@@ -1460,6 +1460,11 @@ The suggestion is based only on the student's own choices and other students' ch
 <img width="900" alt="BQ Type 2 dashboard: decision time with and without Quick Pick" src="⟨jf-s4-bq2-dashboard.png⟩" />
 
 # Application Releases & APKs
+## Kotlin
+Release: The release for sprint 4 is [here](https://github.com/ISIS3510-S1-G15/App_Kotlin/releases/tag/4.0.0)
+
+APK: The APK and invitation link for sprint 4 is 
+
 ## Flutter
 Release: The release for sprint 4 is [here](https://github.com/ISIS3510-S1-G15/App_Flutter/releases/tag/v4.0.0).  
 
