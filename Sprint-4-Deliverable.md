@@ -1322,7 +1322,7 @@ Related micro-optimizations from the Performance class: #7 flatter layouts inste
 
 **What the numbers show.** The new version was faster in all 3 runs, 6% on average. The gain in time is moderate because most of the cost of a card is the rest of its content (texts, stars, chips and the comment), and the grid was only one part of it. The structural change is the important one: mounting 200 cards now creates **1 scrollable instead of 201**, so 200 viewports, scroll positions and gesture detectors are no longer created, laid out and kept in memory. The times vary between runs (from 12.1 s to 15.1 s before), which is normal on a phone with other apps and the screen on; this is why before and after are alternated inside each run and the comparison is made run by run. In the real app each restaurant has few reviews today, so the student does not notice it yet, but the old version would get slower with every review, because the Reviews list builds all its cards at once.
 
-## APK & Bundle Size Reduction and Unused Resource Removal - Kevin Hernandez
+## APK and Bundle Size Reduction and Unused Resource Removal - Kevin Hernandez
 
 Following the course performance guidelines (*Micro-Optimizations* #8 **Use linters and code analyzers**, #10 **Reduce APK and bundle size**, and #11 **Remove unused resources**), I audited and optimized the release build of the Android application (`com.uniandes.campuseats`) to reduce binary footprint, download size, and DEX loading overhead.
 
@@ -1359,7 +1359,7 @@ Using Android Studio's **Build → Analyze APK...** tool on the unoptimized `rel
 
 ---
 
-### 3. Results (Before vs. After)
+### 3. Results (Before vs After)
 
 Comparing the baseline release APK against the optimized release APK using Android Studio's **Compare with previous APK...** tool yielded an **80.4% total APK size reduction**:
 
