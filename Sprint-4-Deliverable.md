@@ -521,7 +521,7 @@ All three views show a banner with a specific message about what the user can st
 
 # New screens for this Sprint
 
-##Recently Viewed History – Quickly Returning to the Restaurants Already Explored (Kotlin) - Alejandro Franco 
+## Recently Viewed History – Quickly Returning to the Restaurants Already Explored (Kotlin) - Alejandro Franco 
 
 Since the first design, the Saved tab only covered places explicitly bookmarked by the user. However, most decisions in a campus food app happen in short sessions: a restaurant is opened, compared with others, and the choice is postponed until later. Without a history, finding that place again meant searching it manually or scrolling through Discover, and the old "Recently Viewed" row of the Saved tab only showed a fixed list of restaurants that were not related to the user's real activity. For that reason, a dedicated Recently Viewed history was added: a quick preview inside the Saved tab and a full screen that records every restaurant detail opened by the user, how many times it was viewed and when, so going back to a place considered earlier takes one tap.
 
@@ -533,6 +533,7 @@ When the user is offline, a dark banner at the top of the History screen indicat
 
 Entry point in the Saved tab – "Recently Viewed" row with "See all" 
 app/src/main/java/com/uniandes/campuseats/ui/SavedView.kt
+
 <img width="387" height="406" alt="image" src="https://github.com/user-attachments/assets/456f9516-a81a-4623-b313-d9bb2118892c" />
 
 
@@ -567,14 +568,20 @@ app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
 
 Sync state and offline feedback 
 app/src/main/java/com/uniandes/campuseats/ui/RecentlyViewedView.kt
+<img width="793" height="255" alt="image" src="https://github.com/user-attachments/assets/73ad25a8-5d56-47d7-bfc5-35a7a07b32bd" />
+
 
 
 App - backend contract 
 app/src/main/java/com/uniandes/campuseats/data/remote/RecentViewsRepository.kt
+<img width="857" height="155" alt="image" src="https://github.com/user-attachments/assets/3875d0ad-757b-4d5a-80ea-ada52fd9f51c" />
+
 
 
 Backend  
 app/routers/recent_views.py
+<img width="763" height="236" alt="image" src="https://github.com/user-attachments/assets/ff8731b2-c49d-458d-b4cd-cb7fe8ed73a5" />
+
 
 
 ## My Reviews - Kevin Hernandez
