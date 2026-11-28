@@ -1399,9 +1399,7 @@ The corrections were integrated in `master` through branch `Fix-Sprint3`, PR #46
 
 The suggestion is based only on the student's own choices and other students' choices, never on payments.
 
-<img width="250" alt="Quick Pick on Discover" src="⟨jf-s4-quick-pick.png⟩" />
-<img width="250" alt="Feedback after using Quick Pick" src="⟨jf-s4-quick-pick-feedback.png⟩" />
-<img width="250" alt="Decision time in Profile pointing to Quick Pick" src="⟨jf-s4-decision-time-profile.png⟩" />
+<img width="447" height="102" alt="quick pic profile" src="https://github.com/user-attachments/assets/a639455c-818d-4fc3-ae43-702303eb2288" />
 
 **Dashboard.** The Power BI dashboard now compares the decision time with and without Quick Pick: ⟨RELLENAR: p. ej. "with Quick Pick the median decision time was X s against Y s without it, and Z% of the selections used the shortcut"⟩. These numbers come from synthetic demonstration data created with `scripts/seed_place_selections.py` plus the team's own tests, because the app has no real users yet.
 
