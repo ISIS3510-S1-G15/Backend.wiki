@@ -1697,4 +1697,4 @@ Release: The release for sprint 4 is [here](https://github.com/ISIS3510-S1-G15/A
 APK: The APK and invitation link for sprint 4 is [here](https://appdistribution.firebase.dev/i/ce3b9982ad1d6561).
 
 # Ethics Video
-Here you can find the [link](url) for the Ethics Video
+Here you can find the [link](https://youtu.be/5t8_4w3B0ag) for the Ethics Video
