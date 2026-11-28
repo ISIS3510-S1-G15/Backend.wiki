@@ -590,8 +590,8 @@ Removing a restaurant does not delete the rows from the database. Instead, an Al
 
 In the app, a new `RecentViewsService` keeps the list of recent views. Every time the detail screen opens, it calls `RecentViewsService.recordView()`, which moves that restaurant to the top of the list and sends the view to the backend. The new `RecentlyViewedScreen` listens to that list, groups it by day and joins each item with the restaurant catalog to show its name, photo and opening state. The Saved screen reads the same list for its "Recently Viewed" section, so both always show the same history.
 
-<img width="456" height="1015" alt="image" src="https://github.com/user-attachments/assets/8781abc1-4450-46db-a2cd-c0ff672a0cd3" />
-<img width="450" height="1017" alt="image" src="https://github.com/user-attachments/assets/09030534-4269-4ca6-b86f-ef9df3b23b42" />
+<img width="314" height="700" alt="image" src="https://github.com/user-attachments/assets/8781abc1-4450-46db-a2cd-c0ff672a0cd3" />
+<img width="314" height="700" alt="image" src="https://github.com/user-attachments/assets/09030534-4269-4ca6-b86f-ef9df3b23b42" />
 
 
 
