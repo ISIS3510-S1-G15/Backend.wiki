@@ -605,6 +605,32 @@ Bayesian smoothing uses `score = (n * average + 3 * globalAverage) / (n + 3)`. O
 `RankingView` → `RankingViewModel` → `RankingRepository` → `RankingEngine`, using restaurant, review and occupancy repositories, `RankingCache` and `LocalStore`. The ViewModel exposes UI state and cancels obsolete work; the repository manages data retrieval and snapshots.
 
 # Eventual Connectivity Strategies
+
+## Offline-First Recently Viewed History with a Persistent Outbox and Server Reconciliation - Alejandro Franco 
+Where and why. Applied to the recording, removal and clearing of recently viewed restaurants. Students open restaurant details while walking around campus, often with weak or no signal (basements, elevators, crowded food courts). Without a strategy, every view opened offline would be lost and the history would show stale or missing data. The goal was that every action works the same with or without internet and reaches the backend (POST /analytics/restaurant-view, DELETE /me/recent-views/{id}, DELETE /me/recent-views) as soon as connectivity returns.
+
+Local-first writes + persistent outbox. Every change is applied first on the device and then enqueued in the existing persistent outbox (Room table outbox), which survives app restarts and is flushed in order with exponential backoff; when the device is offline, WorkManager schedules the flush in the background. The Room write and the enqueue are executed together, so the UI updates instantly regardless of the network.
+
+MainActivity.kt
+<img width="1021" height="261" alt="image" src="https://github.com/user-attachments/assets/b3e2c971-a2c3-4e41-ad66-15220d6e225d" />
+
+data/remote/RecentViewsRepository.kt
+<img width="717" height="182" alt="image" src="https://github.com/user-attachments/assets/bc5f2053-1d7b-44f0-90dd-33446bb496de" />
+
+Reconciliation without losing offline changes. When the server answers, its list does not yet contain the actions still waiting in the outbox. To avoid "resurrecting" a removed place or losing an offline view, the pending requests are replayed on top of the server snapshot (clear → remove → increment) before saving it. The original viewed_at timestamp travels with each view, so the backend stores the real moment of the visit and not the moment of the sync.
+
+data/remote/RecentViewsRepository.kt
+<img width="897" height="145" alt="image" src="https://github.com/user-attachments/assets/67c2df05-941b-4ada-9bed-7aab265edf0d" />
+
+Transparent feedback to the user. The History screen shows an offline banner, the number of changes waiting to sync, and an Updated at HH:mm label that only changes when the server really answers (offline actions never fake a sync time). When connectivity returns, the outbox is flushed first and the history is refreshed afterwards.
+
+ui/RecentlyViewedView.kt
+<img width="540" height="108" alt="image" src="https://github.com/user-attachments/assets/311b16d3-544a-4d9c-befd-ba94db20f8cc" />
+
+MainActivity.kt
+<img width="795" height="51" alt="image" src="https://github.com/user-attachments/assets/53c912f7-187e-4e82-801b-e362dc7f480f" />
+
+
 ## Recently Viewed offline – Sofía Alcalá
 
 The Recently Viewed view keeps working without internet. The user can still see their history, open restaurants and remove places from the list. The app explains what is happening, and everything done offline is sent to the backend automatically when the connection comes back. The strategy combines two patterns: cache then network to show the history, and save locally and sync for the changes the user makes.
